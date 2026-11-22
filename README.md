@@ -22,7 +22,7 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 | 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | open | open |
 | 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | open | open |
 | 6 | Contract approved | passed – API-RuleManagement 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on 2026-11-22) | open | open |
-| 7 | Implementation, verification, baseline | implemented and verified (`reports/VERIFY_CHANGE-rule-management-0.1.1.md`); baseline pending | open | open |
+| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | open | open |
 
 ## Run the rule management mock-up
 

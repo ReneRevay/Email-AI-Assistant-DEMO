@@ -2,11 +2,18 @@
 # Paths are relative to the repository root. Being listed here does not make a file approved.
 
 specification:
-  version: "0.1.0"
-  status: "draft"
+  version: "0.2.0"
+  status: "baseline" # rule management complete; work on the next slice continues from here
   architecture_baseline: "B-01"
   ai_rules_version: "4.0"
-  slice: "rule-management" # current slice (EC-A10 -> EC-S09)
+  baselines:
+    - version: "0.2.0"
+      date: "2026-11-23"
+      approved_by: "Rene Revay"
+      git_tag: "baseline-0.2.0"
+      scope: "rule management slice, Gates 1-7 passed; contract API-RuleManagement 0.1.1"
+      verification: "reports/VERIFY_CHANGE-rule-management-0.1.1.md"
+  slice: "inquiry-answering" # current slice (EC-A09 -> EC-S07)
   slice_order: # team decision: slices are done one after another
     - "rule-management"    # create and maintain the source of truth (rules, prices, hotel information)
     - "inquiry-answering"  # answer guest emails using the source of truth (EC-A09 -> EC-S07)
