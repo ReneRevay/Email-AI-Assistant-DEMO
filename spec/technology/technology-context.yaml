@@ -1,0 +1,42 @@
+# Rule management – technology context (approved by Rene Revay, 2026-11-22).
+# Sources: B-01-technology.png (EA 42), B-01-technology-usage.png (EA 41). Products per ADR-002.
+
+technology_context:
+  status: "applicable"
+  reason: >
+    The rule configuration application runs in its own container on Docker Engine, and the rule set file is
+    shared with the inquiry processing container (slice 2).
+  confirmed_by_role: "Solution Architect (Rene Revay, 2026-11-22)"
+  mockup_deviation: >
+    The model places monitoring on a separate Monitoring Node. The mock-up runs all containers on one Docker host
+    (the developer's machine); containers stay separated as in the model.
+
+nodes:
+  - id: "NODE-MainServicesServer"
+    name: "Main services server"
+    mockup_realization: "the developer's machine with Docker"
+  - id: "NODE-RuleConfigurationContainer"
+    name: "Rule Configuration Container"
+    host_node: "NODE-MainServicesServer"
+
+system_software:
+  - id: "SSW-DockerEngine"
+    name: "Docker Engine"
+    host_node: "NODE-MainServicesServer"
+    serves: ["NODE-RuleConfigurationContainer"]
+    product: "Docker Engine with Docker Compose" # ADR-002
+  - id: "SSW-OperatingSystem"
+    name: "Operating system"
+    host_node: "NODE-MainServicesServer"
+    product: null # developer's OS for the mock-up; not a project decision
+
+technology_services:
+  - id: "TS-RuleConfigurationHostingService"
+    name: "Rule Configuration Hosting Service"
+    realized_by: "NODE-RuleConfigurationContainer"
+    used_by: ["AC-InquiryHandlingRulesConfigurationApplication"]
+
+runtime_constraints:
+  - "Python with FastAPI and Jinja2 (ADR-002)."
+  - "The rule set file lives in a shared volume: read-write for the rule configuration container, read-only for consumers (ADR-002)."
+  - "The rule set is written as a whole new file and then swapped in, so readers never see a partial file (QR-002)."

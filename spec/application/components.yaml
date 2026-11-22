@@ -1,0 +1,52 @@
+# Rule management – Application Structure (approved by Rene Revay, 2026-11-22).
+# Sources: B-01-application-structure.png (EA 32), B-01-application-cooperation.png (EA 33),
+# B-01-application-usage.png (EA 39). Components are logical; one deployable app may contain several.
+
+application_components:
+  - id: "AC-InquiryHandlingRulesConfigurationApplication"
+    name: "Inquiry handling rules configuration application"
+    responsibility: >
+      Lets staff read and lets the manager maintain the rule set and the pricing settings, and keeps the change
+      history. Composed of the components below.
+    composed_of: ["AC-WebApplicationFrontend", "AC-WebApplicationBackend"]
+    provides_services: ["AS-InquiryProcessingRuleConfigurationService"]
+    uses_services: []
+    owns_data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
+    allowed_dependencies: []
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProvideAStaffMaintenanceInterface", "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
+
+  - id: "AC-WebApplicationFrontend"
+    name: "WebApplication Frontend"
+    responsibility: "Presents rules, pricing settings and the change history to staff through the Web GUI and passes their requests to the backend."
+    interfaces: ["AI-WebGUI"]
+    allowed_dependencies: ["AC-WebApplicationBackend"] # only through AI-BackendAPI
+    requirements: ["R-ProvideAStaffMaintenanceInterface"]
+
+  - id: "AC-WebApplicationBackend"
+    name: "WebApplication Backend"
+    responsibility: >
+      Handles staff requests: checks login and permissions, has changes validated, has valid changes stored and
+      returns results. Never returns or changes the system section.
+    interfaces: ["AI-BackendAPI"]
+    allowed_dependencies: ["AC-UpdatedRulesValidator", "AC-ConfigurationEditorAndReader"]
+    requirements: ["R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProtectSystemSection"]
+
+  - id: "AC-UpdatedRulesValidator"
+    name: "Updated Rules Validator"
+    responsibility: "Checks a changed rule or pricing setting against BR-001..BR-006 and returns the validation result."
+    allowed_dependencies: []
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+
+  - id: "AC-ConfigurationEditorAndReader"
+    name: "Configuration Editor and Reader"
+    responsibility: >
+      Reads and writes the rule set and the change history; detects changes made meanwhile (BR-009) and keeps
+      the system section unchanged when it writes.
+    owns_data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
+    allowed_dependencies: []
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
+
+  # Consumer outside this slice: reads the rule set (Cooperation view: Access to Inquiry Response Rules).
+  - id: "AC-InquiryProcessingApplication"
+    name: "Inquiry Processing Application"
+    responsibility: "Out of this slice; reads the rule set incl. the system section when answering emails (slice 2)."

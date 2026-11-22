@@ -1,0 +1,99 @@
+# Rule management – Goals, Requirements and Constraints (approved by Rene Revay, 2026-11-22).
+# Sources: B-01-motivation-hotel-information-source-of-truth.png (EA 22), B-01-requirements-realization.png (EA 37),
+# implementation-context.yaml (WP-EstablishHotelRuleManagement). in_model: false = proposed new element.
+
+goals:
+  - id: "G-EstablishACentralizedAndMaintainedSourceOfHotelInformation"
+    name: "Establish a centralized and maintained source of hotel information"
+    source_drivers: ["DRV-NeedForCurrentAndConsistentHotelInformation", "DRV-NeedForReliableAIGeneratedResponsesAndPricingOffers"]
+  - id: "G-EnableHotelStaffToUpdateReferenceInformationEasily"
+    name: "Enable hotel staff to update reference information easily"
+    source_drivers: ["DRV-NeedForSimpleStaffControlledInformationUpdates"]
+  - id: "G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"
+    name: "Improve accuracy and consistency of AI-generated responses and offers"
+    source_drivers: ["DRV-NeedForReliableAIGeneratedResponsesAndPricingOffers"]
+
+requirements:
+  - id: "R-MaintainBasePricesAndPricingRules"
+    title: "Maintain base prices and pricing rules"
+    statement: >
+      The manager must be able to create, read, update and delete rules of all rule categories (hotel information,
+      opening hours, room prices, events, services) and to maintain the pricing settings: the event pricing window
+      in days and the maximum event price increase in percent, both valid for all events.
+    rationale: "The rule set is the only source the email assistant may use for answers and prices."
+    source_goals: ["G-EstablishACentralizedAndMaintainedSourceOfHotelInformation"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["BS-RuleManagementService", "AS-InquiryProcessingRuleConfigurationService"]
+    acceptance_scenarios: ["SC-002-01", "SC-002-02", "SC-003-01", "SC-003-03", "SC-004-01", "SC-006-01", "SC-006-02", "SC-006-03", "SC-006-04"]
+
+  - id: "R-OnlyAuthorizedStaffMayModifyHotelReferenceData"
+    title: "Only authorized staff may modify hotel reference data"
+    statement: >
+      Only a logged-in manager may create, update or delete rules or change the pricing settings. A receptionist
+      may only read them. Without login no rule can be read or changed.
+    rationale: "Prices and hotel information sent to guests must stay under the control of the hotel management."
+    source_goals: ["G-EnableHotelStaffToUpdateReferenceInformationEasily"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-InquiryProcessingRuleConfigurationService"]
+    acceptance_scenarios: ["SC-001-02", "SC-002-03", "SC-004-02"]
+
+  - id: "R-ProvideAStaffMaintenanceInterface"
+    title: "Provide a staff maintenance interface"
+    statement: >
+      Staff must have an interface that shows the current rules by category and lets authorized staff maintain
+      them without editing files.
+    rationale: "Hotel staff are not technical users."
+    source_goals: ["G-EnableHotelStaffToUpdateReferenceInformationEasily"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AI-WebGUI"]
+    acceptance_scenarios: ["SC-001-01"]
+
+  - id: "R-RecordInformationChangeHistory"
+    title: "Record information-change history"
+    statement: >
+      Every creation, update and deletion of a rule must be recorded as a change history entry with the user,
+      the time, the rule, the old value and the new value. Manager and receptionist can read the history.
+    rationale: "Changes that influence guest answers and prices must be traceable."
+    source_goals: ["G-EstablishACentralizedAndMaintainedSourceOfHotelInformation"] # via PR-HotelInformationAndPricingRulesMustRemainUpToDateAndUnderHotelControl
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AC-InquiryHandlingRulesConfigurationApplication"]
+    acceptance_scenarios: ["SC-002-01", "SC-004-01", "SC-005-01"]
+
+  - id: "R-ProtectSystemSection"
+    in_model: false
+    title: "Protect the system section of the rule set"
+    statement: >
+      The system section of the rule set (e.g. the reply to the monitoring test email) must never be shown to or
+      changed by any user; it is maintained by developers only and read by the system components.
+    rationale: "Monitoring depends on a fixed reply that hotel staff must not alter by mistake."
+    source_goals: ["G-EstablishACentralizedAndMaintainedSourceOfHotelInformation"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-InquiryProcessingRuleConfigurationService"]
+    acceptance_scenarios: ["SC-001-03", "SC-003-04"]
+
+  # Realized in slice 2 (inquiry answering); listed because the rule set supplies its data.
+  # Interpretation decided by the team: "superset" = exceed.
+  - id: "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"
+    title: "AI adjusted prices must never exceed staff base prices beyond the allowed event increase"
+    statement: >
+      An AI-adjusted room price must never exceed the base price, except while an event is within the event
+      pricing window or ongoing; then it must never exceed the base price increased by the maximum event price
+      increase.
+    source_goals: ["G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-InquiryProcessingService"]
+    acceptance_scenarios: [] # defined in slice 2
+
+constraints: [] # no approved constraint applies to this slice

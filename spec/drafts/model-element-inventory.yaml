@@ -1,0 +1,1757 @@
+# DRAFT – generated from tilia_migration.qea (read-only) as input for the human ID assignment.
+# status: draft. Nothing here is approved. proposed_id values are proposals only: confirm them,
+# enter them as Alias in Sparx EA (or keep this mapping), then use them in the spec files.
+# Elements matching template placeholders (e.g. 'Application Component A', 'Requirement1') are listed
+# under excluded_placeholders and should be removed from the model or kept out of the baseline.
+# ea_guid identifies the model element unambiguously; names are trimmed of whitespace.
+# diagrams: [] means the element is on no view, so it cannot be checked from the exported images
+# (likely a leftover of an earlier design). Reservation sync (Booking.com) and bank payment sync are
+# out of scope by team decision and listed under excluded_out_of_scope, as are elements shown only on
+# the dropped diagrams Concept, Cenova ponuka and Technology (early draft).
+
+inventory:
+  source: "tilia_migration.qea"
+  architecture_baseline: "B-01"
+  status: "draft"
+  reviewed_by: null
+
+elements:
+  # --- Stakeholder (3)
+  - proposed_id: "SH-Customer"
+    type: "Stakeholder"
+    name: "Customer"
+    ea_guid: "{57525C4D-9167-4dbe-9742-8ED2F73D4013}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Value Stream Viewpoint"]
+  - proposed_id: "SH-Management"
+    type: "Stakeholder"
+    name: "Management"
+    ea_guid: "{87B9DD82-AAFC-4c5c-A340-77CBE81F2025}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Creation and maintenance of hotel information source of truth", "Email service availability and response capability monitoring", "Value Stream Viewpoint"]
+  - proposed_id: "SH-Receptionist"
+    type: "Stakeholder"
+    name: "Receptionist"
+    ea_guid: "{5ACC6BA0-9F07-431a-8234-130FF23B2ADB}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Creation and maintenance of hotel information source of truth", "Email service availability and response capability monitoring", "Value Stream Viewpoint"]
+  # --- Driver (9)
+  - proposed_id: "DRV-NeedForAutomatizationAndModernization"
+    type: "Driver"
+    name: "Need for automatization and modernization"
+    ea_guid: "{0AE801FF-5219-44d1-89B4-BC942CF5BAD7}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support"]
+  - proposed_id: "DRV-NeedForCurrentAndConsistentHotelInformation"
+    type: "Driver"
+    name: "Need for current and consistent hotel information"
+    ea_guid: "{C2192BDD-2ECE-4d20-B3EE-79D2F8499860}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth"]
+  - proposed_id: "DRV-NeedForEarlyDetectionOfEmailServiceFailures"
+    type: "Driver"
+    name: "Need for early detection of email-service failures"
+    ea_guid: "{AF60D494-D70A-239D-B034-FCAF5599886B}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring"]
+  - proposed_id: "DRV-NeedForReliableAIGeneratedResponsesAndPricingOffers"
+    type: "Driver"
+    name: "Need for reliable AI-generated responses and pricing offers"
+    ea_guid: "{7DFDFD98-4CE7-467f-8732-25ECD488BF43}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth"]
+  - proposed_id: "DRV-NeedForReliableAutomatedGuestCommunication"
+    type: "Driver"
+    name: "Need for reliable automated guest communication"
+    ea_guid: "{A0792948-0719-29F2-B683-69274BAC8607}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring"]
+  - proposed_id: "DRV-NeedForSimpleStaffControlledInformationUpdates"
+    type: "Driver"
+    name: "Need for simple staff-controlled information updates"
+    ea_guid: "{3A2695B4-9B01-4446-8D70-7A31E24F9F9C}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth"]
+  - proposed_id: "DRV-NeedForStaffVisibilityIntoServiceFailures"
+    type: "Driver"
+    name: "Need for staff visibility into service failures"
+    ea_guid: "{ABABA2AD-F322-360C-B274-79BD30772461}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring"]
+  - proposed_id: "DRV-NeedForTimelyResponsesToCustomerInquiries"
+    type: "Driver"
+    name: "Need for timely responses to customer inquiries"
+    ea_guid: "{EBDA4590-F013-4587-ABD1-FCD7D42B8C22}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support"]
+  - proposed_id: "DRV-NeedToOptimizeStaffTime"
+    type: "Driver"
+    name: "Need to optimize staff time"
+    ea_guid: "{E6243A0C-304B-4562-92C5-20A8531F16D2}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support"]
+  # --- Goal (11)
+  - proposed_id: "G-DetectHostAndEmailServiceAvailabilityFailures"
+    type: "Goal"
+    name: "Detect host and email-service availability failures"
+    ea_guid: "{AE383466-9566-DABF-B4F0-4DEAB1A777C3}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  - proposed_id: "G-EnableHotelStaffToUpdateReferenceInformationEasily"
+    type: "Goal"
+    name: "Enable hotel staff to update reference information easily"
+    ea_guid: "{191E8F9D-C875-42ba-8313-0BCDD7B2F60E}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Requirements Realization Viewpoint"]
+  - proposed_id: "G-EnsureAIPricingUsesCurrentHotelInformationAndApprovedRules"
+    type: "Goal"
+    name: "Ensure AI pricing uses current hotel information and approved rules"
+    ea_guid: "{48AC8C4C-B85B-4849-B025-353CC1B25959}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: []
+  - proposed_id: "G-EnsureAuthorizedAndTraceableInformationChanges"
+    type: "Goal"
+    name: "Ensure authorized and traceable information changes"
+    ea_guid: "{EE88AD31-6B29-4f25-9497-16A6AD0600E5}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: []
+  - proposed_id: "G-EnsureTimelyStaffNotificationOfDetectedFailures"
+    type: "Goal"
+    name: "Ensure timely staff notification of detected failures"
+    ea_guid: "{96A89094-9E66-85AB-A4C2-5040D0D83B9E}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  - proposed_id: "G-EstablishACentralizedAndMaintainedSourceOfHotelInformation"
+    type: "Goal"
+    name: "Establish a centralized and maintained source of hotel information"
+    ea_guid: "{06887BA1-8E11-410e-BD0A-43A142738C28}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Requirements Realization Viewpoint"]
+  - proposed_id: "G-EstablishCentralizedSourceOfInformation"
+    type: "Goal"
+    name: "Establish centralized source of information"
+    ea_guid: "{E9C1220F-1A30-4f3d-BC46-3704B2A33B4E}"
+    package: "Automatic email support"
+    diagrams: []
+  - proposed_id: "G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"
+    type: "Goal"
+    name: "Improve accuracy and consistency of AI-generated responses and offers"
+    ea_guid: "{298ECF1C-C03C-4202-B502-FEA441002D82}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Requirements Realization Viewpoint"]
+  - proposed_id: "G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"
+    type: "Goal"
+    name: "Improve accuracy and consistency of AI-generated responses and offers"
+    ea_guid: "{7A91F84C-40DC-4c26-9179-18163C35445E}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth"]
+    same_as: "{298ECF1C-C03C-4202-B502-FEA441002D82}"
+  - proposed_id: "G-ReduceManualEmailHandlingWorkload"
+    type: "Goal"
+    name: "Reduce manual email handling workload"
+    ea_guid: "{783D6008-AFA8-4bb7-90EE-CF5A66957574}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Requirements Realization Viewpoint"]
+  - proposed_id: "G-VerifyEmailResponseCapabilityWithinADefinedTimeLimit"
+    type: "Goal"
+    name: "Verify email-response capability within a defined time limit"
+    ea_guid: "{8F81849C-298B-94F5-A6CE-1ADAACB13AF9}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  # --- Outcome (13)
+  - proposed_id: "OUT-AccommodationOffersReflectDemandAwarePricesWithinHotelPolicy"
+    type: "Outcome"
+    name: "Accommodation offers reflect demand-aware prices within hotel policy"
+    ea_guid: "{E47C5FAA-A763-4f21-887E-CE5323B7335C}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: []
+  - proposed_id: "OUT-CurrentHotelReferenceInformationIsAvailableInTheMachineReadableFormat"
+    type: "Outcome"
+    name: "Current hotel reference information is available in the machine readable format"
+    ea_guid: "{1386FEE5-3F2E-413b-8473-E813267A646D}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Reference information is available in machine readable format"]
+  - proposed_id: "OUT-CustomerResponsesAndOffersReflectCurrentHotelInformation"
+    type: "Outcome"
+    name: "Customer responses and offers reflect current hotel information"
+    ea_guid: "{C66DF56F-DAB5-4bf4-AA06-9572AAD6445A}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Responses_and_headers reflect current hotel information", "Solution Concept Diagram"]
+  - proposed_id: "OUT-CustomerResponsesAndOffersReflectCurrentHotelInformation"
+    type: "Outcome"
+    name: "Customer responses and offers reflect current hotel information"
+    ea_guid: "{68E5AEAA-5F00-43a7-B55B-01153D5FF666}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Value Stream Viewpoint"]
+    same_as: "{C66DF56F-DAB5-4bf4-AA06-9572AAD6445A}"
+  - proposed_id: "OUT-DesignatedHotelStaffReceiveNotificationsOfDetectedFailures"
+    type: "Outcome"
+    name: "Designated hotel staff receive notifications of detected failures"
+    ea_guid: "{803E9796-0BF1-6EAC-8EBA-ADEDFBAFAA24}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Hotel staff receives failiure notifications", "Solution Concept Diagram"]
+  - proposed_id: "OUT-FailedOrExcessivelyDelayedTestResponsesAreDetected"
+    type: "Outcome"
+    name: "Failed or excessively delayed test responses are detected"
+    ea_guid: "{A8CDDDC3-DFB1-940D-A226-BBF5485FE9EA}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Failed or delayed messages are detected"]
+  - proposed_id: "OUT-HostAndEmailServiceAvailabilityFailuresAreDetected"
+    type: "Outcome"
+    name: "Host and email-service availability failures are detected"
+    ea_guid: "{BBDA39B0-1FC3-CFB6-84F2-848BC89A1E03}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Host and email-service availability failiures detected", "Solution Concept Diagram"]
+  - proposed_id: "OUT-NonStandardSensitiveOrUncertainCustomerInquiriesAreReviewedAndHandledByHotelStaff"
+    type: "Outcome"
+    name: "Non-standard, sensitive, or uncertain customer inquiries are reviewed and handled by hotel staff"
+    ea_guid: "{A7860F5F-4EE6-44ab-947F-51A32285196F}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Solution Concept Diagram", "Value Stream Viewpoint"]
+  - proposed_id: "OUT-NonStandardSensitiveOrUncertainCustomerRequestsAreReviewedAndHandledByHotelStaff"
+    type: "Outcome"
+    name: "Non-standard, sensitive, or uncertain customer requests are reviewed and handled by hotel staff."
+    ea_guid: "{86D0E231-F31A-9D72-894A-452807F83608}"
+    package: "Strategy Viewpoint"
+    diagrams: ["Strategy Viewpoint"]
+  - proposed_id: "OUT-NonStandardSensitiveOrUncertainCustomerRequestsAreReviewedAndHandledByHotelStaff"
+    type: "Outcome"
+    name: "Non-standard, sensitive, or uncertain customer requests are reviewed and handled by hotel staff."
+    ea_guid: "{9B842D69-43C4-3EE2-9A75-36540454D1C6}"
+    package: "Email generation strategy viewpoint"
+    diagrams: []
+    same_as: "{86D0E231-F31A-9D72-894A-452807F83608}"
+  - proposed_id: "OUT-StaffMaintainHotelInformationTroughControlledInterface"
+    type: "Outcome"
+    name: "Staff maintain hotel information trough controlled interface"
+    ea_guid: "{85C99DB1-5F3B-4fa3-BA58-6A1C05B787D7}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Solution Concept Diagram", "Staff maintain information trough controlled interface"]
+  - proposed_id: "OUT-StandardCustomerEmailReceiveSystemGeneratedReplies"
+    type: "Outcome"
+    name: "Standard customer email receive system-generated replies"
+    ea_guid: "{8D136FDC-8F91-5F47-A440-D5CFF3F5500A}"
+    package: "Email generation strategy viewpoint"
+    diagrams: ["Strategy Viewpoint"]
+  - proposed_id: "OUT-StandardCustomerInquiriesReceiveAIGeneratedResponses"
+    type: "Outcome"
+    name: "Standard customer inquiries receive AI-generated responses"
+    ea_guid: "{65481FF6-F783-4fb7-A52D-12F4B31020E8}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Solution Concept Diagram", "Value Stream Viewpoint"]
+  # --- Principle (3)
+  - proposed_id: "PR-AutomationBasedOnMaintainedHotelInformationAndHumanOversight"
+    type: "Principle"
+    name: "Automation based on maintained hotel information and human oversight"
+    ea_guid: "{749B6A5A-E622-41b9-ADD0-BB76FB324843}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support"]
+  - proposed_id: "PR-EmailServiceHealthMustBeVerifiedThroughAvailabilityAndResponseCapabilityChecks"
+    type: "Principle"
+    name: "Email-service health must be verified through availability and response-capability checks"
+    ea_guid: "{939B57A4-B3A4-E009-A048-9A3BD91085DC}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring"]
+  - proposed_id: "PR-HotelInformationAndPricingRulesMustRemainUpToDateAndUnderHotelControl"
+    type: "Principle"
+    name: "Hotel information and pricing rules must remain up to date and under hotel control"
+    ea_guid: "{09C6D87E-7061-44d4-BF0E-9012E25120D5}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth"]
+  # --- Requirement (12)
+  - proposed_id: "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"
+    type: "Requirement"
+    name: "AI adjusted prices must never superset staff base prices"
+    ea_guid: "{28D31C49-BD92-4d25-9FE7-E8746A628003}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth"]
+  - proposed_id: "R-CheckEmailServiceAvailability"
+    type: "Requirement"
+    name: "Check email-service availability"
+    ea_guid: "{90D042D4-A6F3-202D-B2D7-32841C4BF806}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-CheckHostAvailabilityPeriodically"
+    type: "Requirement"
+    name: "Check host availability periodically"
+    ea_guid: "{BA020CCD-989E-60BA-84E4-2449489B3C5D}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-EscalateRequestsRequiringHumanReview"
+    type: "Requirement"
+    name: "Escalate requests requiring human review"
+    ea_guid: "{DF06C366-B72D-4215-A405-B8F5F4A9523C}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Requirements Realization Viewpoint", "Value Stream Viewpoint"]
+  - proposed_id: "R-MaintainBasePricesAndPricingRules"
+    type: "Requirement"
+    name: "Maintain base prices and pricing rules."
+    ea_guid: "{D4710F68-890A-419a-9B92-8ADDE41B2457}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-NotifyStaffOfDetectedFailures"
+    type: "Requirement"
+    name: "Notify staff of detected failures"
+    ea_guid: "{80F77C88-C80E-FB51-8F49-E34FE9212F9D}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-OnlyAuthorizedStaffMayModifyHotelReferenceData"
+    type: "Requirement"
+    name: "Only authorized staff may modify hotel reference data"
+    ea_guid: "{26B05A95-48C8-462f-B612-5E2FF3B48EC5}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-ProvideAStaffMaintenanceInterface"
+    type: "Requirement"
+    name: "Provide a staff maintenance interface"
+    ea_guid: "{AF8C5CBE-970B-4f1e-82E5-C2644341F300}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-RecordInformationChangeHistory"
+    type: "Requirement"
+    name: "Record information-change history"
+    ea_guid: "{CD86675E-8BEE-4948-AC01-4CDA4405B154}"
+    package: "Creation and maintenance of hotel information source of truth"
+    diagrams: ["Creation and maintenance of hotel information source of truth", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-SendScheduledTestEmails"
+    type: "Requirement"
+    name: "Send scheduled test emails"
+    ea_guid: "{A3FF74B7-DF9D-5814-BF78-F54D886EDABA}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  - proposed_id: "R-UseVerifiedHotelInformation"
+    type: "Requirement"
+    name: "Use verified hotel information"
+    ea_guid: "{8C5150A8-27F5-4751-B99D-058518704831}"
+    package: "Automatic email support"
+    diagrams: ["Automatic email support", "Requirements Realization Viewpoint", "Value Stream Viewpoint"]
+  - proposed_id: "R-VerifyTestResponsesWithinTheDefinedTimeLimit"
+    type: "Requirement"
+    name: "Verify test responses within the defined time limit"
+    ea_guid: "{AAB6FFBA-84D7-DF12-9773-7E4F90755FCF}"
+    package: "Email service availability and response capability monitoring"
+    diagrams: ["Email service availability and response capability monitoring", "Requirements Realization Viewpoint"]
+  # --- BusinessActor (9)
+  - proposed_id: "ACT-Accountant"
+    type: "BusinessActor"
+    name: "Accountant"
+    ea_guid: "{A976A7B2-7F71-B86D-9F61-3AE6AA481140}"
+    package: "Organization Viewpoint"
+    diagrams: ["Organization Viewpoint"]
+  - proposed_id: "ACT-Employees"
+    type: "BusinessActor"
+    name: "Employees"
+    ea_guid: "{904B99D3-3B96-A29A-A203-FF640406747A}"
+    package: "Organization Viewpoint"
+    diagrams: ["Organization Viewpoint"]
+  - proposed_id: "ACT-HotelManager"
+    type: "BusinessActor"
+    name: "Hotel Manager"
+    ea_guid: "{20B4C041-61C9-4332-AC1D-BE007B4DEF69}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "ACT-HotelTilia"
+    type: "BusinessActor"
+    name: "Hotel Tilia"
+    ea_guid: "{AAECEACD-2DEE-6E2B-B3B9-526D0239832A}"
+    package: "Organization Viewpoint"
+    diagrams: ["Organization Viewpoint"]
+  - proposed_id: "ACT-HotelManagerReceptionist"
+    type: "BusinessActor"
+    name: "Hotel manager/receptionist"
+    ea_guid: "{BB6014FE-8A12-4d11-B783-96328C7D489F}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Business Process Cooperation Viewpoint", "Cooperation viewpoints"]
+  - proposed_id: "ACT-Management"
+    type: "BusinessActor"
+    name: "Management"
+    ea_guid: "{A8E8F98D-52FE-0CD6-9DC5-F842E77FAA5F}"
+    package: "Organization Viewpoint"
+    diagrams: ["Organization Viewpoint"]
+  - proposed_id: "ACT-Manager"
+    type: "BusinessActor"
+    name: "Manager"
+    ea_guid: "{973E68E8-514A-F893-9CDA-8AFEECB215BF}"
+    package: "Organization Viewpoint"
+    diagrams: ["Layered Viewpoint", "Organization Viewpoint", "Product Viewpoint", "Service Realization Viewpoint", "Solution Concept Diagram"]
+  - proposed_id: "ACT-Owner"
+    type: "BusinessActor"
+    name: "Owner"
+    ea_guid: "{23FAB5AE-3DE2-4146-A0DE-E418643776E4}"
+    package: "Organization Viewpoint"
+    diagrams: ["Organization Viewpoint"]
+  - proposed_id: "ACT-Receptionist"
+    type: "BusinessActor"
+    name: "Receptionist"
+    ea_guid: "{8C18CA7C-7400-6F69-8CD5-F10E3DF67DA4}"
+    package: "Organization Viewpoint"
+    diagrams: ["Layered Viewpoint", "Organization Viewpoint", "Product Viewpoint", "Service Realization Viewpoint", "Solution Concept Diagram"]
+  # --- BusinessRole (2)
+  - proposed_id: "ROLE-HotelInquiryHandler"
+    type: "BusinessRole"
+    name: "Hotel Inquiry Handler"
+    ea_guid: "{8902D352-1905-448f-ACFC-80D874354C58}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Business Process Cooperation Viewpoint", "Cooperation viewpoints", "Layered Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "ROLE-ResponseRuleAdministrator"
+    type: "BusinessRole"
+    name: "Response Rule Administrator"
+    ea_guid: "{2BA53251-C3FC-4477-8145-E818C7E00EC8}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Layered Viewpoint", "Service Realization Viewpoint"]
+  # --- BusinessService (6)
+  - proposed_id: "BS-HotelInquiryAnsweringService"
+    type: "BusinessService"
+    name: "Hotel Inquiry Answering Service"
+    ea_guid: "{15E69EE0-BD00-4662-817B-54209ADACFBB}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Layered Viewpoint", "Requirements Realization Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BS-HotelInquiryAnsweringService"
+    type: "BusinessService"
+    name: "Hotel Inquiry Answering Service"
+    ea_guid: "{BA3E23B6-9BE5-3A43-9BA5-8CD6453BACD9}"
+    package: "Layered Viewpoint"
+    diagrams: ["Product Viewpoint", "Solution Concept Diagram"]
+    same_as: "{15E69EE0-BD00-4662-817B-54209ADACFBB}"
+  - proposed_id: "BS-RuleManagementService"
+    type: "BusinessService"
+    name: "Rule Management Service"
+    ea_guid: "{4E3DF3B5-F2F4-4bfd-AAB9-12DCE84660EC}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Layered Viewpoint", "Requirements Realization Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BS-RuleManagementService"
+    type: "BusinessService"
+    name: "Rule Management Service"
+    ea_guid: "{8A3706B1-1BB1-4eae-A4B5-1E5408C5C1DA}"
+    package: "Layered Viewpoint"
+    diagrams: ["Product Viewpoint", "Solution Concept Diagram"]
+    same_as: "{4E3DF3B5-F2F4-4bfd-AAB9-12DCE84660EC}"
+  - proposed_id: "BS-ServiceMonitoringAndAlertingService"
+    type: "BusinessService"
+    name: "Service Monitoring and Alerting Service"
+    ea_guid: "{E5A65793-BA6A-487c-89E4-B51356CC2324}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Layered Viewpoint", "Requirements Realization Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BS-ServiceMonitoringAndAlertingService"
+    type: "BusinessService"
+    name: "Service Monitoring and Alerting Service"
+    ea_guid: "{2910DE77-416A-497e-A473-C20394043DAB}"
+    package: "Layered Viewpoint"
+    diagrams: ["Product Viewpoint", "Solution Concept Diagram"]
+    same_as: "{E5A65793-BA6A-487c-89E4-B51356CC2324}"
+  # --- BusinessProcess (25)
+  - proposed_id: "BP-CheckServiceAvailability"
+    type: "BusinessProcess"
+    name: "Check Service Availability"
+    ea_guid: "{76E637FD-EC94-4ef6-B7E2-1798025ED6AB}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-CheckManuallyHotelInformation"
+    type: "BusinessProcess"
+    name: "Check manually hotel information"
+    ea_guid: "{02D14853-E689-4430-90FF-6463BD8FB4EA}"
+    package: "Business Process Cooperation Viewpoint"
+    diagrams: ["Business Process Cooperation Viewpoint"]
+  - proposed_id: "BP-EditResponseRules"
+    type: "BusinessProcess"
+    name: "Edit Response Rules"
+    ea_guid: "{E7210FB5-1C34-4d69-871A-9F0163FEBE73}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-EmailCommunication"
+    type: "BusinessProcess"
+    name: "Email communication"
+    ea_guid: "{8EA5DE9B-7172-4453-A926-33559EE48522}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "BP-FetchUnreadEmails"
+    type: "BusinessProcess"
+    name: "Fetch unread emails"
+    ea_guid: "{FE761E62-981D-41a6-9924-2077C0A9DC92}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-GenerateAndSendAutomatedResponse"
+    type: "BusinessProcess"
+    name: "Generate and Send Automated Response"
+    ea_guid: "{A093A160-C4A2-4832-A092-B9B86EA4BBD4}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-GenerateAndSendAutomatedResponse"
+    type: "BusinessProcess"
+    name: "Generate and Send Automated Response"
+    ea_guid: "{711467D7-5E08-4da1-B445-61CDD91CAB44}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+    same_as: "{A093A160-C4A2-4832-A092-B9B86EA4BBD4}"
+  - proposed_id: "BP-HandleInquiryAndSendResponseManually"
+    type: "BusinessProcess"
+    name: "Handle Inquiry and Send Response Manually"
+    ea_guid: "{9E9C852B-3DE3-486e-A0BF-E54C6968566E}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-HotelPricingChanged"
+    type: "BusinessProcess"
+    name: "Hotel Pricing Changed"
+    ea_guid: "{27C75774-93FC-4ef4-A042-3D8541F18A24}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-MaintainHotelReferenceInformation"
+    type: "BusinessProcess"
+    name: "Maintain Hotel Reference Information"
+    ea_guid: "{CED1FFAD-07DC-4373-AF73-F75F01B541C4}"
+    package: "Application Usage Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BP-ManageAutomatedHotelInquiryResponseRules"
+    type: "BusinessProcess"
+    name: "Manage Automated Hotel Inquiry Response Rules"
+    ea_guid: "{4812F9AD-0F51-46fd-A25C-FFF1F8EBBFAF}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Requirements Realization Viewpoint"]
+  - proposed_id: "BP-ManageHotelGuestEmailCommunication"
+    type: "BusinessProcess"
+    name: "Manage Hotel Guest Email Communication"
+    ea_guid: "{486BB6BB-F68D-43c2-BDD8-A62CB8743432}"
+    package: "Application Usage Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BP-MonitorEmailServiceAvaibilityAndResponseCapability"
+    type: "BusinessProcess"
+    name: "Monitor Email Service Avaibility and Response Capability"
+    ea_guid: "{E074E3AD-D04F-49ce-A322-5A9BD542102F}"
+    package: "Application Usage Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BP-MonitorHotelInquiryService"
+    type: "BusinessProcess"
+    name: "Monitor Hotel Inquiry Service"
+    ea_guid: "{B863AD98-5632-4a26-95F4-9585AAFD0929}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Requirements Realization Viewpoint"]
+  - proposed_id: "BP-ProcessCustomerHotelInquiries"
+    type: "BusinessProcess"
+    name: "Process Customer Hotel Inquiries"
+    ea_guid: "{E766F7F4-B92C-49fb-A37E-CA86EEEA718C}"
+    package: "Application Usage Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Service Realization Viewpoint"]
+  - proposed_id: "BP-ProcessCustomerHotelInquiries"
+    type: "BusinessProcess"
+    name: "Process Customer Hotel Inquiries"
+    ea_guid: "{497FFAFB-5501-46ce-BD18-E1BA09DB2783}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints", "Requirements Realization Viewpoint"]
+    same_as: "{E766F7F4-B92C-49fb-A37E-CA86EEEA718C}"
+  - proposed_id: "BP-ProcessCustomerHotelInquiries"
+    type: "BusinessProcess"
+    name: "Process Customer Hotel Inquiries"
+    ea_guid: "{28D2E737-D89B-4539-847D-5142E425CFDE}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+    same_as: "{E766F7F4-B92C-49fb-A37E-CA86EEEA718C}"
+  - proposed_id: "BP-ReadEmails"
+    type: "BusinessProcess"
+    name: "Read emails"
+    ea_guid: "{06ED5ABA-8BB5-4ff2-A330-74F3A1D95B77}"
+    package: "Business Process Cooperation Viewpoint"
+    diagrams: ["Business Process Cooperation Viewpoint"]
+  - proposed_id: "BP-ReceiveAndAnalyzeCustomerInquiry"
+    type: "BusinessProcess"
+    name: "Receive and Analyze Customer Inquiry"
+    ea_guid: "{16123BC5-C63F-4f28-B85E-9CC9F74E9206}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  - proposed_id: "BP-RespondToCustomer"
+    type: "BusinessProcess"
+    name: "Respond to customer"
+    ea_guid: "{0AA5DCDB-F94E-4cca-BBEA-D6972A28D45F}"
+    package: "Business Process Cooperation Viewpoint"
+    diagrams: ["Business Process Cooperation Viewpoint"]
+  - proposed_id: "BP-RespondToCustomerInquiry"
+    type: "BusinessProcess"
+    name: "Respond to customer Inquiry"
+    ea_guid: "{D13C56D5-E546-4b0a-92D6-3A53218E2F01}"
+    package: "Business Process Cooperation Viewpoint"
+    diagrams: ["Business Process Cooperation Viewpoint"]
+  - proposed_id: "BP-SaveValidatedRules"
+    type: "BusinessProcess"
+    name: "Save Validated Rules"
+    ea_guid: "{9C1A4583-7EBF-4ffb-85CE-B074911BD1D9}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-SendFailiureAlert"
+    type: "BusinessProcess"
+    name: "Send Failiure Alert"
+    ea_guid: "{B56B435D-3F6F-4ccb-ADA2-B55E3AF5F91A}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-TestInquiryProcessingViaEmail"
+    type: "BusinessProcess"
+    name: "Test Inquiry Processing via Email"
+    ea_guid: "{48F145AC-49FB-47be-99F6-82C38FD05B0D}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BP-ValidateRuleChanges"
+    type: "BusinessProcess"
+    name: "Validate Rule Changes"
+    ea_guid: "{04264F2C-2C04-4c3c-894B-C687E04FD799}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  # --- BusinessEvent (8)
+  - proposed_id: "BE-AvailabilityCheckDue"
+    type: "BusinessEvent"
+    name: "Availability Check Due"
+    ea_guid: "{2E4D26D9-ED7D-41d0-93B8-80FACB792E96}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BE-CustomerInquiryReceived"
+    type: "BusinessEvent"
+    name: "Customer Inquiry Received"
+    ea_guid: "{43517F45-176C-419e-B97E-580A1EE8C601}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  - proposed_id: "BE-DailyFunctionalTestDue"
+    type: "BusinessEvent"
+    name: "Daily Functional Test Due"
+    ea_guid: "{4FF4B34A-83E9-4cb1-9380-FEA76A1550D8}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BE-FailureAlertSentToHotelRepresentatives"
+    type: "BusinessEvent"
+    name: "Failure Alert Sent to Hotel Representatives"
+    ea_guid: "{139D29D5-CE4F-4411-8927-01C43F6C93A4}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  - proposed_id: "BE-HotelServiceAvailabilityChanged"
+    type: "BusinessEvent"
+    name: "Hotel Service Availability Changed"
+    ea_guid: "{005D5929-D875-480e-A5E4-8A38F41A4D76}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  - proposed_id: "BE-ResponseRulesUpdated"
+    type: "BusinessEvent"
+    name: "Response Rules Updated"
+    ea_guid: "{0E5A0FCE-3A3E-437e-BDC2-50600A86A874}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  - proposed_id: "BE-ResponseSentToCustomer"
+    type: "BusinessEvent"
+    name: "Response Sent to Customer"
+    ea_guid: "{EFE6B2ED-A497-47d5-A1F6-FF3167BB3A6B}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  - proposed_id: "BE-SendResponseToCustomer"
+    type: "BusinessEvent"
+    name: "Send response to customer"
+    ea_guid: "{A0D396DC-DF4D-4e9f-9A21-559E4A81D691}"
+    package: "Cooperation viewpoints"
+    diagrams: []
+  # --- BusinessObject (8)
+  - proposed_id: "BO-AutomatedInquiryResponsePolicy"
+    type: "BusinessObject"
+    name: "Automated Inquiry Response Policy"
+    ea_guid: "{2E4AF690-DC8D-4934-BF62-1F8BA048AA3C}"
+    package: "Information Structure Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Information Structure Viewpoint"]
+  - proposed_id: "BO-GeneratedAnswer"
+    type: "BusinessObject"
+    name: "Generated answer"
+    ea_guid: "{68E2433B-895E-410b-A850-97128D6E9993}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BO-HotelInquiryResponseRulesAndPrice"
+    type: "BusinessObject"
+    name: "Hotel Inquiry Response Rules and Price"
+    ea_guid: "{E5117845-A37F-4ec7-A1B7-8BAC1E6ABEC9}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BO-InquiryHandlingRecords"
+    type: "BusinessObject"
+    name: "Inquiry Handling Records"
+    ea_guid: "{3E44CE8E-2E6C-45d6-BA3F-C4354E511641}"
+    package: "Information Structure Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Information Structure Viewpoint"]
+  - proposed_id: "BO-InquiryEmail"
+    type: "BusinessObject"
+    name: "Inquiry email"
+    ea_guid: "{F2BA60FA-0F8B-4321-9E8C-E142AA907280}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Requirements Realization Viewpoint"]
+  - proposed_id: "BO-ManuallyWrittenResponse"
+    type: "BusinessObject"
+    name: "Manually written response"
+    ea_guid: "{53125EB4-B782-47c8-87A4-C1CE07ADA267}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  - proposed_id: "BO-MonitoringSettings"
+    type: "BusinessObject"
+    name: "Monitoring Settings"
+    ea_guid: "{ACA8B51D-BF8F-464d-B674-5DA3BC9BC12F}"
+    package: "Information Structure Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Information Structure Viewpoint"]
+  - proposed_id: "BO-PredefinedTestEmail"
+    type: "BusinessObject"
+    name: "Predefined Test Email"
+    ea_guid: "{5E8FB0F3-EEA9-4928-A40A-922E2D33F440}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  # --- BusinessInterface (4)
+  - proposed_id: "BI-EmailInterface"
+    type: "BusinessInterface"
+    name: "Email interface"
+    ea_guid: "{B39B0B0B-4F76-FBC5-B3A2-04FBF073D88D}"
+    package: "Layered Viewpoint"
+    diagrams: ["Product Viewpoint", "Solution Concept Diagram"]
+  - proposed_id: "BI-HotelEmailRuleConfigurationInterface"
+    type: "BusinessInterface"
+    name: "Hotel email rule configuration interface"
+    ea_guid: "{F811A0E6-E96A-47a8-8B7C-1A416771730D}"
+    package: "Layered Viewpoint"
+    diagrams: ["Product Viewpoint", "Solution Concept Diagram"]
+  - proposed_id: "BI-PaymentMapperInterface"
+    type: "BusinessInterface"
+    name: "Payment Mapper Interface"
+    ea_guid: "{A1599472-C1C0-6931-A1BF-EAA28DEDE210}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "BI-RuleManagementPortal"
+    type: "BusinessInterface"
+    name: "Rule Management Portal"
+    ea_guid: "{8FE29829-3DE2-4c9b-9E67-ADC7C5143F3C}"
+    package: "Cooperation viewpoints"
+    diagrams: ["Cooperation viewpoints"]
+  # --- Product (1)
+  - proposed_id: "PROD-AutomatedEmailAssistant"
+    type: "Product"
+    name: "Automated Email Assistant"
+    ea_guid: "{D8C656DB-3708-41db-B140-0D90E92919D1}"
+    package: "Product Viewpoint"
+    diagrams: ["Cooperation viewpoints", "Product Viewpoint"]
+  # --- ApplicationComponent (45)
+  - proposed_id: "AC-AutomatedInquiryResponseApplication"
+    type: "ApplicationComponent"
+    name: "Automated Inquiry Response Application"
+    ea_guid: "{0C1BA587-C0FC-42c8-85CF-9CBDD8028E8B}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AC-AutomatedInquiryResponseApplication"
+    type: "ApplicationComponent"
+    name: "Automated Inquiry Response Application"
+    ea_guid: "{85CF9CBD-D802-8E8B-8C32-729AF839795E}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{0C1BA587-C0FC-42c8-85CF-9CBDD8028E8B}"
+  - proposed_id: "AC-ConfigurationEditorAndReader"
+    type: "ApplicationComponent"
+    name: "Configuration Editor and Reader"
+    ea_guid: "{65974585-DBB7-4642-88EE-CE024F049F74}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-ConfigurationEditorAndReader"
+    type: "ApplicationComponent"
+    name: "Configuration Editor and Reader"
+    ea_guid: "{88EECE02-4F04-9F74-9B3D-6A68C723C9E3}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{65974585-DBB7-4642-88EE-CE024F049F74}"
+  - proposed_id: "AC-EmailValidationComponent"
+    type: "ApplicationComponent"
+    name: "Email Validation Component"
+    ea_guid: "{95C9F661-7E95-4310-8509-9DD3B4D8B7C8}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AC-EmailValidationComponent"
+    type: "ApplicationComponent"
+    name: "Email Validation Component"
+    ea_guid: "{85099DD3-B4D8-B7C8-B8D9-0368378E8D49}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{95C9F661-7E95-4310-8509-9DD3B4D8B7C8}"
+  - proposed_id: "AC-EmailHandler"
+    type: "ApplicationComponent"
+    name: "Email handler"
+    ea_guid: "{8649991F-9ED5-EC8B-AFB5-1F9564C67947}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-EmailReceiver"
+    type: "ApplicationComponent"
+    name: "Email receiver"
+    ea_guid: "{AFFF84FF-543B-2C33-9E3A-25BC2CDC8E41}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-EmailSender"
+    type: "ApplicationComponent"
+    name: "Email sender"
+    ea_guid: "{A59A9E89-CC22-5142-9656-6C2FD7094F3D}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-EmailService"
+    type: "ApplicationComponent"
+    name: "Email service"
+    ea_guid: "{A01C2149-D5B1-F19F-B0D4-A5723AE71C4F}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-EmailValidator"
+    type: "ApplicationComponent"
+    name: "Email validator"
+    ea_guid: "{A26FDBA2-5AAE-2E9D-848A-E12D43A98321}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-Horec"
+    type: "ApplicationComponent"
+    name: "Horec"
+    ea_guid: "{BCDDBCF1-1ADC-5EB9-9E5F-2180FF45BEF7}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-HorecClient"
+    type: "ApplicationComponent"
+    name: "Horec Client"
+    ea_guid: "{016E335B-FCE7-4e78-B7B7-0649B392FD2A}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-HorecClient"
+    type: "ApplicationComponent"
+    name: "Horec Client"
+    ea_guid: "{B7B70649-B392-FD2A-ADA3-192D397E38B5}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{016E335B-FCE7-4e78-B7B7-0649B392FD2A}"
+  - proposed_id: "AC-IncomingEmailRouter"
+    type: "ApplicationComponent"
+    name: "Incoming Email Router"
+    ea_guid: "{E1277C03-EEBB-45a5-BF8D-722E349CC802}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AC-IncomingEmailRouter"
+    type: "ApplicationComponent"
+    name: "Incoming Email Router"
+    ea_guid: "{BF8D722E-349C-C802-A050-3E10AE2F018F}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{E1277C03-EEBB-45a5-BF8D-722E349CC802}"
+  - proposed_id: "AC-InquiryProcessingApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Processing Application"
+    ea_guid: "{D941930A-3360-42a5-9E03-16473C05AD89}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Application layer", "Layered Viewpoint", "Technology Usage"]
+  - proposed_id: "AC-InquiryProcessingApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Processing Application"
+    ea_guid: "{E9FAF316-0BF7-4360-A006-3C48AF9BBE32}"
+    package: "Layered Viewpoint"
+    diagrams: ["Requirements Realization Viewpoint", "Solution Concept Diagram"]
+    same_as: "{D941930A-3360-42a5-9E03-16473C05AD89}"
+  - proposed_id: "AC-InquiryProcessingApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Processing Application"
+    ea_guid: "{9E031647-3C05-AD89-B65C-5680A73C7677}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{D941930A-3360-42a5-9E03-16473C05AD89}"
+  - proposed_id: "AC-InquiryServiceMonitoringApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Service Monitoring Application"
+    ea_guid: "{ED4CD22E-2ACB-40f0-9D94-52AE03616588}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Application layer", "Layered Viewpoint", "Technology Usage"]
+  - proposed_id: "AC-InquiryServiceMonitoringApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Service Monitoring Application"
+    ea_guid: "{92C530FC-9EFD-4b93-B3BE-50796D3DBE57}"
+    package: "Layered Viewpoint"
+    diagrams: ["Requirements Realization Viewpoint", "Solution Concept Diagram"]
+    same_as: "{ED4CD22E-2ACB-40f0-9D94-52AE03616588}"
+  - proposed_id: "AC-InquiryServiceMonitoringApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Service Monitoring Application"
+    ea_guid: "{BE002F17-6841-46b5-98A2-042F9F4A5772}"
+    package: "Layered Viewpoint"
+    diagrams: ["Requirements Realization Viewpoint"]
+    same_as: "{ED4CD22E-2ACB-40f0-9D94-52AE03616588}"
+  - proposed_id: "AC-InquiryServiceMonitoringApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry Service Monitoring Application"
+    ea_guid: "{9D9452AE-0361-6588-B9CF-CE4D82B0F9F2}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{ED4CD22E-2ACB-40f0-9D94-52AE03616588}"
+  - proposed_id: "AC-InquiryHandlingRulesConfigurationApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry handling rules configuration application"
+    ea_guid: "{0B5B9571-7F35-4c3a-AD57-9A9CE7873638}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Application layer", "Cooperation viewpoint", "Layered Viewpoint", "Technology Usage"]
+  - proposed_id: "AC-InquiryHandlingRulesConfigurationApplication"
+    type: "ApplicationComponent"
+    name: "Inquiry handling rules configuration application"
+    ea_guid: "{58D2E1CD-7BC7-4125-B38B-D43EAC4B1872}"
+    package: "Layered Viewpoint"
+    diagrams: ["Requirements Realization Viewpoint", "Solution Concept Diagram"]
+    same_as: "{0B5B9571-7F35-4c3a-AD57-9A9CE7873638}"
+  - proposed_id: "AC-MailBoxClientVersionForMonitoring"
+    type: "ApplicationComponent"
+    name: "MailBox Client (version for monitoring)"
+    ea_guid: "{303F403D-17B9-4d5f-B80F-619184BABB68}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Cooperation viewpoint"]
+  - proposed_id: "AC-MailboxClient"
+    type: "ApplicationComponent"
+    name: "Mailbox Client"
+    ea_guid: "{0363C370-AD48-4f55-B964-2AF5425F1B99}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-MailboxClient"
+    type: "ApplicationComponent"
+    name: "Mailbox Client"
+    ea_guid: "{B9642AF5-425F-1B99-AA04-CB65992008F3}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{0363C370-AD48-4f55-B964-2AF5425F1B99}"
+  - proposed_id: "AC-NetworkClient"
+    type: "ApplicationComponent"
+    name: "Network Client"
+    ea_guid: "{88F8F75D-6EA6-4926-9858-0345E55DF7AA}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-NetworkWatchdog"
+    type: "ApplicationComponent"
+    name: "Network Watchdog"
+    ea_guid: "{98580345-E55D-F7AA-A1BE-0D805CD4C804}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+  - proposed_id: "AC-Outlook"
+    type: "ApplicationComponent"
+    name: "Outlook"
+    ea_guid: "{B0DC5281-5B8A-8CAB-8594-161496AE30FE}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-RulesParser"
+    type: "ApplicationComponent"
+    name: "Rules parser"
+    ea_guid: "{A92109B9-1F73-4618-8719-0671C0953666}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-RulesValidator"
+    type: "ApplicationComponent"
+    name: "Rules validator"
+    ea_guid: "{D9EF16BA-0AC1-4681-A0DE-AC787CBE8B0A}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-SmallLanguageModel"
+    type: "ApplicationComponent"
+    name: "Small Language Model"
+    ea_guid: "{8D9788B0-54F0-B970-B14D-F6520CB37491}"
+    package: "Layered Viewpoint"
+    diagrams: ["Layered Viewpoint", "Requirements Realization Viewpoint"]
+  - proposed_id: "AC-SmallLanguageModel"
+    type: "ApplicationComponent"
+    name: "Small Language Model"
+    ea_guid: "{E49BEAEE-0874-473b-A1E3-F531AF714D0E}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Technology Usage"]
+    same_as: "{8D9788B0-54F0-B970-B14D-F6520CB37491}"
+  - proposed_id: "AC-SmallLanguageModel"
+    type: "ApplicationComponent"
+    name: "Small Language Model"
+    ea_guid: "{A1E3F531-AF71-4D0E-8365-181737A3E900}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{8D9788B0-54F0-B970-B14D-F6520CB37491}"
+  - proposed_id: "AC-SmallLanguageModelAIAssistent"
+    type: "ApplicationComponent"
+    name: "Small Language Model (AI assistent)"
+    ea_guid: "{941B411E-ADE8-0A3E-AA84-B63806A2E6EB}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AC-UpdatedRulesValidator"
+    type: "ApplicationComponent"
+    name: "Updated Rules Validator"
+    ea_guid: "{8A868D41-2894-4620-A96F-0E1E79887296}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-UpdatedRulesValidator"
+    type: "ApplicationComponent"
+    name: "Updated Rules Validator"
+    ea_guid: "{A96F0E1E-7988-7296-AA8B-3B78E49FFA86}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{8A868D41-2894-4620-A96F-0E1E79887296}"
+  - proposed_id: "AC-ValidatorForGeneratedReply"
+    type: "ApplicationComponent"
+    name: "Validator for Generated reply"
+    ea_guid: "{60517782-5235-4ac0-82E6-897C4987ABB7}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-ValidatorForGeneratedReply"
+    type: "ApplicationComponent"
+    name: "Validator for Generated reply"
+    ea_guid: "{82E6897C-4987-ABB7-AE9B-C629E52E970B}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{60517782-5235-4ac0-82E6-897C4987ABB7}"
+  - proposed_id: "AC-WebApplicationBackend"
+    type: "ApplicationComponent"
+    name: "WebApplication Backend"
+    ea_guid: "{E9ECB3CA-F4D4-4c28-BB43-EAC199017BAC}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-WebApplicationBackend"
+    type: "ApplicationComponent"
+    name: "WebApplication Backend"
+    ea_guid: "{BB43EAC1-9901-7BAC-B757-CC04D9ECAD18}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{E9ECB3CA-F4D4-4c28-BB43-EAC199017BAC}"
+  - proposed_id: "AC-WebApplicationFrontend"
+    type: "ApplicationComponent"
+    name: "WebApplication Frontend"
+    ea_guid: "{50765930-721B-4aac-9A9B-1F1AD82B9AEE}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AC-WebApplicationFrontend"
+    type: "ApplicationComponent"
+    name: "WebApplication Frontend"
+    ea_guid: "{9A9B1F1A-D82B-9AEE-BF5E-A80D29BB9333}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{50765930-721B-4aac-9A9B-1F1AD82B9AEE}"
+  # --- ApplicationService (11)
+  - proposed_id: "AS-ExternalServiceTiliaEmailDomainService"
+    type: "ApplicationService"
+    name: "<<External Service>> Tilia Email Domain Service"
+    ea_guid: "{4FB68970-4422-4f2f-B9F6-C897C92E59FF}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AS-ExternalServiceTiliaEmailDomainService"
+    type: "ApplicationService"
+    name: "<<External Service>> Tilia Email Domain Service"
+    ea_guid: "{B9F6C897-C92E-59FF-9D8C-3E755DEB9003}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{4FB68970-4422-4f2f-B9F6-C897C92E59FF}"
+  - proposed_id: "AS-ExternalServiceHorecPMSService"
+    type: "ApplicationService"
+    name: "<<External service>> Horec PMS service"
+    ea_guid: "{8F62EC4F-3FA9-064B-AEDE-3E9ACC06B5C2}"
+    package: "Layered Viewpoint"
+    diagrams: ["Solution Concept Diagram"]
+  - proposed_id: "AS-ExternalServiceHorecPMSService"
+    type: "ApplicationService"
+    name: "<<External service>> Horec PMS service"
+    ea_guid: "{D1042A3C-E367-46cf-B43F-7EDF1DF3D4A1}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+    same_as: "{8F62EC4F-3FA9-064B-AEDE-3E9ACC06B5C2}"
+  - proposed_id: "AS-ExternalServiceHorecPMSService"
+    type: "ApplicationService"
+    name: "<<External service>> Horec PMS service"
+    ea_guid: "{B43F7EDF-1DF3-D4A1-92A3-994B054CB394}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{8F62EC4F-3FA9-064B-AEDE-3E9ACC06B5C2}"
+  - proposed_id: "AS-ExternalServiceTiliaDomainEmailService"
+    type: "ApplicationService"
+    name: "<<External service>> Tilia domain email service"
+    ea_guid: "{A00D0A2D-6B90-D4C2-B873-96C48B728CB4}"
+    package: "Layered Viewpoint"
+    diagrams: ["Solution Concept Diagram"]
+  - proposed_id: "AS-CoreSystemMonitoringService"
+    type: "ApplicationService"
+    name: "Core system monitoring service"
+    ea_guid: "{E8F64594-099E-4f4c-88EA-9BA97AD67C72}"
+    package: "Layered Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Product Viewpoint", "Requirements Realization Viewpoint", "Service Realization Viewpoint", "Solution Concept Diagram"]
+  - proposed_id: "AS-HorecGatewayService"
+    type: "ApplicationService"
+    name: "Horec gateway service"
+    ea_guid: "{98189619-688C-74E6-A12B-36BA3E471AF2}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "AS-InquiryProcessingRuleConfigurationService"
+    type: "ApplicationService"
+    name: "Inquiry Processing Rule Configuration Service"
+    ea_guid: "{765D718D-50BD-43bd-84FA-55E4FAC95021}"
+    package: "Layered Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Product Viewpoint", "Requirements Realization Viewpoint", "Service Realization Viewpoint", "Solution Concept Diagram"]
+  - proposed_id: "AS-InquiryProcessingService"
+    type: "ApplicationService"
+    name: "Inquiry Processing Service"
+    ea_guid: "{888172D9-AD30-5FC6-8915-CE630420958F}"
+    package: "Layered Viewpoint"
+    diagrams: ["Application Usage Viewpoint", "Layered Viewpoint", "Product Viewpoint", "Requirements Realization Viewpoint", "Service Realization Viewpoint", "Solution Concept Diagram"]
+  - proposed_id: "AS-OutlookGateway"
+    type: "ApplicationService"
+    name: "Outlook gateway"
+    ea_guid: "{8EB45EBC-DB11-2315-A31F-C8FBAE8F7DFB}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  # --- ApplicationInterface (17)
+  - proposed_id: "AI-BackendAPI"
+    type: "ApplicationInterface"
+    name: "Backend API"
+    ea_guid: "{24EF38F3-F462-493a-B407-32C04EBC0153}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AI-BackendAPI"
+    type: "ApplicationInterface"
+    name: "Backend API"
+    ea_guid: "{B40732C0-4EBC-0153-B60A-4CE339402E49}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{24EF38F3-F462-493a-B407-32C04EBC0153}"
+  - proposed_id: "AI-EmailAccessService"
+    type: "ApplicationInterface"
+    name: "Email Access Service"
+    ea_guid: "{1D1CE89D-627F-4d64-8037-89704BE88427}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AI-EmailAccessService"
+    type: "ApplicationInterface"
+    name: "Email Access Service"
+    ea_guid: "{80378970-4BE8-8427-B8DE-8F898D387C0B}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{1D1CE89D-627F-4d64-8037-89704BE88427}"
+  - proposed_id: "AI-EmailRuleConfigurationInterface"
+    type: "ApplicationInterface"
+    name: "Email rule configuration interface"
+    ea_guid: "{B6E9A940-9F79-418a-9E74-942EDD5538D2}"
+    package: "Layered Viewpoint"
+    diagrams: ["Requirements Realization Viewpoint"]
+  - proposed_id: "AI-FrontendAPI"
+    type: "ApplicationInterface"
+    name: "Frontend API"
+    ea_guid: "{3D99B46B-1E55-4b57-B865-4C8D1AC0FB71}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AI-FrontendAPI"
+    type: "ApplicationInterface"
+    name: "Frontend API"
+    ea_guid: "{B8654C8D-1AC0-FB71-AB25-E0E5D8C42F06}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{3D99B46B-1E55-4b57-B865-4C8D1AC0FB71}"
+  - proposed_id: "AI-Horec"
+    type: "ApplicationInterface"
+    name: "Horec"
+    ea_guid: "{A71FC060-74C6-CA47-8839-D6A3FCF344EB}"
+    package: "Layered Viewpoint"
+    diagrams: ["Solution Concept Diagram"]
+  - proposed_id: "AI-HorecAPI"
+    type: "ApplicationInterface"
+    name: "Horec API"
+    ea_guid: "{22597057-6ACA-4b87-A606-B5563D6ECB14}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AI-HorecAPI"
+    type: "ApplicationInterface"
+    name: "Horec API"
+    ea_guid: "{A606B556-3D6E-CB14-BA37-F6EB45E55808}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{22597057-6ACA-4b87-A606-B5563D6ECB14}"
+  - proposed_id: "AI-InternalNetworkGateway"
+    type: "ApplicationInterface"
+    name: "Internal Network Gateway"
+    ea_guid: "{CDED5318-F4ED-4d6b-BA25-84BE1876AEE5}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AI-InternalNetworkGateway"
+    type: "ApplicationInterface"
+    name: "Internal Network Gateway"
+    ea_guid: "{BA2584BE-1876-AEE5-B4DE-58B7C0CDA1FD}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{CDED5318-F4ED-4d6b-BA25-84BE1876AEE5}"
+  - proposed_id: "AI-TiliaMailInterface"
+    type: "ApplicationInterface"
+    name: "Tilia Mail Interface"
+    ea_guid: "{38AB9A5D-6319-4f34-A1C0-7016D3B96050}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AI-TiliaMailInterface"
+    type: "ApplicationInterface"
+    name: "Tilia Mail Interface"
+    ea_guid: "{A1C07016-D3B9-6050-9025-4B2CAB97D764}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{38AB9A5D-6319-4f34-A1C0-7016D3B96050}"
+  - proposed_id: "AI-TiliaEmailDomain"
+    type: "ApplicationInterface"
+    name: "Tilia email domain"
+    ea_guid: "{A0F18F72-0E0E-DDEB-8D08-23A1AF1DFA02}"
+    package: "Layered Viewpoint"
+    diagrams: ["Solution Concept Diagram"]
+  - proposed_id: "AI-WebGUI"
+    type: "ApplicationInterface"
+    name: "Web GUI"
+    ea_guid: "{667A8C47-0FCA-48ff-AAA8-709E0F88B634}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "AI-WebGUI"
+    type: "ApplicationInterface"
+    name: "Web GUI"
+    ea_guid: "{AAA8709E-0F88-B634-8944-B1CE89A8C417}"
+    package: "Cooperation viewpoint"
+    diagrams: ["Cooperation viewpoint"]
+    same_as: "{667A8C47-0FCA-48ff-AAA8-709E0F88B634}"
+  # --- ApplicationFunction (4)
+  - proposed_id: "AF-DetermineEmailHandlingMode"
+    type: "ApplicationFunction"
+    name: "Determine Email Handling Mode"
+    ea_guid: "{911FB9BE-A013-4e8c-B79C-3BAAD33B156C}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AF-DetermineEmailHandlingMode"
+    type: "ApplicationFunction"
+    name: "Determine Email Handling Mode"
+    ea_guid: "{B79C3BAA-D33B-156C-908E-45E65CFCD507}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{911FB9BE-A013-4e8c-B79C-3BAAD33B156C}"
+  - proposed_id: "AF-ValidateOutcomingResponse"
+    type: "ApplicationFunction"
+    name: "Validate Outcoming Response"
+    ea_guid: "{023B889E-6F8C-41ab-BE77-756483F3AD04}"
+    package: "Application Structure viewpoint"
+    diagrams: []
+  - proposed_id: "AF-ValidateOutcomingResponse"
+    type: "ApplicationFunction"
+    name: "Validate Outcoming Response"
+    ea_guid: "{BE777564-83F3-AD04-821E-471CEE48DC27}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{023B889E-6F8C-41ab-BE77-756483F3AD04}"
+  # --- DataObject (15)
+  - proposed_id: "DO-AlertEmailTemplate"
+    type: "DataObject"
+    name: "Alert Email Template"
+    ea_guid: "{8D9FFE8F-3542-4b05-ACD2-F4B984A13BE3}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Information Structure Viewpoint"]
+  - proposed_id: "DO-EmailProcessingRecords"
+    type: "DataObject"
+    name: "Email Processing Records"
+    ea_guid: "{30219E82-35FF-4338-8845-35FBEBC49F3F}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Cooperation viewpoint", "Information Structure Viewpoint"]
+  - proposed_id: "DO-EmailProcessingRecords"
+    type: "DataObject"
+    name: "Email Processing Records"
+    ea_guid: "{884535FB-EBC4-9F3F-84FD-8AC63DEB6811}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{30219E82-35FF-4338-8845-35FBEBC49F3F}"
+  - proposed_id: "DO-Emails"
+    type: "DataObject"
+    name: "Emails"
+    ea_guid: "{34885EEA-AB04-4a6d-9BAA-859EA8E48AAF}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer"]
+  - proposed_id: "DO-ExpectedTestResponse"
+    type: "DataObject"
+    name: "Expected Test Response"
+    ea_guid: "{3AE1F480-E88D-4762-8FF0-1369A5FBBFDE}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Information Structure Viewpoint"]
+  - proposed_id: "DO-InquiryResponseRules"
+    type: "DataObject"
+    name: "Inquiry Response Rules"
+    ea_guid: "{FF91F75E-1EAF-4f4b-AA7F-F20B854FB443}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Cooperation viewpoint", "Information Structure Viewpoint"]
+  - proposed_id: "DO-InquiryResponseRules"
+    type: "DataObject"
+    name: "Inquiry Response Rules"
+    ea_guid: "{AA7FF20B-854F-B443-A6D9-9EFBB3A24804}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{FF91F75E-1EAF-4f4b-AA7F-F20B854FB443}"
+  - proposed_id: "DO-MonitoringConfiguration"
+    type: "DataObject"
+    name: "Monitoring Configuration"
+    ea_guid: "{FAF34685-3E71-497e-9F4C-0794F464F79B}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Cooperation viewpoint", "Information Structure Viewpoint"]
+  - proposed_id: "DO-MonitoringConfiguration"
+    type: "DataObject"
+    name: "Monitoring Configuration"
+    ea_guid: "{9F4C0794-F464-F79B-9DDC-95691E853F2B}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+    same_as: "{FAF34685-3E71-497e-9F4C-0794F464F79B}"
+  - proposed_id: "DO-MonitoringParameters"
+    type: "DataObject"
+    name: "Monitoring Parameters"
+    ea_guid: "{6B05B2A0-272A-4e66-8EAA-6D7AFA0D0BC8}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Information Structure Viewpoint"]
+  - proposed_id: "DO-OfferRules"
+    type: "DataObject"
+    name: "Offer Rules"
+    ea_guid: "{A5AEB2C0-C9AC-9FA6-BFE8-AC57799A04C8}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "DO-PredefinedAlertEmailNotification"
+    type: "DataObject"
+    name: "Predefined Alert Email Notification"
+    ea_guid: "{ACD2F4B9-84A1-3BE3-BF7A-C76C8E9EA30B}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+  - proposed_id: "DO-PredefinedTestingEmail"
+    type: "DataObject"
+    name: "Predefined Testing Email"
+    ea_guid: "{B916179C-4FF4-672A-BB7F-71352BBCB38E}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+  - proposed_id: "DO-PredifinedTestingResponse"
+    type: "DataObject"
+    name: "Predifined Testing Response"
+    ea_guid: "{8FF01369-A5FB-BFDE-9BF2-9B99B9780423}"
+    package: "Cooperation viewpoint"
+    diagrams: []
+  - proposed_id: "DO-TestEmailTemplate"
+    type: "DataObject"
+    name: "Test Email Template"
+    ea_guid: "{B64A0172-522E-40c8-B916-179C4FF4672A}"
+    package: "Application Structure viewpoint"
+    diagrams: ["Application layer", "Information Structure Viewpoint"]
+  # --- Node (13)
+  - proposed_id: "NODE-BackupInquiryProcessingContainer"
+    type: "Node"
+    name: "Backup Inquiry Processing Container"
+    ea_guid: "{66A6D6F4-3047-4f2d-91A5-1373E932F6F6}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "NODE-BackupSLMContainer"
+    type: "Node"
+    name: "Backup SLM Container"
+    ea_guid: "{8E6022EF-A454-4200-A0D8-5F98DB395808}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "NODE-DockerEngine"
+    type: "Node"
+    name: "Docker Engine"
+    ea_guid: "{3715B872-9E4F-4fbe-8788-2F1552A737D6}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "NODE-HorecPMS"
+    type: "Node"
+    name: "Horec PMS"
+    ea_guid: "{32800A00-C77F-48e0-9334-39AA13DC0527}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "NODE-HotelPremise"
+    type: "Node"
+    name: "Hotel Premise"
+    ea_guid: "{50024445-29C5-4ecf-8EC9-D76A22929BE2}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "NODE-InquiryProcessingContainer"
+    type: "Node"
+    name: "Inquiry Processing Container"
+    ea_guid: "{F5C3372F-701C-417d-BEEE-C882491306E5}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "NODE-InquiryProcessingMonitoringContainer"
+    type: "Node"
+    name: "Inquiry processing monitoring container"
+    ea_guid: "{2AD83B85-9E71-43d8-8313-2B5DDA9B78A0}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "NODE-MainServicesServer"
+    type: "Node"
+    name: "Main services server"
+    ea_guid: "{33869E9C-F718-4a44-AFB5-A020E27B75F5}"
+    package: "Technology Usage"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "NODE-MicrosoftMailServerTiliaDomain"
+    type: "Node"
+    name: "Microsoft mail server - Tilia domain"
+    ea_guid: "{E986D205-485E-4839-AE44-1F03F6E8997F}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "NODE-MonitoringNode"
+    type: "Node"
+    name: "Monitoring Node"
+    ea_guid: "{C7519CA9-287C-4f63-AAB2-8DE1C95C6C09}"
+    package: "Technology Usage"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "NODE-RuleConfigurationContainer"
+    type: "Node"
+    name: "Rule Configuration Container"
+    ea_guid: "{92FBD5B5-68CC-430c-844C-2121B48723DB}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "NODE-SLMContainer"
+    type: "Node"
+    name: "SLM Container"
+    ea_guid: "{8CC8ADE4-4FBF-41b2-96AE-AD0AFA5DE4A3}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "NODE-Server"
+    type: "Node"
+    name: "Server"
+    ea_guid: "{D0B0FB5D-4815-44c8-83CB-E013B810F8BF}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  # --- SystemSoftware (6)
+  - proposed_id: "SSW-DockerEngine"
+    type: "SystemSoftware"
+    name: "Docker Engine"
+    ea_guid: "{91B7E8A8-4F8C-4c7b-8A43-64E902AA4124}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Viewpoint"]
+  - proposed_id: "SSW-DockerEngine"
+    type: "SystemSoftware"
+    name: "Docker Engine"
+    ea_guid: "{46E7EC6B-8840-4e6b-9FA4-2BDB36159EB4}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Viewpoint"]
+    same_as: "{91B7E8A8-4F8C-4c7b-8A43-64E902AA4124}"
+  - proposed_id: "SSW-OperatingSystem"
+    type: "SystemSoftware"
+    name: "Operating system"
+    ea_guid: "{9E71B1A2-B14F-4cec-88C0-EFF8427C81E1}"
+    package: "Technology Usage"
+    diagrams: ["Layered Viewpoint", "Technology Viewpoint"]
+  - proposed_id: "SSW-OperatingSystem"
+    type: "SystemSoftware"
+    name: "Operating system"
+    ea_guid: "{F5362BE9-C748-42e9-B9B1-252BC418772D}"
+    package: "Technology Usage"
+    diagrams: ["Layered Viewpoint", "Technology Viewpoint"]
+    same_as: "{9E71B1A2-B14F-4cec-88C0-EFF8427C81E1}"
+  - proposed_id: "SSW-OperatingSystem"
+    type: "SystemSoftware"
+    name: "Operating system"
+    ea_guid: "{DDE60A15-AC0F-4f94-87B4-A96CFDD9B1CE}"
+    package: "Technology Usage"
+    diagrams: []
+    same_as: "{9E71B1A2-B14F-4cec-88C0-EFF8427C81E1}"
+  - proposed_id: "SSW-OperatingSystem"
+    type: "SystemSoftware"
+    name: "Operating system"
+    ea_guid: "{E612492B-9A27-482e-839D-0D0B2F3D9CD8}"
+    package: "Technology Usage"
+    diagrams: []
+    same_as: "{9E71B1A2-B14F-4cec-88C0-EFF8427C81E1}"
+  # --- TechnologyService (10)
+  - proposed_id: "TS-BackupInquiryProcessingRuntimeService"
+    type: "TechnologyService"
+    name: "Backup Inquiry Processing Runtime Service"
+    ea_guid: "{BDF28FA2-4BD4-48fc-8E35-784C18B5E59B}"
+    package: "Technology Usage"
+    diagrams: []
+  - proposed_id: "TS-BackupSLMService"
+    type: "TechnologyService"
+    name: "Backup SLM Service"
+    ea_guid: "{7E27F9B3-7555-4e40-81FF-06D73890BBC6}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "TS-InquiryProcessingRuntimeService"
+    type: "TechnologyService"
+    name: "Inquiry Processing Runtime Service"
+    ea_guid: "{055C39DC-0F62-4de1-BC6C-2EA160553ADD}"
+    package: "Technology Usage"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "TS-InquiryProcessingMonitoringService"
+    type: "TechnologyService"
+    name: "Inquiry processing monitoring service"
+    ea_guid: "{AF92C68D-62CB-4a9e-95D1-EFC32B81E88D}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "TS-OperatingSystem"
+    type: "TechnologyService"
+    name: "Operating system"
+    ea_guid: "{AB5855C0-A8BA-D1D0-AE36-398265A6F5DF}"
+    package: "Layered Viewpoint"
+    diagrams: []
+  - proposed_id: "TS-OperatingSystem"
+    type: "TechnologyService"
+    name: "Operating system"
+    ea_guid: "{94DAE43B-2683-5EA0-BD08-6BF79FBE1111}"
+    package: "Layered Viewpoint"
+    diagrams: []
+    same_as: "{AB5855C0-A8BA-D1D0-AE36-398265A6F5DF}"
+  - proposed_id: "TS-OperatingSystem"
+    type: "TechnologyService"
+    name: "Operating system"
+    ea_guid: "{AC068811-500D-28A3-9B00-E5B2C40BB7AC}"
+    package: "Layered Viewpoint"
+    diagrams: []
+    same_as: "{AB5855C0-A8BA-D1D0-AE36-398265A6F5DF}"
+  - proposed_id: "TS-OperatingSystem"
+    type: "TechnologyService"
+    name: "Operating system"
+    ea_guid: "{AB395BC8-992C-4ec1-ACD2-7F1480A6AD91}"
+    package: "Layered Viewpoint"
+    diagrams: []
+    same_as: "{AB5855C0-A8BA-D1D0-AE36-398265A6F5DF}"
+  - proposed_id: "TS-RuleConfigurationHostingService"
+    type: "TechnologyService"
+    name: "Rule Configuration Hosting Service"
+    ea_guid: "{6FA4ABCD-FA33-4150-B14F-FCB3B978637B}"
+    package: "Technology Usage"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  - proposed_id: "TS-SLMService"
+    type: "TechnologyService"
+    name: "SLM Service"
+    ea_guid: "{90611CDB-ABE7-4679-83D3-AA21D8852ADA}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Usage", "Technology Viewpoint"]
+  # --- Artifact (7)
+  - proposed_id: "ART-InquiryResponseRulesFileJSON"
+    type: "Artifact"
+    name: "Inquiry Response Rules File (JSON)"
+    ea_guid: "{783D993F-AA4E-4c37-9532-0E877183CFC2}"
+    package: "Information Structure Viewpoint"
+    diagrams: ["Information Structure Viewpoint", "Layered Viewpoint", "Technology Viewpoint"]
+  - proposed_id: "ART-MonitoringConfigurationFileJSON"
+    type: "Artifact"
+    name: "Monitoring Configuration File (JSON)"
+    ea_guid: "{C424470D-81E4-4a31-896A-829558D46D81}"
+    package: "Information Structure Viewpoint"
+    diagrams: ["Information Structure Viewpoint", "Layered Viewpoint", "Technology Viewpoint"]
+  - proposed_id: "ART-ProcessedEmailsSQLite"
+    type: "Artifact"
+    name: "Processed Emails (SQLite)"
+    ea_guid: "{BDD2002D-E36A-4bce-B751-96243B5C4FE4}"
+    package: "Information Structure Viewpoint"
+    diagrams: ["Information Structure Viewpoint", "Layered Viewpoint", "Technology Viewpoint"]
+  - proposed_id: "ART-ResponseCriteriaCopy"
+    type: "Artifact"
+    name: "Response Criteria - copy"
+    ea_guid: "{8D12E8F7-C949-47f4-8541-308F1B313E40}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "ART-ResponseCriteria"
+    type: "Artifact"
+    name: "Response criteria"
+    ea_guid: "{AC1A7A98-60CD-4995-96EB-B0056D0ED566}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "ART-TemplatesJSON"
+    type: "Artifact"
+    name: "Templates JSON"
+    ea_guid: "{152EEBEF-757E-4946-BD38-C5F6C94CE4CD}"
+    package: "Information Structure Viewpoint"
+    diagrams: []
+  - proposed_id: "ART-TestingEmailTemplate"
+    type: "Artifact"
+    name: "Testing Email Template"
+    ea_guid: "{4A7F5714-6AD9-4d9c-BB75-94C5A8443637}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  # --- CommunicationNetwork (3)
+  - proposed_id: "NET-DockerApplicationNetwork"
+    type: "CommunicationNetwork"
+    name: "Docker Application Network"
+    ea_guid: "{A2B6301E-1BBC-4be2-BB0D-BC158754753D}"
+    package: "Technology Viewpoint"
+    diagrams: []
+  - proposed_id: "NET-Internet"
+    type: "CommunicationNetwork"
+    name: "Internet"
+    ea_guid: "{7087BB2A-1FB6-425d-A619-7F6436B5A2CC}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Viewpoint"]
+  - proposed_id: "NET-ServiceCommunicationNetwork"
+    type: "CommunicationNetwork"
+    name: "Service Communication Network"
+    ea_guid: "{99EB640E-12EC-43ac-AC70-6576BBF2D575}"
+    package: "Technology Viewpoint"
+    diagrams: ["Layered Viewpoint", "Technology Viewpoint"]
+  # --- Plateau (4)
+  - proposed_id: "PL-AutomatedHotelInquiryHandling"
+    type: "Plateau"
+    name: "Automated Hotel Inquiry Handling"
+    ea_guid: "{BFA66547-B9FC-B20F-981A-33E7EB99EFD8}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "PL-CentralizedHotelRuleManagement"
+    type: "Plateau"
+    name: "Centralized Hotel Rule Management"
+    ea_guid: "{898BF2B7-3138-868F-A581-21E0036901C6}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "PL-ManualGuestEmailHandlingASIS"
+    type: "Plateau"
+    name: "Manual Guest Email Handling — AS-IS"
+    ea_guid: "{B8111ED9-B65E-C44A-9514-81207203BB74}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "PL-MonitoredAutomatedInquiryHandlingTarget"
+    type: "Plateau"
+    name: "Monitored Automated Inquiry Handling — Target"
+    ea_guid: "{401273DF-0103-45fd-9A65-EF8C99812499}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  # --- Gap (3)
+  - proposed_id: "GAP-MissingAutomatedInquiryHandling"
+    type: "Gap"
+    name: "Missing Automated Inquiry Handling"
+    ea_guid: "{B351D0C9-5077-53C0-8959-19B6F5186181}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "GAP-MissingAutomatedMonitoringAndAlerting"
+    type: "Gap"
+    name: "Missing Automated Monitoring and Alerting"
+    ea_guid: "{C2680302-0201-416c-AB64-40A3FF07913F}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "GAP-MissingCentralizedRuleManagement"
+    type: "Gap"
+    name: "Missing Centralized Rule Management"
+    ea_guid: "{8A259D1F-35B3-406C-B55A-D1657D068FD6}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  # --- WorkPackage (3)
+  - proposed_id: "WP-DeployAutomatedInquiryHandling"
+    type: "WorkPackage"
+    name: "Deploy Automated Inquiry Handling"
+    ea_guid: "{0FC91C8E-7A81-42e4-A763-1B96E039A519}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "WP-DeployInquiryMonitoringAndAlerting"
+    type: "WorkPackage"
+    name: "Deploy Inquiry Monitoring and Alerting"
+    ea_guid: "{0D32852A-92D1-446d-97A6-8162D64D1B20}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "WP-EstablishHotelRuleManagement"
+    type: "WorkPackage"
+    name: "Establish Hotel Rule Management"
+    ea_guid: "{F34FC2FC-D96A-445e-BF8B-97BB47A8AC54}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  # --- Deliverable (6)
+  - proposed_id: "D-CentralizedHotelReferenceData"
+    type: "Deliverable"
+    name: "Centralized Hotel Reference Data"
+    ea_guid: "{A644AD58-B29B-DEED-AE3D-144EDAE48E39}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "D-EmailServiceWatchdog"
+    type: "Deliverable"
+    name: "Email Service Watchdog"
+    ea_guid: "{F755E593-37BD-494a-9A5A-2E80BE840016}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "D-FailureNotificationSetup"
+    type: "Deliverable"
+    name: "Failure Notification Setup"
+    ea_guid: "{90EDA461-2FF9-49c1-AC7B-5D615495F604}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "D-HotelRuleManagementApplication"
+    type: "Deliverable"
+    name: "Hotel Rule Management Application"
+    ea_guid: "{B4A6B651-4F5F-8E0E-BA78-477EDC158C9A}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "D-HumanReviewAndHandoverWorkflow"
+    type: "Deliverable"
+    name: "Human Review and Handover Workflow"
+    ea_guid: "{739F4B91-393B-4bd6-BBF2-E53614D218C5}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+  - proposed_id: "D-IntegratedAIEmailResponseSystem"
+    type: "Deliverable"
+    name: "Integrated AI Email Response System"
+    ea_guid: "{0E820DD9-73DF-4b4f-91A9-3354DA807A5A}"
+    package: "Implementation and Migration Viewpoint"
+    diagrams: ["Implementation and Migration Viewpoint"]
+
+excluded_placeholders:
+  - { type: "BusinessActor", name: "Business Actor A", ea_guid: "{A578AA56-5A33-D320-8FBB-886699E838E3}" }
+  - { type: "BusinessRole", name: "Business Role A", ea_guid: "{8FFF8CD7-0551-CB95-84DC-0857EF7803E5}" }
+  - { type: "BusinessService", name: "Business Service A", ea_guid: "{A4AF1FF6-EF1C-1DF0-A793-F3768139E737}" }
+  - { type: "BusinessService", name: "Business Service B", ea_guid: "{834E27F4-40C5-A90B-8D42-52E774EEBAD9}" }
+  - { type: "BusinessService", name: "Business Service C", ea_guid: "{B8CAA233-F288-30B4-B966-984987CB10B5}" }
+  - { type: "BusinessService", name: "BusinessService1", ea_guid: "{ABD29B9E-21E6-F36D-BACC-8B584E0968E2}" }
+  - { type: "BusinessProcess", name: "1.0 Business Process", ea_guid: "{98D9D78E-E5E7-66F3-BB46-CFA2B7C4C83C}" }
+  - { type: "BusinessProcess", name: "1.1 Business Process", ea_guid: "{B6335467-F8D2-BE07-A6EE-334C3717807C}" }
+  - { type: "BusinessProcess", name: "1.2 Business Process", ea_guid: "{9F49EDC8-82DA-9992-837C-4A97505E6186}" }
+  - { type: "BusinessProcess", name: "1.3 Business Process", ea_guid: "{9BE1C72A-6063-7D4A-A7ED-F29B841B9ED2}" }
+  - { type: "BusinessProcess", name: "1.4 Business Process", ea_guid: "{9F65B928-035A-F825-BA0E-74063C5C86B3}" }
+  - { type: "ApplicationComponent", name: "<<External Service>>", ea_guid: "{86377B48-C431-B524-A1D1-267230E66AD6}" }
+  - { type: "ApplicationComponent", name: "Application Component A", ea_guid: "{AF0123B0-6C8F-8BF2-985C-79B18E6997A4}" }
+  - { type: "ApplicationComponent", name: "Application Component B", ea_guid: "{92EA205F-50E8-7133-9B25-03322DD1C18D}" }
+  - { type: "ApplicationComponent", name: "Application Component C", ea_guid: "{BF3262BA-D518-BECC-A084-64857DE4CDC0}" }
+  - { type: "ApplicationComponent", name: "Application Component D", ea_guid: "{8842B4F3-9804-127D-AD10-A947EC3BBABD}" }
+  - { type: "ApplicationComponent", name: "ApplicationComponent1", ea_guid: "{9898D1E8-CEA5-311F-8B4F-C2CF469669BE}" }
+  - { type: "ApplicationComponent", name: "ApplicationComponent1", ea_guid: "{9DBE0E49-BCAB-BE18-B07F-E7F6AAA1B811}" }
+  - { type: "ApplicationService", name: "Application Service A", ea_guid: "{B9D3801F-B012-87FF-9062-E60767D00BC4}" }
+  - { type: "ApplicationService", name: "Application Service B", ea_guid: "{A408380C-54D4-6D7A-8E95-2191C9AC103A}" }
+  - { type: "SystemSoftware", name: "System Software A.1", ea_guid: "{85399D6B-3697-A396-B32A-D593C0FED247}" }
+  - { type: "SystemSoftware", name: "System Software A.1", ea_guid: "{A84C8C64-701A-3368-A82F-BF13C80ED54F}" }
+  - { type: "SystemSoftware", name: "SystemSoftware1", ea_guid: "{3394EF68-E19B-4281-89CE-208D7D283287}" }
+  - { type: "TechnologyService", name: "Technology Service A", ea_guid: "{9EE8E754-E230-1880-BB49-1FD3E4E64727}" }
+  - { type: "TechnologyService", name: "Technology Service B", ea_guid: "{9523EF2B-68AA-CC2F-812A-ADCB23C69E87}" }
+
+# Out of scope by team decision: not to be used as input for this SDD package.
+excluded_out_of_scope:
+  - { type: "Stakeholder", name: "Accountant", package: "Syncing payments from bank" }
+  - { type: "Driver", name: "Need for accurate and timely payment records", package: "Syncing payments from bank" }
+  - { type: "Driver", name: "Need for secure handling of payment data", package: "Syncing payments from bank" }
+  - { type: "Driver", name: "Need to optimize reservation processing time", package: "Syncing reservations from Booking.com" }
+  - { type: "Driver", name: "Reduce manual data-entry workload", package: "Syncing reservations from Booking.com" }
+  - { type: "Goal", name: "Automate Booking.com reservation synchronization", package: "Syncing reservations from Booking.com" }
+  - { type: "Goal", name: "Ensure timely handling of payment-matching exceptions", package: "Syncing payments from bank" }
+  - { type: "Goal", name: "Ensure timely handling of synchronization exceptions", package: "Syncing reservations from Booking.com" }
+  - { type: "Goal", name: "Ensure traceable and safe payment processing", package: "Syncing payments from bank" }
+  - { type: "Goal", name: "Maintain accurate and consistent data in Horec", package: "Syncing reservations from Booking.com" }
+  - { type: "Goal", name: "Maintain accurate and consistent payment records in Horec", package: "Syncing payments from bank" }
+  - { type: "Goal", name: "Reduce manual payment reconciliation workload", package: "Syncing payments from bank" }
+  - { type: "Goal", name: "Reduce manual reservation processing workload", package: "Syncing reservations from Booking.com" }
+  - { type: "Outcome", name: "Bank payments are accurately refrected in reservation records", package: "Syncing payments from bank" }
+  - { type: "Outcome", name: "Booking.com reservation changes are consistently reflected in Horec", package: "Syncing reservations from Booking.com" }
+  - { type: "Outcome", name: "Less manual payment matching work for accountant", package: "Syncing payments from bank" }
+  - { type: "Outcome", name: "Less manual reservation-entry work", package: "Syncing reservations from Booking.com" }
+  - { type: "Outcome", name: "Traceable payment-matching decisions and exceptions", package: "Syncing payments from bank" }
+  - { type: "Outcome", name: "Traceable synchronization failures and exceptions", package: "Syncing reservations from Booking.com" }
+  - { type: "Outcome", name: "Unmatched and ambigous payments are visible for review", package: "Syncing payments from bank" }
+  - { type: "Principle", name: "Reliable and secure automated payment matching with controlled exception handling", package: "Syncing payments from bank" }
+  - { type: "Principle", name: "Reliable automated synchronization with controlled exception handling", package: "Syncing reservations from Booking.com" }
+  - { type: "Requirement", name: "Import and validate bank payments", package: "Syncing payments from bank" }
+  - { type: "Requirement", name: "Match only high-confidence payments", package: "Syncing payments from bank" }
+  - { type: "Requirement", name: "Prevent duplicate or inconsistent reservations", package: "Syncing reservations from Booking.com" }
+  - { type: "Requirement", name: "Requirement1", package: "Syncing payments from bank" }
+  - { type: "Requirement", name: "Retry synchronization and notify staff", package: "Syncing reservations from Booking.com" }
+  - { type: "Requirement", name: "Route Payment Exceptions to accountant", package: "Syncing payments from bank" }
+  - { type: "Requirement", name: "Synchronize valid reservation events", package: "Syncing reservations from Booking.com" }
+  - { type: "Requirement", name: "Track payment matching resuslts", package: "Syncing payments from bank" }
+  - { type: "Constraint", name: "Authorize secure access to payment data", package: "Syncing payments from bank" }
+  - { type: "Constraint", name: "Authorized and least-privilege access to Horec", package: "Syncing reservations from Booking.com" }
+  - { type: "BusinessActor", name: "Recepcia", package: "Concept" }
+  - { type: "BusinessActor", name: "Uctovnicka", package: "Concept" }
+  - { type: "BusinessProcess", name: "Payment Mapping", package: "Layered Viewpoint" }
+  - { type: "BusinessProcess", name: "Reservation Submissions", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Bankovy ucet", package: "Concept" }
+  - { type: "ApplicationComponent", name: "Booking", package: "Concept" }
+  - { type: "ApplicationComponent", name: "Booking.com", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Horec", package: "Concept" }
+  - { type: "ApplicationComponent", name: "Outlook", package: "Concept" }
+  - { type: "ApplicationComponent", name: "Payment extractor", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Payment handler", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Payment Reservation Mapper", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Reservation Extractor", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Reservation handler", package: "Layered Viewpoint" }
+  - { type: "ApplicationComponent", name: "Reservation registrator", package: "Layered Viewpoint" }
+  - { type: "ApplicationService", name: "Bank gateway service", package: "Layered Viewpoint" }
+  - { type: "ApplicationService", name: "Booking.com gateway service", package: "Layered Viewpoint" }
+  - { type: "ApplicationService", name: "Payment service", package: "Layered Viewpoint" }
+  - { type: "ApplicationService", name: "Reservation service", package: "Layered Viewpoint" }
+  - { type: "ApplicationInterface", name: "GUI", package: "Concept" }
+  - { type: "ApplicationInterface", name: "GUI na fa", package: "Concept" }
+  - { type: "ApplicationInterface", name: "Web", package: "Concept" }
+  - { type: "ApplicationFunction", name: "najst vypis", package: "Concept" }
+  - { type: "ApplicationFunction", name: "Rezervacny", package: "Concept" }
+  - { type: "DataObject", name: "len otazky na ubytovanie", package: "Concept" }
+  - { type: "DataObject", name: "rezervacia", package: "Concept" }
+  - { type: "DataObject", name: "vypis 1xmesacne", package: "Concept" }
+  - { type: "Node", name: "Host", package: "Concept" }
+  - { type: "Node", name: "Node A", package: "Technology" }
+  - { type: "Node", name: "Node B", package: "Technology" }
+  - { type: "TechnologyService", name: "Technology Service C", package: "Technology" }
+  - { type: "Artifact", name: "konceopt", package: "Concept" }
+  - { type: "Artifact", name: "parametre poziadavky", package: "Concept" }
+  - { type: "CommunicationNetwork", name: "Communication NetworkA", package: "Technology" }

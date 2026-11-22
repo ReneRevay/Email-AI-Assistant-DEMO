@@ -1,0 +1,275 @@
+# Specification package manifest (SDD_PROJECT_TEMPLATE, chapter 4).
+# Paths are relative to the repository root. Being listed here does not make a file approved.
+
+specification:
+  version: "0.1.0"
+  status: "draft"
+  architecture_baseline: "B-01"
+  ai_rules_version: "4.0"
+  slice: "rule-management" # current slice (EC-A10 -> EC-S09)
+  slice_order: # team decision: slices are done one after another
+    - "rule-management"    # create and maintain the source of truth (rules, prices, hotel information)
+    - "inquiry-answering"  # answer guest emails using the source of truth (EC-A09 -> EC-S07)
+    - "monitoring"         # monitor availability and response capability, alert staff (EC-A11 -> EC-S08)
+  out_of_scope: # team decision: not used as input for this package
+    - "Booking.com reservation synchronization (model package 'Syncing reservations from Booking.com', diagram 9)"
+    - "Bank payment synchronization (model package 'Syncing payments from bank', diagram 11)"
+    - "Old reservation/payment concept (diagram 1 'Concept') and its unplaced reservation/payment elements"
+    - "Manual-handling concept sketch (diagram 2 'Cenova ponuka') – no architectural information"
+    - "Early technology draft (diagram 15 'Technology') – superseded by Technology Viewpoint (diagram 42)"
+
+governance:
+  ai_rules: "AGENTS.md"
+
+authoritative:
+  architecture_model: null # the native model (tilia_migration.qea) stays with the team in Sparx EA
+  glossary: "spec/glossary.md"
+  requirements: "spec/requirements/requirements.yaml"
+  business_rules: "spec/requirements/business-rules.yaml"
+  quality_requirements: "spec/requirements/quality-requirements.yaml"
+  actors_processes: "spec/business/actors-processes.yaml"
+  business_scenarios: "spec/business/scenarios/"
+  components: "spec/application/components.yaml"
+  service_realization: "spec/application/service-realization.yaml"
+  interactions: "spec/application/interactions.yaml"
+  data_objects: "spec/application/data-objects.yaml"
+  lifecycles: "spec/application/lifecycles.yaml"
+  technology_context: "spec/technology/technology-context.yaml"
+  deployment: "spec/technology/deployment.yaml"
+  contract_design_profile: "spec/policies/contract-design-profile.yaml"
+  stories: "spec/stories/"
+  scenarios: "spec/stories/features/"
+  decisions: "spec/architecture/decisions/"
+  approved_contracts: "spec/contracts/approved/"
+  traceability: "spec/traceability/traceability.yaml"
+  reuse_catalog: "spec/architecture/continuum/reuse-catalog.yaml"
+  implementation_context: "spec/architecture/migration/implementation-context.yaml"
+  gap_analysis: "spec/architecture/migration/gap-analysis.md"
+
+supporting:
+  # PNGs exported from Sparx EA (tilia_migration.qea). diagram / ea_diagram_id identify the source diagram,
+  # because several diagram names occur twice in the model. A human compares each image with the model,
+  # then fills reviewed_by (name or team role) and changes status to "approved".
+  # Diagrams not exported yet are listed in spec/architecture/views/README.md.
+  architecture_views:
+    - path: "spec/architecture/views/B-01-layered.png"
+      viewpoint: "Layered"
+      diagram: "Layered Viewpoint"
+      ea_diagram_id: 43
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/B-01-solution-concept.png"
+      viewpoint: "Solution Concept Diagram (TOGAF)"
+      diagram: "Solution Concept Diagram (package: Solution diagram)"
+      ea_diagram_id: 14
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+
+    # Motivation
+    - path: "spec/architecture/views/motivation/B-01-motivation-automatic-email-support.png"
+      viewpoint: "Motivation"
+      diagram: "Automatic email support"
+      ea_diagram_id: 5
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/motivation/B-01-motivation-hotel-information-source-of-truth.png"
+      viewpoint: "Motivation"
+      diagram: "Creation and maintenance of hotel information source of truth"
+      ea_diagram_id: 22
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/motivation/B-01-motivation-email-service-monitoring.png"
+      viewpoint: "Motivation"
+      diagram: "Email service availability and response capability monitoring"
+      ea_diagram_id: 26
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/motivation/B-01-requirements-realization.png"
+      viewpoint: "Requirements Realization"
+      diagram: "Requirements Realization Viewpoint"
+      ea_diagram_id: 37
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+
+    # Strategy
+    - path: "spec/architecture/views/strategy/B-01-strategy-email-generation.png"
+      viewpoint: "Strategy"
+      diagram: "Strategy Viewpoint (package: Email generation strategy viewpoint)"
+      ea_diagram_id: 19
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-non-standard-email-handling.png"
+      viewpoint: "Strategy"
+      diagram: "Strategy Viewpoint (package: Non-standard email handling strategy viewpoint)"
+      ea_diagram_id: 20
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-reference-information-machine-readable.png"
+      viewpoint: "Strategy"
+      diagram: "Reference information is available in machine readable format"
+      ea_diagram_id: 23
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-responses-reflect-current-information.png"
+      viewpoint: "Strategy"
+      diagram: "Responses_and_headers reflect current hotel information"
+      ea_diagram_id: 24
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-staff-maintain-information.png"
+      viewpoint: "Strategy"
+      diagram: "Staff maintain information trough controlled interface"
+      ea_diagram_id: 25
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-failed-delayed-messages-detected.png"
+      viewpoint: "Strategy"
+      diagram: "Failed or delayed messages are detected"
+      ea_diagram_id: 27
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-availability-failures-detected.png"
+      viewpoint: "Strategy"
+      diagram: "Host and email-service availability failiures detected"
+      ea_diagram_id: 28
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-strategy-staff-failure-notifications.png"
+      viewpoint: "Strategy"
+      diagram: "Hotel staff receives failiure notifications"
+      ea_diagram_id: 29
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-capability-map.png"
+      viewpoint: "Capability Map"
+      diagram: "Capability Map Viewpoint"
+      ea_diagram_id: 13
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/strategy/B-01-value-stream.png"
+      viewpoint: "Value Stream"
+      diagram: "Value Stream Viewpoint"
+      ea_diagram_id: 36
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+
+    # Business
+    - path: "spec/architecture/views/business/B-01-organization.png"
+      viewpoint: "Organization"
+      diagram: "Organization Viewpoint"
+      ea_diagram_id: 6
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/business/B-01-business-process-cooperation-to-be.png"
+      viewpoint: "Business Process Cooperation"
+      diagram: "Cooperation viewpoints (Business layer, TO-BE)"
+      ea_diagram_id: 31
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/business/B-01-business-process-cooperation-as-is.png"
+      viewpoint: "Business Process Cooperation (AS-IS)"
+      diagram: "Business Process Cooperation Viewpoint (package: Business layer / As-is)"
+      ea_diagram_id: 48
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+      note: "Current manual inquiry handling. The AS-IS has no application layer: the hotel uses no application for it today (team statement, 2026-11-22)."
+    - path: "spec/architecture/views/business/B-01-product.png"
+      viewpoint: "Product"
+      diagram: "Product Viewpoint"
+      ea_diagram_id: 38
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+
+    # Application
+    - path: "spec/architecture/views/application/B-01-application-structure.png"
+      viewpoint: "Application Structure"
+      diagram: "Application layer (package: Application Structure viewpoint)"
+      ea_diagram_id: 32
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/application/B-01-application-cooperation.png"
+      viewpoint: "Application Cooperation"
+      diagram: "Cooperation viewpoint (Application layer)"
+      ea_diagram_id: 33
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/application/B-01-application-usage.png"
+      viewpoint: "Application Usage"
+      diagram: "Application Usage Viewpoint"
+      ea_diagram_id: 39
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/application/B-01-service-realization.png"
+      viewpoint: "Service Realization"
+      diagram: "Service Realization Viewpoint"
+      ea_diagram_id: 40
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/application/B-01-information-structure.png"
+      viewpoint: "Information Structure"
+      diagram: "Information Structure Viewpoint"
+      ea_diagram_id: 34
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+
+    # Technology
+    - path: "spec/architecture/views/technology/B-01-technology.png"
+      viewpoint: "Technology"
+      diagram: "Technology Viewpoint"
+      ea_diagram_id: 42
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+    - path: "spec/architecture/views/technology/B-01-technology-usage.png"
+      viewpoint: "Technology Usage"
+      diagram: "Technology Usage"
+      ea_diagram_id: 41
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+
+    # Implementation and Migration
+    - path: "spec/architecture/views/implementation-migration/B-01-implementation-migration.png"
+      viewpoint: "Implementation and Migration"
+      diagram: "Implementation and Migration Viewpoint"
+      ea_diagram_id: 46
+      model_baseline: "B-01"
+      status: "approved"
+      reviewed_by: "Rene Revay"
+  architecture_context: null # optional hand-written summary, not an export
+
+working:
+  proposed_contracts: "spec/contracts/proposed/"
+  specification_drafts: "spec/drafts/"
+  prompts: "spec/prompts/"
+  reports: "reports/"
+
+realization:
+  code: "src/"
+  configuration: "config/"
+  tests: "tests/"

@@ -1,0 +1,25 @@
+# Rule management – quality requirements (approved by Rene Revay, 2026-11-22). No numbers were approved; none are estimated.
+
+quality_requirements:
+  - id: "QR-001"
+    category: "auditability"
+    statement: "Every saved change of a rule can be traced to a user and a time through the change history."
+    measure: "A change history entry exists for every saved creation, update and deletion."
+    owner: "ACT-Manager"
+    status: "approved"
+
+  - id: "QR-002"
+    category: "integrity"
+    statement: >
+      Components that read the rule set never see a partially written rule set, and a failed save leaves the
+      previous rule set unchanged.
+    measure: "After an interrupted save the rule set equals either the old or the new state."
+    owner: "ACT-Manager"
+    status: "approved"
+
+  - id: "QR-003"
+    category: "security"
+    statement: "User passwords are not stored in the source code repository."
+    measure: "The repository contains no password of a mock-up user."
+    owner: "ACT-Manager"
+    status: "approved"

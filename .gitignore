@@ -1,0 +1,11 @@
+# Native Sparx EA model stays with the team (manifest: architecture_model: null)
+*.qea
+*.qeax
+*.eapx
+*.ldb
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

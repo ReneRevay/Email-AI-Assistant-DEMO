@@ -1,0 +1,37 @@
+# Rule management – lifecycle of a rule (approved by Rene Revay, 2026-11-22).
+# Whether an event is upcoming, within the pricing period or past is derived from its dates (BR-012), not a stored state.
+
+lifecycles:
+  - data_object: "DO-InquiryResponseRules"
+    element: "rule"
+    initial_state: "active"
+    transitions:
+      - from: null
+        to: "active"
+        trigger: "the manager creates a valid rule"
+        effect: "version 1; last modified by/at set; change history entry"
+        guard_rules: ["BR-001", "BR-002", "BR-003", "BR-004", "BR-005", "BR-006", "BR-008"]
+        requirements: ["R-MaintainBasePricesAndPricingRules"]
+      - from: "active"
+        to: "active"
+        trigger: "the manager saves a valid change to the version that was loaded"
+        effect: "version + 1; last modified by/at updated; change history entry"
+        guard_rules: ["BR-001", "BR-002", "BR-003", "BR-004", "BR-005", "BR-006", "BR-008", "BR-009"]
+        requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
+      - from: "active"
+        to: "deleted"
+        trigger: "the manager deletes the rule"
+        effect: "rule removed from the rule set; change history entry keeps its last value"
+        guard_rules: ["BR-008", "BR-009"]
+        requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
+
+  - data_object: "DO-InquiryResponseRules"
+    element: "pricing settings"
+    initial_state: "set"
+    note: "Exist exactly once, starting with 0 days and 0 % (BR-014); can be changed but not deleted."
+    transitions:
+      - from: "set"
+        to: "set"
+        trigger: "the manager saves valid pricing settings"
+        guard_rules: ["BR-003", "BR-008", "BR-009", "BR-013"]
+        requirements: ["R-MaintainBasePricesAndPricingRules"]

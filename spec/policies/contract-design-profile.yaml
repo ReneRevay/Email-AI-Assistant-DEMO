@@ -1,0 +1,20 @@
+# Contract design profile (template chapter 15). Shared technical rules the AI may apply without asking again.
+# It does not define business behaviour (who may do what, error meaning) – that stays in the specification.
+
+contract_design_profile:
+  status: "approved"
+  approved_by: "Rene Revay, 2026-11-22"
+  http:
+    specification: "OpenAPI 3.1" # generated from the FastAPI code (ADR-002)
+    naming:
+      paths: "kebab-case plural nouns" # e.g. /rules, /pricing-settings, /change-history
+      operation_ids: "lowerCamelCase" # e.g. createRule
+    date_time: "RFC 3339 UTC"
+    errors: "problem-details (RFC 9457)"
+    correlation_id_header: null # not used in the mock-up
+  events: null # no event-driven interface in this slice
+  security:
+    authentication: "session cookie after login" # ADR-001
+    authorization: "explicit per operation" # roles per BR-008
+  compatibility:
+    breaking_change: "human decision required"

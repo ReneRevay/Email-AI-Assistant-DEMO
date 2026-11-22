@@ -1,0 +1,59 @@
+# Rule management – actors, roles, process, service (approved by Rene Revay, 2026-11-22).
+# Sources: B-01-service-realization.png (EA 40), B-01-business-process-cooperation-to-be.png (EA 31),
+# B-01-product.png (EA 38), B-01-layered.png (EA 43). Names of the main views are used; the TO-BE process
+# view shows the same process as "Manage Automated Hotel Inquiry Response Rules" with the steps used below.
+
+actors_roles:
+  - id: "ACT-Manager"
+    name: "Manager"
+    type: "Business Actor"
+    responsibility: "Manages the hotel; decides prices, events and hotel information."
+    assigned_roles: ["ROLE-ResponseRuleAdministrator"]
+  - id: "ROLE-ResponseRuleAdministrator"
+    name: "Response Rule Administrator"
+    type: "Business Role"
+    responsibility: "Creates, updates and deletes rules and pricing settings; reads the change history."
+  - id: "ACT-Receptionist"
+    name: "Receptionist"
+    type: "Business Actor"
+    responsibility: "Reads rules and the change history to answer guests consistently; cannot change rules."
+    note: "Uses the rule configuration interface read-only (Product view); no role for this in the model."
+
+processes:
+  - id: "BP-MaintainHotelReferenceInformation"
+    name: "Maintain Hotel Reference Information"
+    owner: "ROLE-ResponseRuleAdministrator"
+    trigger: >
+      Hotel information, a price, a service or an upcoming event changes ("Hotel Pricing Changed" in the
+      TO-BE process view), or the manager wants to check the current rules.
+    preconditions:
+      - "The manager is logged in to the rule configuration interface."
+    main_flow:
+      - "The manager opens the current rules."
+      - "The manager creates, edits or deletes a rule, or changes the pricing settings (Edit Response Rules)."
+      - "The system validates the change (Validate Rule Changes)."
+      - "The system saves the valid change, sets the last modifier and time and records a change history entry (Save Validated Rules)."
+      - "The changed rule set is available to the email assistant."
+    exceptions:
+      - "The change is invalid: nothing is saved and the manager sees what is wrong (BR-001..BR-006)."
+      - "The rule was changed meanwhile by someone else: nothing is saved and the manager sees who changed it and when (BR-009)."
+      - "The user is not a manager: the change is refused (BR-008)."
+      - "The user is not logged in: no rule is shown (BR-008)."
+    outcome: "The rule set reflects the hotel's current information and prices, and every change is traceable."
+    provides_business_services: ["BS-RuleManagementService"]
+
+business_services:
+  - id: "BS-RuleManagementService"
+    name: "Rule Management Service"
+    used_by_roles: ["ROLE-ResponseRuleAdministrator"]
+    also_used_by_actors: ["ACT-Receptionist"] # read-only
+
+business_interfaces:
+  - id: "BI-HotelEmailRuleConfigurationInterface"
+    name: "Hotel email rule configuration interface"
+    serves: ["ACT-Manager", "ACT-Receptionist", "BS-RuleManagementService"]
+
+business_objects:
+  - id: "BO-AutomatedInquiryResponsePolicy"
+    name: "Automated Inquiry Response Policy"
+    meaning: "The hotel's rules that the email assistant must follow when answering guests."

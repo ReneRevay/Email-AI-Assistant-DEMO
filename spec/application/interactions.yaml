@@ -1,0 +1,40 @@
+# Rule management – Application Cooperation (approved by Rene Revay, 2026-11-22).
+# Source: B-01-application-cooperation.png (EA 33). Communication styles follow ADR-002.
+
+interactions:
+  - id: "INT-001"
+    consumer: "AC-WebApplicationFrontend"
+    provider: "AC-WebApplicationBackend"
+    via_interface: "AI-BackendAPI"
+    uses_application_service: "AS-InquiryProcessingRuleConfigurationService"
+    information: ["API requests", "API response"] # labels in the Cooperation view
+    communication_style: "synchronous HTTP API" # ADR-002
+    requirements: ["R-ProvideAStaffMaintenanceInterface", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData"]
+    decision: "ADR-002"
+
+  - id: "INT-002"
+    consumer: "AC-WebApplicationBackend"
+    provider: "AC-UpdatedRulesValidator"
+    uses_application_service: null # internal; no application service modelled
+    information: ["updates in rules", "results of validation"]
+    communication_style: "in-process call" # same deployable app, ADR-002
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    decision: "ADR-002"
+
+  - id: "INT-003"
+    consumer: "AC-WebApplicationBackend"
+    provider: "AC-ConfigurationEditorAndReader"
+    uses_application_service: null # internal
+    information: ["command", "data from configuration file"]
+    communication_style: "in-process call"
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
+    decision: "ADR-002"
+
+  - id: "INT-004"
+    consumer: "AC-InquiryProcessingApplication"
+    provider: "AC-ConfigurationEditorAndReader" # owner of the rule set
+    uses_application_service: null
+    information: ["DO-InquiryResponseRules"]
+    communication_style: "shared file, read-only for the consumer" # ADR-002; used in slice 2
+    requirements: ["R-UseVerifiedHotelInformation"]
+    decision: "ADR-002"

@@ -1,0 +1,32 @@
+# Rule management – Data Objects (approved by Rene Revay, 2026-11-22). Meaning and ownership only, no storage design.
+# Source: B-01-information-structure.png (EA 34).
+
+data_objects:
+  - id: "DO-InquiryResponseRules"
+    name: "Inquiry Response Rules"
+    meaning: >
+      The rule set: all rules the email assistant must follow, grouped by rule category, plus the pricing
+      settings and the system section.
+    owner_component: "AC-ConfigurationEditorAndReader"
+    related_business_object: "BO-AutomatedInquiryResponsePolicy"
+    realized_by_artifact: "ART-InquiryResponseRulesFileJSON"
+    sensitive_data: false
+    content:
+      every_rule: ["identifier", "rule category", "version", "last modified by", "last modified at"]
+      categories:
+        hotel_information: ["title", "text"]
+        opening_hours: ["what it applies to", "days", "from time", "to time"]
+        room_price: ["room type", "base price per night (EUR)"]
+        event: ["name", "start date", "end date", "description"]
+        service: ["name", "description", "available (yes/no)", "hours or season"]
+      pricing_settings: ["event pricing window (days)", "maximum event price increase (%)"] # one value each, for all events
+      system_section: ["reply to the monitoring test email"] # never shown or changeable by users (BR-007)
+
+  - id: "DO-RuleChangeHistory"
+    in_model: false # specified in text only; not added to the EA model
+    name: "Rule Change History"
+    meaning: "All change history entries: who changed which rule when, with the old and the new value."
+    owner_component: "AC-ConfigurationEditorAndReader"
+    related_business_object: "BO-AutomatedInquiryResponsePolicy"
+    realized_by_artifact: "ART-RuleChangeHistoryFile" # in_model: false
+    sensitive_data: false

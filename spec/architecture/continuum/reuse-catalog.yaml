@@ -1,0 +1,19 @@
+# Enterprise Continuum reuse catalog (framework chapter 18; template chapter 19).
+# Source: Enterprise_Continuum_report_v1.14.docx (EC-A01..EC-A12 ABBs, EC-S01..EC-S12 SBBs).
+# Copy only the building blocks the selected slice uses. Source, owner, version and maturity
+# must come from the report or a human; AI must not invent them.
+
+reuse_candidates: []
+#  - id: "EC-S.."
+#    name: ""
+#    continuum_level: "Foundation | Common Systems | Industry | Organization-Specific"
+#    building_block_type: "SBB"
+#    realizes_abb: "EC-A.."
+#    source: null
+#    owner: null
+#    version: null
+#    maturity: null
+#    reason_for_use: ""
+#    adaptation: ""
+#    decision: "proposed"
+#    related_adr: null

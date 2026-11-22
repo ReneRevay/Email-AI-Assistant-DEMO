@@ -1,0 +1,125 @@
+# Rule management – Business Rules and invariants (approved by Rene Revay, 2026-11-22).
+# Business rules approved by Rene Revay, 2026-11-22.
+
+business_rules:
+  - id: "BR-001"
+    title: "Required fields"
+    type: "rule"
+    statement: "A rule can be saved only when all its required fields are filled."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-002-02"]
+
+  - id: "BR-002"
+    title: "Valid base price"
+    type: "rule"
+    statement: "A base price is a number in EUR greater than 0."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-002-01", "SC-002-02"]
+
+  - id: "BR-003"
+    title: "Valid maximum event price increase"
+    type: "rule"
+    statement: "The maximum event price increase is a percentage from 0 to 100."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-006-01", "SC-006-02"]
+
+  - id: "BR-004"
+    title: "Valid event dates"
+    type: "rule"
+    statement: "The end date of an event is not before its start date."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-003-03"]
+
+  - id: "BR-005"
+    title: "Service availability"
+    type: "rule"
+    statement: "The availability of a service is either available or not available."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: []
+
+  - id: "BR-006"
+    title: "Unique room type"
+    type: "rule"
+    statement: "Each room type has at most one base price rule."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: []
+
+  - id: "BR-007"
+    title: "System section is untouchable"
+    type: "invariant"
+    statement: "The system section is never shown to, created, changed or deleted by any user."
+    owner: "ACT-Manager"
+    requirements: ["R-ProtectSystemSection"]
+    scenarios: ["SC-001-03", "SC-003-04"]
+
+  - id: "BR-008"
+    title: "Only the manager changes rules"
+    type: "rule"
+    statement: >
+      Only a logged-in manager may create, update or delete rules and change the pricing settings. A logged-in
+      receptionist may read rules and the change history. Without login nothing can be read or changed.
+    owner: "ACT-Manager"
+    requirements: ["R-OnlyAuthorizedStaffMayModifyHotelReferenceData"]
+    scenarios: ["SC-001-02", "SC-002-03", "SC-004-02"]
+
+  - id: "BR-009"
+    title: "No lost update"
+    type: "invariant"
+    statement: >
+      A change is saved only if the rule was not changed since the user loaded it; otherwise the change is
+      rejected and the user is told who changed the rule and when.
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-003-02"]
+
+  - id: "BR-010"
+    title: "Every change is recorded"
+    type: "invariant"
+    statement: >
+      Every saved creation, update or deletion has exactly one change history entry; a rejected change has none.
+      Change history entries are never changed or removed.
+    owner: "ACT-Manager"
+    requirements: ["R-RecordInformationChangeHistory"]
+    scenarios: ["SC-002-01", "SC-004-01", "SC-005-01"]
+
+  - id: "BR-011"
+    title: "Last modification is tracked"
+    type: "rule"
+    statement: "Every rule shows who changed it last and when; on creation this is the creator and the creation time."
+    owner: "ACT-Manager"
+    requirements: ["R-RecordInformationChangeHistory"]
+    scenarios: ["SC-002-01", "SC-003-01"]
+
+  - id: "BR-012"
+    title: "Event pricing period"
+    type: "rule"
+    statement: >
+      An event allows a price increase from (event start date minus the event pricing window) until its end date.
+      The same window and the same maximum increase apply to all events. Past events allow no increase.
+    owner: "ACT-Manager"
+    requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
+    scenarios: [] # applied and tested in slice 2; rule management only stores the values
+
+  - id: "BR-013"
+    title: "Valid event pricing window"
+    type: "rule"
+    statement: "The event pricing window is a whole number of days from 0 to 365."
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-006-03"]
+
+  - id: "BR-014"
+    title: "Starting pricing settings"
+    type: "rule"
+    statement: >
+      A new rule set starts with an event pricing window of 0 days and a maximum event price increase of 0 %, so
+      no price increase is allowed until the manager sets the pricing settings.
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
+    scenarios: ["SC-006-04"]

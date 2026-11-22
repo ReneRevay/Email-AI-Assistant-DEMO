@@ -1,0 +1,99 @@
+# Implementation and Migration context (template chapter 20).
+# Source: spec/architecture/views/implementation-migration/B-01-implementation-migration.png (EA diagram 46).
+# IDs: spec/drafts/model-element-inventory.yaml. No effort, rates, budget or schedule here.
+
+implementation:
+  status: "approved" # Rene Revay, 2026-11-22
+  current_plateau: "PL-ManualGuestEmailHandlingASIS"
+  target_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
+
+  # Plateaus in migration order; each intermediate plateau is the result of one slice.
+  plateaus:
+    - id: "PL-ManualGuestEmailHandlingASIS"
+      name: "Manual Guest Email Handling – AS-IS"
+    - id: "PL-CentralizedHotelRuleManagement"
+      name: "Centralized Hotel Rule Management"
+    - id: "PL-AutomatedHotelInquiryHandling"
+      name: "Automated Hotel Inquiry Handling"
+    - id: "PL-MonitoredAutomatedInquiryHandlingTarget"
+      name: "Monitored Automated Inquiry Handling – Target"
+
+  # Gaps as modelled (association to the two plateaus they separate). The GAP analysis itself is not
+  # performed yet; see gap-analysis.md.
+  gaps:
+    - id: "GAP-MissingCentralizedRuleManagement"
+      name: "Missing Centralized Rule Management"
+      between: ["PL-ManualGuestEmailHandlingASIS", "PL-CentralizedHotelRuleManagement"]
+    - id: "GAP-MissingAutomatedInquiryHandling"
+      name: "Missing Automated Inquiry Handling"
+      between: ["PL-CentralizedHotelRuleManagement", "PL-AutomatedHotelInquiryHandling"]
+    - id: "GAP-MissingAutomatedMonitoringAndAlerting"
+      name: "Missing Automated Monitoring and Alerting"
+      between: ["PL-AutomatedHotelInquiryHandling", "PL-MonitoredAutomatedInquiryHandlingTarget"]
+
+  # Work Packages in order (triggering relationships); one per slice in manifest slice_order.
+  work_packages:
+    - id: "WP-EstablishHotelRuleManagement"
+      name: "Establish Hotel Rule Management"
+      slice: "rule-management"
+      delivers: ["D-CentralizedHotelReferenceData", "D-HotelRuleManagementApplication"]
+      reaches_plateau: "PL-CentralizedHotelRuleManagement"
+      triggers: "WP-DeployAutomatedInquiryHandling"
+      realizes_requirements:
+        - "R-MaintainBasePricesAndPricingRules"
+        - "R-OnlyAuthorizedStaffMayModifyHotelReferenceData"
+        - "R-ProvideAStaffMaintenanceInterface"
+        - "R-RecordInformationChangeHistory"
+        - "R-ProtectSystemSection"
+    - id: "WP-DeployAutomatedInquiryHandling"
+      name: "Deploy Automated Inquiry Handling"
+      slice: "inquiry-answering"
+      delivers: ["D-IntegratedAIEmailResponseSystem", "D-HumanReviewAndHandoverWorkflow"]
+      reaches_plateau: "PL-AutomatedHotelInquiryHandling"
+      triggers: "WP-DeployInquiryMonitoringAndAlerting"
+      realizes_requirements:
+        - "R-UseVerifiedHotelInformation"
+        - "R-EscalateRequestsRequiringHumanReview"
+        - "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"
+    - id: "WP-DeployInquiryMonitoringAndAlerting"
+      name: "Deploy Inquiry Monitoring and Alerting"
+      slice: "monitoring"
+      delivers: ["D-EmailServiceWatchdog", "D-FailureNotificationSetup"]
+      reaches_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
+      triggers: null
+      realizes_requirements:
+        - "R-CheckHostAvailabilityPeriodically"
+        - "R-CheckEmailServiceAvailability"
+        - "R-SendScheduledTestEmails"
+        - "R-VerifyTestResponsesWithinTheDefinedTimeLimit"
+        - "R-NotifyStaffOfDetectedFailures"
+
+  # Deliverables and the plateau they realize. type (e.g. "approved contract", "deployable artifact")
+  # is filled in when the slice reaches contract and implementation.
+  deliverables:
+    - id: "D-CentralizedHotelReferenceData"
+      name: "Centralized Hotel Reference Data"
+      realizes_plateau: "PL-CentralizedHotelRuleManagement"
+      type: null
+    - id: "D-HotelRuleManagementApplication"
+      name: "Hotel Rule Management Application"
+      realizes_plateau: "PL-CentralizedHotelRuleManagement"
+      type: null
+    - id: "D-IntegratedAIEmailResponseSystem"
+      name: "Integrated AI Email Response System"
+      realizes_plateau: "PL-AutomatedHotelInquiryHandling"
+      type: null
+    - id: "D-HumanReviewAndHandoverWorkflow"
+      name: "Human Review and Handover Workflow"
+      realizes_plateau: "PL-AutomatedHotelInquiryHandling"
+      type: null
+    - id: "D-EmailServiceWatchdog"
+      name: "Email Service Watchdog"
+      realizes_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
+      type: null
+    - id: "D-FailureNotificationSetup"
+      name: "Failure Notification Setup"
+      realizes_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
+      type: null
+
+open_questions: []

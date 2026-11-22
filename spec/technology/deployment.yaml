@@ -1,0 +1,22 @@
+# Rule management – deployment (approved by Rene Revay, 2026-11-22). in_model: false = proposed new element.
+
+artifacts:
+  - id: "ART-RuleConfigurationImage"
+    in_model: false
+    name: "Rule configuration container image"
+    realizes: "AC-InquiryHandlingRulesConfigurationApplication"
+    deployed_on: "NODE-RuleConfigurationContainer"
+    uses_technology_services: ["TS-RuleConfigurationHostingService"]
+
+  - id: "ART-InquiryResponseRulesFileJSON"
+    name: "Inquiry Response Rules File (JSON)"
+    realizes: "DO-InquiryResponseRules"
+    stored_on: "shared volume on NODE-MainServicesServer"
+    accessed_by: ["NODE-RuleConfigurationContainer (read-write)", "NODE-InquiryProcessingContainer (read-only, slice 2)"]
+
+  - id: "ART-RuleChangeHistoryFile"
+    in_model: false # specified in text only; not added to the EA model
+    name: "Rule change history file"
+    realizes: "DO-RuleChangeHistory"
+    stored_on: "shared volume on NODE-MainServicesServer"
+    accessed_by: ["NODE-RuleConfigurationContainer (read-write)"]

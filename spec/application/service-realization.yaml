@@ -1,0 +1,16 @@
+# Rule management – Application Usage and Service Realization (approved by Rene Revay, 2026-11-22).
+# Sources: B-01-service-realization.png (EA 40), B-01-application-usage.png (EA 39), B-01-product.png (EA 38).
+
+service_realization:
+  - business_service: "BS-RuleManagementService"
+    used_by_roles: ["ROLE-ResponseRuleAdministrator"]
+    used_by_actors: ["ACT-Manager", "ACT-Receptionist"] # receptionist read-only
+    realized_by_business_processes: ["BP-MaintainHotelReferenceInformation"]
+    supported_by_application_services: ["AS-InquiryProcessingRuleConfigurationService"]
+    provided_by_components: ["AC-InquiryHandlingRulesConfigurationApplication"]
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProvideAStaffMaintenanceInterface", "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
+
+application_usage:
+  - application_service: "AS-InquiryProcessingRuleConfigurationService"
+    serves_business_process: "BP-MaintainHotelReferenceInformation"
+    accesses_business_object: "BO-AutomatedInquiryResponsePolicy" # process writes the policy (Application Usage view)
