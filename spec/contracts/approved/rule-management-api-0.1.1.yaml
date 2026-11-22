@@ -1,0 +1,469 @@
+openapi: 3.1.0
+info:
+  title: Tilia Rule Management – Backend API
+  version: 0.1.1
+  description: |
+    APPROVED contract (approved by Rene Revay, 2026-11-23; record: approval-0.1.1.yaml).
+    0.1.1 adds the 422 response to listRules and deleteRule for malformed parameters (non-breaking). Specification baseline 0.1.0, architecture
+    baseline B-01. Interface AI-BackendAPI of AC-WebApplicationBackend; realizes
+    AS-InquiryProcessingRuleConfigurationService. Conventions: spec/policies/contract-design-profile.yaml.
+    Mapping to specification IDs: contract-mapping-0.1.1.yaml.
+
+    Authorization (BR-008): every operation except createSession needs a session. Read operations: manager and
+    receptionist. Write operations: manager only. The system section of the rule set (R-ProtectSystemSection,
+    BR-007) is not reachable through any operation.
+
+    Errors use Problem Details (RFC 9457):
+    401 not logged in · 403 role not allowed · 404 unknown rule · 409 changed meanwhile (BR-009) ·
+    422 validation failed (BR-001..BR-006, BR-013, BR-015).
+
+    Retry (decision D-3): createRule is not idempotent; repeating a request after an error can create the rule
+    twice. Accepted for the mock-up – the manager deletes the duplicate. All other changes carry a version and
+    cannot be applied twice.
+servers:
+  - url: /api
+tags:
+  - name: sessions
+  - name: rules
+  - name: pricing-settings
+  - name: change-history
+
+paths:
+  /sessions:
+    post:
+      tags: [sessions]
+      operationId: createSession
+      summary: Log in (ADR-001)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Credentials' }
+      responses:
+        '200':
+          description: Logged in; the session cookie is set.
+          headers:
+            Set-Cookie:
+              description: Session cookie (HttpOnly, SameSite=Lax).
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '401': { $ref: '#/components/responses/InvalidCredentials' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
+  /sessions/current:
+    get:
+      tags: [sessions]
+      operationId: getCurrentSession
+      summary: Who is logged in
+      responses:
+        '200':
+          description: The current user and role.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+    delete:
+      tags: [sessions]
+      operationId: deleteCurrentSession
+      summary: Log out (ADR-001)
+      responses:
+        '204': { description: Logged out; the session cookie is cleared. }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+
+  /rules:
+    get:
+      tags: [rules]
+      operationId: listRules
+      summary: Read the current rules (manager, receptionist)
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema: { $ref: '#/components/schemas/RuleCategory' }
+      responses:
+        '200':
+          description: All rules, optionally of one category. Never contains the system section.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Rule' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    post:
+      tags: [rules]
+      operationId: createRule
+      summary: Create a rule (manager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RuleContent' }
+      responses:
+        '201':
+          description: Created with version 1; a change history entry with action "created" exists.
+          headers:
+            Location:
+              description: Path of the new rule.
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rule' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
+  /rules/{ruleId}:
+    parameters:
+      - $ref: '#/components/parameters/RuleId'
+    get:
+      tags: [rules]
+      operationId: getRule
+      summary: Read one rule (manager, receptionist)
+      responses:
+        '200':
+          description: The rule.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rule' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [rules]
+      operationId: updateRule
+      summary: Change a rule (manager)
+      description: |
+        Replaces the content of the rule if `version` equals the stored version (BR-009). The category cannot
+        change (BR-015, decision D-1); a different category is rejected with 422. On success the version
+        increases by 1 and a change history entry with action "updated" and the old and new value exists.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RuleUpdate' }
+      responses:
+        '200':
+          description: Changed.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rule' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/ChangedMeanwhile' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+    delete:
+      tags: [rules]
+      operationId: deleteRule
+      summary: Delete a rule (manager)
+      description: |
+        Deletes the rule if `version` equals the stored version (BR-009). A change history entry with action
+        "deleted" keeps the last value.
+      parameters:
+        - name: version
+          in: query
+          required: true
+          description: The version of the rule the manager saw.
+          schema: { type: integer, minimum: 1 }
+      responses:
+        '204': { description: Deleted. }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/ChangedMeanwhile' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
+  /pricing-settings:
+    get:
+      tags: [pricing-settings]
+      operationId: getPricingSettings
+      summary: Read the event pricing settings (manager, receptionist)
+      responses:
+        '200':
+          description: The pricing settings (0 days and 0 % for a new rule set, BR-014).
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PricingSettings' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+    put:
+      tags: [pricing-settings]
+      operationId: updatePricingSettings
+      summary: Change the event pricing settings (manager)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PricingSettingsUpdate' }
+      responses:
+        '200':
+          description: Changed; a change history entry with action "updated" exists.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PricingSettings' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/ChangedMeanwhile' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+
+  /change-history-entries:
+    get:
+      tags: [change-history]
+      operationId: listChangeHistoryEntries
+      summary: Read the change history (manager, receptionist)
+      parameters:
+        - name: ruleId
+          in: query
+          required: false
+          description: Only entries of this rule (or "pricing-settings").
+          schema: { type: string }
+      responses:
+        '200':
+          description: All entries, newest first.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ChangeHistoryEntry' }
+        '401': { $ref: '#/components/responses/NotLoggedIn' }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: tilia_session
+
+  parameters:
+    RuleId:
+      name: ruleId
+      in: path
+      required: true
+      schema: { type: string }
+
+  schemas:
+    Credentials:
+      type: object
+      required: [username, password]
+      properties:
+        username: { type: string, minLength: 1 }
+        password: { type: string, minLength: 1, format: password }
+
+    Session:
+      type: object
+      required: [username, role]
+      properties:
+        username: { type: string }
+        role: { type: string, enum: [manager, receptionist] }
+
+    RuleCategory:
+      type: string
+      enum: [hotel_information, opening_hours, room_price, event, service]
+
+    Weekday:
+      type: string
+      enum: [mon, tue, wed, thu, fri, sat, sun]
+
+    TimeOfDay:
+      type: string
+      pattern: '^([01][0-9]|2[0-3]):[0-5][0-9]$'
+      description: 24-hour local time HH:MM.
+
+    HotelInformationContent:
+      type: object
+      required: [category, title, text]
+      properties:
+        category: { const: hotel_information }
+        title: { type: string, minLength: 1 }
+        text: { type: string, minLength: 1 }
+
+    OpeningHoursContent:
+      type: object
+      required: [category, appliesTo, days, fromTime, toTime]
+      properties:
+        category: { const: opening_hours }
+        appliesTo: { type: string, minLength: 1 }
+        days:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/Weekday' }
+        fromTime: { $ref: '#/components/schemas/TimeOfDay' }
+        toTime: { $ref: '#/components/schemas/TimeOfDay' }
+
+    RoomPriceContent:
+      type: object
+      required: [category, roomType, basePricePerNightEur]
+      description: roomType is unique among room price rules (BR-006).
+      properties:
+        category: { const: room_price }
+        roomType: { type: string, minLength: 1 }
+        basePricePerNightEur: { type: number, exclusiveMinimum: 0 }
+
+    EventContent:
+      type: object
+      required: [category, name, startDate, endDate]
+      description: endDate is not before startDate (BR-004).
+      properties:
+        category: { const: event }
+        name: { type: string, minLength: 1 }
+        startDate: { type: string, format: date }
+        endDate: { type: string, format: date }
+        description: { type: string }
+
+    ServiceContent:
+      type: object
+      required: [category, name, available]
+      properties:
+        category: { const: service }
+        name: { type: string, minLength: 1 }
+        description: { type: string }
+        available: { type: boolean }
+        hoursOrSeason: { type: string }
+
+    RuleContent:
+      description: The business content of a rule; the category selects the shape.
+      oneOf:
+        - $ref: '#/components/schemas/HotelInformationContent'
+        - $ref: '#/components/schemas/OpeningHoursContent'
+        - $ref: '#/components/schemas/RoomPriceContent'
+        - $ref: '#/components/schemas/EventContent'
+        - $ref: '#/components/schemas/ServiceContent'
+      discriminator:
+        propertyName: category
+        mapping:
+          hotel_information: '#/components/schemas/HotelInformationContent'
+          opening_hours: '#/components/schemas/OpeningHoursContent'
+          room_price: '#/components/schemas/RoomPriceContent'
+          event: '#/components/schemas/EventContent'
+          service: '#/components/schemas/ServiceContent'
+
+    RuleMetadata:
+      type: object
+      required: [id, version, lastModifiedBy, lastModifiedAt]
+      properties:
+        id: { type: string, readOnly: true }
+        version: { type: integer, minimum: 1, readOnly: true }
+        lastModifiedBy: { type: string, readOnly: true }
+        lastModifiedAt: { type: string, format: date-time, readOnly: true }
+
+    Rule:
+      allOf:
+        - $ref: '#/components/schemas/RuleMetadata'
+        - $ref: '#/components/schemas/RuleContent'
+
+    RuleUpdate:
+      description: New content plus the version the manager loaded. The category cannot change (BR-015).
+      allOf:
+        - $ref: '#/components/schemas/RuleContent'
+        - type: object
+          required: [version]
+          properties:
+            version: { type: integer, minimum: 1 }
+
+    PricingSettings:
+      type: object
+      required: [eventPricingWindowDays, maximumEventPriceIncreasePercent, version, lastModifiedBy, lastModifiedAt]
+      properties:
+        eventPricingWindowDays: { type: integer, minimum: 0, maximum: 365 }
+        maximumEventPriceIncreasePercent: { type: number, minimum: 0, maximum: 100 }
+        version: { type: integer, minimum: 1, readOnly: true }
+        lastModifiedBy: { type: [string, 'null'], readOnly: true }
+        lastModifiedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+
+    PricingSettingsUpdate:
+      type: object
+      required: [eventPricingWindowDays, maximumEventPriceIncreasePercent, version]
+      properties:
+        eventPricingWindowDays: { type: integer, minimum: 0, maximum: 365 }
+        maximumEventPriceIncreasePercent: { type: number, minimum: 0, maximum: 100 }
+        version: { type: integer, minimum: 1 }
+
+    ChangeHistoryEntry:
+      type: object
+      required: [id, changedAt, changedBy, action, ruleId, oldValue, newValue]
+      properties:
+        id: { type: string }
+        changedAt: { type: string, format: date-time }
+        changedBy: { type: string }
+        action: { type: string, enum: [created, updated, deleted] }
+        ruleId: { type: string, description: 'Rule id, or "pricing-settings".' }
+        category: { type: string, description: 'Rule category, or "pricing_settings".' }
+        oldValue: { type: [object, 'null'], description: null for "created". }
+        newValue: { type: [object, 'null'], description: null for "deleted". }
+
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details.
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+
+    ValidationProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required: [errors]
+          properties:
+            errors:
+              type: array
+              items:
+                type: object
+                required: [field, message]
+                properties:
+                  field: { type: string }
+                  message: { type: string }
+                  businessRule: { type: string, description: 'e.g. "BR-002"' }
+
+    ChangedMeanwhileProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required: [currentVersion, changedBy, changedAt]
+          properties:
+            currentVersion: { type: integer }
+            changedBy: { type: string }
+            changedAt: { type: string, format: date-time }
+
+  responses:
+    NotLoggedIn:
+      description: No valid session (BR-008).
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    InvalidCredentials:
+      description: Unknown user or wrong password; the response does not say which.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Forbidden:
+      description: The role may not do this – only the manager may change rules (BR-008).
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: No rule with this id. Also returned for any attempt to address the system section (BR-007).
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    ChangedMeanwhile:
+      description: The rule was changed since it was loaded; nothing is saved (BR-009).
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ChangedMeanwhileProblem' }
+    ValidationFailed:
+      description: |
+        The content breaks BR-001..BR-006, BR-013 or BR-015, or a parameter is malformed (e.g. an unknown
+        category, a missing version); nothing is saved and no history entry is made.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/ValidationProblem' }
+
+security:
+  - sessionCookie: []
