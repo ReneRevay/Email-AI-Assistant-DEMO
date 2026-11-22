@@ -1,0 +1,17 @@
+# Mock-up deployment on one Docker host (technology-context.yaml, ADR-002).
+# Slice 2 adds the inquiry processing container, which mounts rules-data read-only (INT-004).
+services:
+  rule-config:  # NODE-RuleConfigurationContainer
+    build: .
+    image: tilia/rule-config:0.1.1
+    ports:
+      - "8000:8000"
+    environment:
+      TILIA_SESSION_SECRET: ${TILIA_SESSION_SECRET:-}
+    volumes:
+      - rules-data:/data  # ART-InquiryResponseRulesFileJSON, ART-RuleChangeHistoryFile
+      - ./config/users.json:/run/config/users.json:ro  # ADR-001; not in the repository (QR-003)
+    restart: unless-stopped
+
+volumes:
+  rules-data:

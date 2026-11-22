@@ -1,0 +1,6 @@
+{
+  "users": [
+    { "username": "manager", "password": "set-a-password", "role": "manager" },
+    { "username": "receptionist", "password": "set-a-password", "role": "receptionist" }
+  ]
+}

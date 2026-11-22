@@ -1,0 +1,9 @@
+.git
+spec
+reports
+tests
+data
+config/users.json
+.env
+**/__pycache__
+.pytest_cache

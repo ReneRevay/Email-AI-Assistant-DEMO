@@ -1,0 +1,293 @@
+{
+  "rules": [
+    {
+      "category": "hotel_information",
+      "title": "About the hotel",
+      "text": "Family-run hotel with 24 rooms, a restaurant and a small wellness area, a short walk from the town centre.",
+      "id": "de2d8d229a3e",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "hotel_information",
+      "title": "Check-in and check-out",
+      "text": "Check-in from 14:00, check-out until 11:00. Late check-out until 13:00 on request, if the room is free.",
+      "id": "7a78e90f82b5",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "hotel_information",
+      "title": "Parking",
+      "text": "Free parking for guests in the hotel courtyard; no reservation needed.",
+      "id": "b1a1d15cffd3",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "hotel_information",
+      "title": "Pets",
+      "text": "Small pets are welcome for 10 EUR per night; please mention them in the reservation.",
+      "id": "2082e32b0396",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "hotel_information",
+      "title": "Payment",
+      "text": "We accept cash and payment cards (Visa, Mastercard).",
+      "id": "47241c3d99fe",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "opening_hours",
+      "appliesTo": "Reception",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "fromTime": "07:00",
+      "toTime": "22:00",
+      "id": "9570e199b1ac",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "opening_hours",
+      "appliesTo": "Breakfast (weekdays)",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri"
+      ],
+      "fromTime": "07:00",
+      "toTime": "10:00",
+      "id": "f12f9159d40a",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "opening_hours",
+      "appliesTo": "Breakfast (weekend)",
+      "days": [
+        "sat",
+        "sun"
+      ],
+      "fromTime": "07:30",
+      "toTime": "10:30",
+      "id": "41a731f2f5be",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "opening_hours",
+      "appliesTo": "Restaurant",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "fromTime": "11:00",
+      "toTime": "22:00",
+      "id": "153e15f64884",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "opening_hours",
+      "appliesTo": "Wellness",
+      "days": [
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat",
+        "sun"
+      ],
+      "fromTime": "15:00",
+      "toTime": "21:00",
+      "id": "0fd187281786",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "room_price",
+      "roomType": "Single room",
+      "basePricePerNightEur": 65.0,
+      "id": "68662ff4542f",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "room_price",
+      "roomType": "One-bedroom room",
+      "basePricePerNightEur": 89.0,
+      "id": "0beb9792d8aa",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "room_price",
+      "roomType": "Two-bedroom room",
+      "basePricePerNightEur": 129.0,
+      "id": "5b887d5342a0",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "room_price",
+      "roomType": "Family apartment",
+      "basePricePerNightEur": 159.0,
+      "id": "cc2ac7304654",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "event",
+      "name": "Christmas market",
+      "startDate": "2026-11-28",
+      "endDate": "2026-12-23",
+      "description": "Christmas market on the main square, busy weekends.",
+      "id": "e658fd9e9389",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "event",
+      "name": "New Year's Eve",
+      "startDate": "2026-12-31",
+      "endDate": "2027-01-01",
+      "description": "Fireworks and celebration in the town centre.",
+      "id": "e52334dcf2bf",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "event",
+      "name": "City marathon",
+      "startDate": "2027-04-18",
+      "endDate": "2027-04-18",
+      "id": "b15c4e729cf9",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "event",
+      "name": "Music festival",
+      "startDate": "2027-05-04",
+      "endDate": "2027-05-06",
+      "description": "Three-day open-air music festival near the hotel.",
+      "id": "9d3ada25f4a5",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Breakfast",
+      "description": "Buffet breakfast; 12 EUR per person if not included in the price.",
+      "available": true,
+      "hoursOrSeason": "daily, see opening hours",
+      "id": "90ddb84f30d7",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Lunch",
+      "available": true,
+      "hoursOrSeason": "daily 11:00–15:00",
+      "id": "250009821bc4",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Dinner",
+      "available": true,
+      "hoursOrSeason": "daily 17:00–22:00",
+      "id": "5734030ed427",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Sauna",
+      "description": "Finnish sauna for up to 6 persons; free for hotel guests.",
+      "available": true,
+      "hoursOrSeason": "daily 15:00–21:00",
+      "id": "861e8e37da67",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Gym",
+      "available": true,
+      "hoursOrSeason": "daily 06:00–22:00",
+      "id": "60bc93e332b1",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Outdoor pool",
+      "description": "Heated outdoor pool; closed outside the summer season.",
+      "available": false,
+      "hoursOrSeason": "June to September",
+      "id": "8498635191e2",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    },
+    {
+      "category": "service",
+      "name": "Bike rental",
+      "description": "Temporarily not available.",
+      "available": false,
+      "id": "eea3145c7be8",
+      "version": 1,
+      "lastModifiedBy": "initial-data",
+      "lastModifiedAt": "2026-11-23T00:00:00Z"
+    }
+  ],
+  "system": {
+    "monitoringTestReply": "Email Assistant Monitoring Test Email – OK",
+    "monitoringTestReplyStatus": "placeholder – the final reply is decided in the monitoring slice"
+  }
+}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<hgroup>
+  <h2>Event pricing</h2>
+  <p>From how many days before an event, and by how much at most, the email assistant may raise room prices.
+     The same values apply to all events, also during the event.</p>
+</hgroup>
+<article>
+  <form id="pricing-form" novalidate>
+    <div class="grid">
+      <label>Event pricing window (days)
+        <input name="eventPricingWindowDays" type="number" min="0" max="365" step="1">
+        <small class="field-error" data-error-for="eventPricingWindowDays"></small>
+      </label>
+      <label>Maximum event price increase (%)
+        <input name="maximumEventPriceIncreasePercent" type="number" min="0" max="100" step="0.1">
+        <small class="field-error" data-error-for="maximumEventPriceIncreasePercent"></small>
+      </label>
+    </div>
+    <p class="muted" id="pricing-meta"></p>
+    <p class="error" id="pricing-error" hidden></p>
+    <button type="submit" class="manager-only" hidden>Save</button>
+  </form>
+</article>
+{% endblock %}

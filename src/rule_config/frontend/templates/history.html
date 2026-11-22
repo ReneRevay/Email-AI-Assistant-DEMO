@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<hgroup>
+  <h2>Change history</h2>
+  <p>Every change of a rule or of the event pricing, newest first. Entries are never changed or removed.</p>
+</hgroup>
+<div class="overflow-auto">
+  <table class="striped" id="history-table">
+    <thead><tr><th>When</th><th>Who</th><th>What</th><th>Rule</th><th>Change</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</div>
+<p id="history-empty" class="muted" hidden>No changes yet.</p>
+{% endblock %}

@@ -1,0 +1,14 @@
+[project]
+name = "tilia-rule-config"
+version = "0.1.1"
+description = "Rule management mock-up of the Tilia email assistant (realizes API-RuleManagement 0.1.1)"
+requires-python = ">=3.13"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+bdd_features_base_dir = "spec/stories/features/"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+    "ignore::pytest.PytestUnknownMarkWarning",  # @SC-.../@R-... tags in the feature files are traceability links
+]

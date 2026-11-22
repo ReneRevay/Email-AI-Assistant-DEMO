@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="login">
+  <header><h2>Log in</h2></header>
+  <form id="login-form" novalidate>
+    <label>User name <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="error" id="login-error" hidden></p>
+    <button type="submit">Log in</button>
+  </form>
+</article>
+{% endblock %}

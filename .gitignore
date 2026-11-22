@@ -4,6 +4,17 @@
 *.eapx
 *.ldb
 
+# Mock-up users with real passwords (QR-003) and local runtime data
+config/users.json
+.env
+data/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
 # OS / editor
 .DS_Store
 Thumbs.db

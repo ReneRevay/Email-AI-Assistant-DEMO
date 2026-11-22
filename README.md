@@ -21,8 +21,35 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 | 3 | Application services and components | passed (Rene Revay, 2026-11-22) | open | open |
 | 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | open | open |
 | 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | open | open |
-| 6 | Contract approved | passed – API-RuleManagement 0.1.0 (Rene Revay, 2026-11-22) | open | open |
-| 7 | Implementation, verification, baseline | open | open | open |
+| 6 | Contract approved | passed – API-RuleManagement 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on 2026-11-22) | open | open |
+| 7 | Implementation, verification, baseline | implemented, 53 tests pass; VERIFY_CHANGE pending | open | open |
+
+## Run the rule management mock-up
+
+1. Copy `config/users.example.json` to `config/users.json` and set the passwords (this file is never committed).
+2. Start Docker Desktop, then run `docker compose up -d --build`.
+3. Open http://localhost:8000 and log in. The API documentation is at http://localhost:8000/api/docs.
+
+The rule set and the change history live in the Docker volume `rules-data`; they survive stopping and restarting.
+A new (empty) volume starts with the example rules from `config/rules.initial.json` – invented demo data, not the
+hotel's real information – and with event pricing at 0 days / 0 % (BR-014).
+
+| Command | Effect |
+|---|---|
+| `docker compose stop` | stops the container; data kept |
+| `docker compose start` | starts it again |
+| `docker compose down` | removes the container; data kept in the volume |
+| `docker compose down -v` | removes the container **and the data**; next start uses the example rules again |
+
+## Run the tests
+
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements-dev.txt
+.venv\Scripts\python -m pytest
+```
+
+The acceptance tests run the scenarios in `spec/stories/features/` directly.
 
 ## Workflow
 

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} – Tilia rule management</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="{{ page }}">
+  <header class="container">
+    <nav>
+      <ul>
+        <li><strong>Hotel Tilia</strong></li>
+        <li class="muted">Rule management</li>
+      </ul>
+      <ul id="main-nav" hidden>
+        <li><a href="/rules" data-nav="rules">Rules</a></li>
+        <li><a href="/pricing-settings" data-nav="pricing">Event pricing</a></li>
+        <li><a href="/change-history" data-nav="history">Change history</a></li>
+        <li><span id="whoami" class="muted"></span></li>
+        <li><button id="logout" class="secondary outline small">Log out</button></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    <div id="notice" role="alert" hidden></div>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

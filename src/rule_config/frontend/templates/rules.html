@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<hgroup>
+  <h2>Rules</h2>
+  <p>Everything the email assistant may tell guests. Only the manager can change rules.</p>
+</hgroup>
+<nav class="tabs" id="category-tabs"></nav>
+<div class="toolbar">
+  <button id="add-rule" class="manager-only" hidden>Add rule</button>
+</div>
+<div class="overflow-auto">
+  <table class="striped" id="rules-table"></table>
+</div>
+<p id="rules-empty" class="muted" hidden>No rules in this category yet.</p>
+
+<dialog id="rule-dialog">
+  <article>
+    <header>
+      <button aria-label="Close" rel="prev" data-close></button>
+      <h3 id="rule-dialog-title"></h3>
+    </header>
+    <form id="rule-form" novalidate></form>
+    <p class="error" id="rule-form-error" hidden></p>
+    <footer>
+      <button class="secondary" data-close>Cancel</button>
+      <button id="rule-save">Save</button>
+    </footer>
+  </article>
+</dialog>
+{% endblock %}
