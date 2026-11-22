@@ -1,0 +1,78 @@
+# Mapping of contract API-RuleManagement 0.1.0 to specification IDs (approved by Rene Revay, 2026-11-22).
+
+contract:
+  id: "API-RuleManagement"
+  version: "0.1.0"
+  status: "approved"
+  file: "spec/contracts/approved/rule-management-api-0.1.0.yaml"
+  specification_version: "0.1.0"
+  architecture_baseline: "B-01"
+  interface: "AI-BackendAPI"
+  policy: "spec/policies/contract-design-profile.yaml"
+
+common: # applies to every operation below
+  application_service: "AS-InquiryProcessingRuleConfigurationService"
+  provided_by_component: "AC-WebApplicationBackend"
+  part_of_component: "AC-InquiryHandlingRulesConfigurationApplication"
+  business_service: "BS-RuleManagementService"
+  business_process: "BP-MaintainHotelReferenceInformation"
+  decisions: ["ADR-001", "ADR-002"]
+
+operations:
+  - operation_id: "createSession"
+    requirements: ["R-OnlyAuthorizedStaffMayModifyHotelReferenceData"]
+    rules: ["BR-008"]
+    data_objects: []
+    scenarios: ["SC-001-02"]
+    decisions: ["ADR-001"]
+  - operation_id: "getCurrentSession"
+    requirements: ["R-OnlyAuthorizedStaffMayModifyHotelReferenceData"]
+    rules: ["BR-008"]
+    data_objects: []
+    scenarios: []
+  - operation_id: "deleteCurrentSession"
+    requirements: ["R-OnlyAuthorizedStaffMayModifyHotelReferenceData"]
+    rules: []
+    data_objects: []
+    scenarios: []
+    decisions: ["ADR-001"]
+  - operation_id: "listRules"
+    requirements: ["R-ProvideAStaffMaintenanceInterface", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProtectSystemSection"]
+    rules: ["BR-007", "BR-008"]
+    data_objects: ["DO-InquiryResponseRules"]
+    scenarios: ["SC-001-01", "SC-001-02", "SC-001-03"]
+  - operation_id: "getRule"
+    requirements: ["R-ProvideAStaffMaintenanceInterface", "R-ProtectSystemSection"]
+    rules: ["BR-007", "BR-008"]
+    data_objects: ["DO-InquiryResponseRules"]
+    scenarios: ["SC-001-01"]
+  - operation_id: "createRule"
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-RecordInformationChangeHistory"]
+    rules: ["BR-001", "BR-002", "BR-004", "BR-005", "BR-006", "BR-008", "BR-010", "BR-011"]
+    data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
+    scenarios: ["SC-002-01", "SC-002-02", "SC-002-03"]
+  - operation_id: "updateRule"
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
+    rules: ["BR-001", "BR-002", "BR-004", "BR-005", "BR-006", "BR-007", "BR-008", "BR-009", "BR-010", "BR-011", "BR-015"]
+    data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
+    scenarios: ["SC-003-01", "SC-003-02", "SC-003-03", "SC-003-04", "SC-003-05"]
+  - operation_id: "deleteRule"
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-RecordInformationChangeHistory"]
+    rules: ["BR-008", "BR-009", "BR-010"]
+    data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
+    scenarios: ["SC-004-01", "SC-004-02"]
+  - operation_id: "getPricingSettings"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    rules: ["BR-008", "BR-014"]
+    data_objects: ["DO-InquiryResponseRules"]
+    scenarios: ["SC-006-04"]
+  - operation_id: "updatePricingSettings"
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
+    rules: ["BR-003", "BR-008", "BR-009", "BR-010", "BR-013"]
+    data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
+    scenarios: ["SC-006-01", "SC-006-02", "SC-006-03"]
+  - operation_id: "listChangeHistoryEntries"
+    requirements: ["R-RecordInformationChangeHistory"]
+    rules: ["BR-008", "BR-010"]
+    data_objects: ["DO-RuleChangeHistory"]
+    scenarios: ["SC-005-01"]

@@ -17,8 +17,8 @@ data_objects:
         hotel_information: ["title", "text"]
         opening_hours: ["what it applies to", "days", "from time", "to time"]
         room_price: ["room type", "base price per night (EUR)"]
-        event: ["name", "start date", "end date", "description"]
-        service: ["name", "description", "available (yes/no)", "hours or season"]
+        event: ["name", "start date", "end date", "description (optional)"]
+        service: ["name", "description (optional)", "available (yes/no)", "hours or season (optional)"]
       pricing_settings: ["event pricing window (days)", "maximum event price increase (%)"] # one value each, for all events
       system_section: ["reply to the monitoring test email"] # never shown or changeable by users (BR-007)
 

@@ -1,0 +1,24 @@
+# Human approval record of a contract version (template chapter 16). Written on the approver's instruction.
+
+approval:
+  contract_id: "API-RuleManagement"
+  version: "0.1.0"
+  status: "approved"
+  file: "spec/contracts/approved/rule-management-api-0.1.0.yaml"
+  mapping: "spec/contracts/approved/contract-mapping-0.1.0.yaml"
+  specification_version: "0.1.0"
+  architecture_baseline: "B-01"
+  approved_by: "Rene Revay (Solution Architect)"
+  approved_on: "2026-11-22"
+  approved_in_pull_request: null # no pull request workflow; recorded in the commit that adds this file
+  design_report: "reports/DESIGN_CONTRACT-rule-management-api-0.1.0.md"
+  resolved_decisions:
+    - id: "D-1"
+      decision: "The category of a rule cannot change (BR-015, SC-003-05)."
+    - id: "D-2"
+      decision: "All fields are required except event description, service description and service hours/season (BR-001)."
+    - id: "D-3"
+      decision: "createRule is not idempotent; a duplicate after a retry is accepted for the mock-up."
+    - id: "D-4"
+      decision: "Changes of the pricing settings are recorded in the change history (BR-010)."
+  unresolved_decisions: []

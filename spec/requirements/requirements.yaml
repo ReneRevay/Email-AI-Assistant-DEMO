@@ -26,7 +26,7 @@ requirements:
     priority: "must"
     status: "approved"
     realized_by: ["BS-RuleManagementService", "AS-InquiryProcessingRuleConfigurationService"]
-    acceptance_scenarios: ["SC-002-01", "SC-002-02", "SC-003-01", "SC-003-03", "SC-004-01", "SC-006-01", "SC-006-02", "SC-006-03", "SC-006-04"]
+    acceptance_scenarios: ["SC-002-01", "SC-002-02", "SC-003-01", "SC-003-03", "SC-003-05", "SC-004-01", "SC-006-01", "SC-006-02", "SC-006-03", "SC-006-04"]
 
   - id: "R-OnlyAuthorizedStaffMayModifyHotelReferenceData"
     title: "Only authorized staff may modify hotel reference data"

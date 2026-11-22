@@ -32,3 +32,11 @@ Feature: Change a rule
     When the manager tries to change the reply to the monitoring test email
     Then the system section stays unchanged
     And the change history has no new entry
+
+  @SC-003-05 @R-MaintainBasePricesAndPricingRules
+  Scenario: The category of a rule cannot change
+    Given the rule set contains the service "breakfast"
+    And the manager is logged in
+    When the manager tries to change the service "breakfast" into hotel information
+    Then the rule stays a service
+    And the manager is told to delete the rule and create a new one instead

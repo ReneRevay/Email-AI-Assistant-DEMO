@@ -21,7 +21,7 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 | 3 | Application services and components | passed (Rene Revay, 2026-11-22) | open | open |
 | 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | open | open |
 | 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | open | open |
-| 6 | Contract approved | open | open | open |
+| 6 | Contract approved | passed – API-RuleManagement 0.1.0 (Rene Revay, 2026-11-22) | open | open |
 | 7 | Implementation, verification, baseline | open | open | open |
 
 ## Workflow

@@ -1,11 +1,13 @@
 # Rule management – Business Rules and invariants (approved by Rene Revay, 2026-11-22).
-# Business rules approved by Rene Revay, 2026-11-22.
+# BR-001 (optional fields), BR-010 (pricing settings) and BR-015 added from the contract decisions D-1, D-2, D-4.
 
 business_rules:
   - id: "BR-001"
     title: "Required fields"
     type: "rule"
-    statement: "A rule can be saved only when all its required fields are filled."
+    statement: >
+      A rule can be saved only when all its required fields are filled. All fields are required except the
+      description of an event, the description of a service and the hours or season of a service.
     owner: "ACT-Manager"
     requirements: ["R-MaintainBasePricesAndPricingRules"]
     scenarios: ["SC-002-02"]
@@ -82,8 +84,9 @@ business_rules:
     title: "Every change is recorded"
     type: "invariant"
     statement: >
-      Every saved creation, update or deletion has exactly one change history entry; a rejected change has none.
-      Change history entries are never changed or removed.
+      Every saved creation, update or deletion of a rule, and every saved change of the pricing settings, has
+      exactly one change history entry; a rejected change has none. Change history entries are never changed or
+      removed.
     owner: "ACT-Manager"
     requirements: ["R-RecordInformationChangeHistory"]
     scenarios: ["SC-002-01", "SC-004-01", "SC-005-01"]
@@ -123,3 +126,13 @@ business_rules:
     owner: "ACT-Manager"
     requirements: ["R-MaintainBasePricesAndPricingRules", "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
     scenarios: ["SC-006-04"]
+
+  - id: "BR-015"
+    title: "Rule category is fixed"
+    type: "rule"
+    statement: >
+      The category of a rule cannot change. To move information to another category, the manager deletes the
+      rule and creates a new one.
+    owner: "ACT-Manager"
+    requirements: ["R-MaintainBasePricesAndPricingRules"]
+    scenarios: ["SC-003-05"]
