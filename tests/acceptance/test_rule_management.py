@@ -160,7 +160,7 @@ def window_is(world, days):
 
 @given("a new rule set has been created")
 def new_rule_set(world):
-    assert not world.settings.rules_file.exists()
+    assert world.history() == [] and world.pricing()["lastModifiedBy"] is None  # created at startup, never changed
 
 
 @given(parsers.parse('the manager "{user}" is logged in'))

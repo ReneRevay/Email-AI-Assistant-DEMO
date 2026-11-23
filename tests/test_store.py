@@ -99,3 +99,7 @@ def test_shipped_initial_rules_start_with_history_and_no_price_increase(settings
     assert {(entry["action"], entry["changedBy"]) for entry in history} == {("created", "initial-data")}
     pricing = store.get_pricing_settings()
     assert (pricing["eventPricingWindowDays"], pricing["maximumEventPriceIncreasePercent"]) == (0, 0)
+
+
+def test_app_creates_the_rule_set_at_startup(app, settings):  # INT-004: the email assistant can read it at once
+    assert settings.rules_file.exists()

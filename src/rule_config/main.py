@@ -21,6 +21,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                   docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json",
                   swagger_ui_oauth2_redirect_url=None)
     app.state.store = RuleStore(settings.rules_file, settings.history_file, settings.initial_rules_file)
+    app.state.store.get_pricing_settings()  # create the rule set at startup, so other containers can read it (INT-004)
     app.state.users = Users.from_file(settings.users_file)
     # max_age=None: the session ends at logout or when the browser is closed (ADR-001).
     app.add_middleware(SessionMiddleware, secret_key=settings.session_secret, session_cookie="tilia_session",

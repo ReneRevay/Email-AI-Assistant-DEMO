@@ -1,0 +1,31 @@
+# ART-InquiryProcessingImage – realizes AC-InquiryProcessingApplication on NODE-InquiryProcessingContainer (ADR-002, ADR-005)
+FROM python:3.13-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Same user as the rule configuration container, so the shared rule set file is readable (finding F-2)
+RUN useradd --create-home --uid 1000 tilia && mkdir /data && chown tilia /data
+USER tilia
+WORKDIR /home/tilia
+
+# Claude Code CLI – realizes the Small Language Model for the mock-up (ADR-005)
+RUN curl -fsSL https://claude.ai/install.sh | bash -s 2.1.302
+ENV PATH=/home/tilia/.local/bin:$PATH
+
+WORKDIR /app
+COPY requirements-inquiry.txt .
+RUN pip install --no-cache-dir --user -r requirements-inquiry.txt
+
+COPY src/inquiry_processing ./src/inquiry_processing
+COPY spec/contracts/approved/inquiry-processing-0.1.0.yaml spec/contracts/approved/rule-management-api-0.1.1.yaml ./contracts/
+
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1 \
+    TILIA_RULES_FILE=/rules/rules.json \
+    TILIA_RECORDS_FILE=/data/processed-emails.sqlite \
+    TILIA_CONTRACTS_DIR=/app/contracts
+
+VOLUME /data
+CMD ["python", "-m", "inquiry_processing.main"]

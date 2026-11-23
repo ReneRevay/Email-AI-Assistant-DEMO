@@ -22,7 +22,7 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 | 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
 | 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
 | 6 | Contract approved | passed – API-RuleManagement 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on 2026-11-22) | passed – IFC-InquiryProcessing 0.1.0 (Rene Revay, 2026-11-23) | open |
-| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | open | open |
+| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | implemented, 111 tests + 4 live Claude tests pass; real Gmail test and VERIFY_CHANGE pending | open |
 
 ## Run the rule management mock-up
 
@@ -41,6 +41,15 @@ hotel's real information – and with event pricing at 0 days / 0 % (BR-014).
 | `docker compose down` | removes the container; data kept in the volume |
 | `docker compose down -v` | removes the container **and the data**; next start uses the example rules again |
 
+## Run the email assistant (inquiry answering)
+
+1. Copy `.env.example` to `.env` and fill in: Gmail address and app password of the assistant's mailbox, the
+   configured sender (inquiry emails), the monitoring sender (test emails) and `CLAUDE_CODE_OAUTH_TOKEN`
+   (from `claude setup-token`). `.env` is never committed.
+2. Run `docker compose up -d --build`. The email assistant checks the mailbox every 60 seconds.
+3. Send an email from the configured sender. Watch it work with `docker compose logs -f inquiry-processing`.
+   Escalated emails stay unread with the Gmail label "Needs review".
+
 ## Run the tests
 
 ```
@@ -49,7 +58,8 @@ python -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
-The acceptance tests run the scenarios in `spec/stories/features/` directly.
+The acceptance tests run the scenarios in `spec/stories/features/` directly. `pytest -m live` additionally calls
+the real Claude (and Gmail, if the `.env` values are set in the environment).
 
 ## Workflow
 

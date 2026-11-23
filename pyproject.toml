@@ -1,13 +1,15 @@
 [project]
-name = "tilia-rule-config"
+name = "tilia-email-assistant"
 version = "0.1.1"
-description = "Rule management mock-up of the Tilia email assistant (realizes API-RuleManagement 0.1.1)"
+description = "Tilia email assistant mock-up: rule management (API-RuleManagement 0.1.1) and inquiry answering (IFC-InquiryProcessing 0.1.0)"
 requires-python = ">=3.13"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
 bdd_features_base_dir = "spec/stories/features/"
+addopts = "-m 'not live'"
+markers = ["live: calls the real Claude and Gmail (run with: pytest -m live)"]
 filterwarnings = [
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
     "ignore::pytest.PytestUnknownMarkWarning",  # @SC-.../@R-... tags in the feature files are traceability links
