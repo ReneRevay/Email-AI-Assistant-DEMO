@@ -16,11 +16,11 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 
 | Gate | Stage | Rule management | Inquiry answering | Monitoring |
 |---|---|---|---|---|
-| 1 | Problem, motivation, solution boundary | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
-| 2 | Business process and service | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
-| 3 | Application services and components | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
-| 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
-| 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | open |
+| 1 | Problem, motivation, solution boundary | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
+| 2 | Business process and service | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
+| 3 | Application services and components | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
+| 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
+| 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
 | 6 | Contract approved | passed – API-RuleManagement 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on 2026-11-22) | passed – IFC-InquiryProcessing 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on the same day) | open |
 | 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | passed – verified, baseline 0.3.0 (Rene Revay, 2026-11-23) | open |
 

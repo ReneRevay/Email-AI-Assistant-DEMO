@@ -45,3 +45,20 @@ quality_requirements:
     measure: "An email processing record exists for every handled email (BR-017)."
     owner: "ACT-Manager"
     status: "approved"
+  - id: "QR-007"
+    category: "configurability"
+    statement: >
+      Status check interval (30 s), stale limit (60 s), test email interval (60 s), reply time limit (45 s) and the
+      number of failed status checks (2) can be changed in the monitoring configuration without changing code.
+    measure: "Changing a value in the monitoring configuration and restarting the monitoring applies it."
+    owner: "ACT-Manager"
+    status: "approved"
+
+  - id: "QR-008"
+    category: "privacy"
+    statement: >
+      The monitoring sender's password and the alert recipient come from the .env file and are not stored in the
+      source code repository; the monitoring reads only replies to its own test emails.
+    measure: "The repository contains none of these values; the monitoring mailbox is used only for the monitoring."
+    owner: "ACT-Manager"
+    status: "approved"

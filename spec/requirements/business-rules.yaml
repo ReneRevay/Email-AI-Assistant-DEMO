@@ -241,3 +241,74 @@ business_rules:
     owner: "ACT-Manager"
     requirements: ["R-AnswerStandardInquiriesAutomatically"]
     scenarios: ["SC-007-01"]
+  - id: "BR-028"
+    title: "Status check"
+    type: "rule"
+    statement: >
+      Every 30 seconds the monitoring sends a status check to the email assistant. The check fails if there is no
+      answer, or if the email assistant's last successful mailbox check is older than 60 seconds (4 missed mailbox checks
+      of 15 s).
+    owner: "ACT-Manager"
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability"]
+    scenarios: ["SC-012-01", "SC-012-02", "SC-012-03"]
+  - id: "BR-029"
+    title: "Two failed status checks make an availability failure"
+    type: "rule"
+    statement: >
+      An availability failure starts after 2 consecutive failed status checks and ends with the next successful one.
+      A single failed status check does not start a failure.
+    owner: "ACT-Manager"
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability"]
+    scenarios: ["SC-012-02", "SC-012-04"]
+  - id: "BR-030"
+    title: "Monitoring test email"
+    type: "rule"
+    statement: >
+      Every 60 seconds the monitoring sends a monitoring test email from the monitoring sender to the email
+      assistant's mailbox, with the subject "Email Assistant Monitoring Test Email" and the text from the monitoring
+      configuration, and remembers its Message-ID.
+    owner: "ACT-Manager"
+    requirements: ["R-SendScheduledTestEmails"]
+    scenarios: ["SC-013-01"]
+  - id: "BR-031"
+    title: "A passed test"
+    type: "rule"
+    statement: >
+      A test has passed when, within 45 seconds after it was sent, the monitoring sender receives a test reply that
+      refers to the test email's Message-ID and contains the reply from the system section of the rule set.
+      Otherwise the test has failed; a reply arriving later does not change that.
+    owner: "ACT-Manager"
+    requirements: ["R-VerifyTestResponsesWithinTheDefinedTimeLimit"]
+    scenarios: ["SC-013-01", "SC-013-02", "SC-013-03"]
+  - id: "BR-032"
+    title: "Failed test makes a response failure"
+    type: "rule"
+    statement: "A response failure starts with one failed test and ends with the next passed test."
+    owner: "ACT-Manager"
+    requirements: ["R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
+    scenarios: ["SC-013-02", "SC-013-03"]
+  - id: "BR-033"
+    title: "One alert per change"
+    type: "rule"
+    statement: >
+      Staff get one failure alert when a failure (availability or response) starts and one message when it ends.
+      While a failure lasts, no further alerts are sent for it.
+    owner: "ACT-Manager"
+    requirements: ["R-NotifyStaffOfDetectedFailures"]
+    scenarios: ["SC-014-01", "SC-014-02"]
+  - id: "BR-034"
+    title: "Content of a failure alert"
+    type: "rule"
+    statement: >
+      A failure alert says what failed (availability or response), since when, and the last error; it is sent from
+      the monitoring sender to the alert recipient, using the alert texts of the monitoring configuration.
+    owner: "ACT-Manager"
+    requirements: ["R-NotifyStaffOfDetectedFailures"]
+    scenarios: ["SC-012-02", "SC-013-02"]
+  - id: "BR-035"
+    title: "Alert cannot be sent"
+    type: "rule"
+    statement: "If a failure alert cannot be sent, the monitoring logs it and keeps checking; there is no second channel."
+    owner: "ACT-Manager"
+    requirements: ["R-NotifyStaffOfDetectedFailures"]
+    scenarios: ["SC-014-03"]

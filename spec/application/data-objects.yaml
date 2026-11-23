@@ -47,3 +47,29 @@ data_objects:
     realized_by_artifact: "ART-ProcessedEmailsSQLite"
     sensitive_data: true
     content: ["email identifier", "sender", "subject", "received at", "handled at", "decision", "reason", "reply text"]
+  - id: "DO-MonitoringConfiguration"
+    name: "Monitoring Configuration"
+    meaning: "The non-secret settings of the monitoring (no passwords, no addresses)."
+    owner_component: "AC-InquiryServiceMonitoringApplication"
+    related_business_object: "BO-MonitoringSettings"
+    realized_by_artifact: "ART-MonitoringConfigurationFileJSON"
+    sensitive_data: false
+    composed_of:
+      - id: "DO-TestEmailTemplate"
+        meaning: "Text of the monitoring test email (the subject is fixed by BR-025)."
+      - id: "DO-AlertEmailTemplate"
+        meaning: "Subjects and texts, in Slovak, of the failure alert and of the message that a failure ended."
+      - id: "DO-MonitoringParameters"
+        meaning: "Status check interval 30 s, stale limit 60 s, failed status checks before a failure 2, test interval 60
+          s, reply time limit 45 s (QR-007)."
+      - id: "DO-ExpectedTestResponse"
+        meaning: "Not stored here: the expected reply is the reply in the system section of the rule set (ADR-003)."
+
+  - id: "DO-MonitoringState"
+    in_model: false
+    name: "Monitoring state"
+    meaning: "Whether an availability or response failure is going on, since when, the count of failed status checks and the
+      open test email."
+    owner_component: "AC-InquiryServiceMonitoringApplication"
+    realized_by_artifact:      # kept in memory only; after a restart an ongoing failure is reported once more (accepted)
+    sensitive_data: false

@@ -115,3 +115,41 @@ the email assistant answers. It is answered with the fixed reply from the system
 The record that an inquiry email was handled: when, how (automatic reply, escalation, test reply) and why.
 
 - IDs: DO-EmailProcessingRecords, ART-ProcessedEmailsSQLite, BO-InquiryHandlingRecords
+
+## Status check
+
+A short request from the monitoring to the email assistant ("are you alive?"). The answer says when the email
+assistant last checked the mailbox successfully. No answer means the email assistant's container is down.
+
+- IDs: AI-InquiryProcessingStatus (new), AC-NetworkClient
+- Do not use as a synonym: health check, heartbeat
+
+
+## Test reply
+
+The email assistant's answer to a monitoring test email. It refers to the test email (In-Reply-To) and contains the
+reply from the system section of the rule set.
+
+- IDs: DO-ExpectedTestResponse (kept in the system section, ADR-003)
+
+## Failure
+
+A state in which the email assistant is not available or does not answer test emails correctly in time. A failure
+starts and ends; staff are told once when it starts and once when it ends.
+
+## Failure alert
+
+The email that tells hotel staff that a failure started (or ended), what failed and since when.
+
+- IDs: DO-AlertEmailTemplate, BP-SendFailiureAlert
+- Do not use as a synonym: warning, log entry
+
+## Alert recipient
+
+The email address that receives failure alerts (set in the configuration).
+
+## Monitoring configuration
+
+The non-secret settings of the monitoring: test email text, alert texts, intervals and the time limit.
+
+- IDs: DO-MonitoringConfiguration, ART-MonitoringConfigurationFileJSON, BO-MonitoringSettings

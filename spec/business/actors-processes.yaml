@@ -76,6 +76,28 @@ processes:
     escalation_path: "BP-HandleInquiryAndSendResponseManually – staff answer the email manually (outside the system)."
     outcome: "Standard inquiries are answered within minutes; all others wait for staff, marked \"Needs review\"."
     provides_business_services: ["BS-HotelInquiryAnsweringService"]
+  - id: "BP-MonitorEmailServiceAvaibilityAndResponseCapability"
+    name: "Monitor Email Service Availability and Response Capability"
+    owner: "ROLE-HotelInquiryHandler"
+    triggers:
+      - "BE-AvailabilityCheckDue – every 30 seconds (BR-028)"
+      - "BE-DailyFunctionalTestDue – every 60 seconds in the mock-up instead of daily (BR-030)"
+    preconditions:
+      - "The email assistant runs and the rule set contains the reply to the monitoring test email."
+    main_flow:
+      - "The monitoring sends a status check to the email assistant (Check Service Availability, BR-028)."
+      - "The monitoring sends a monitoring test email and waits up to 45 seconds for the test reply (Test Inquiry Processing
+        via Email, BR-030, BR-031)."
+      - "While both pass, nothing else happens."
+    exceptions:
+      - "Two status checks in a row fail: an availability failure starts and staff get a failure alert (BR-029, Send Failure
+        Alert)."
+      - "The test reply is missing, late or wrong: a response failure starts and staff get a failure alert (BR-031, BR-032)."
+      - "A failure ends: staff get a message that the service works again (BR-033)."
+      - "The failure alert cannot be sent: it is logged (BR-035)."
+    outcome: "Hotel staff learn within about a minute that the email assistant is down or does not answer, and when it works
+      again."
+    provides_business_services: ["BS-ServiceMonitoringAndAlertingService"]
 
 business_services:
   - id: "BS-RuleManagementService"
@@ -87,6 +109,9 @@ business_services:
     name: "Hotel Inquiry Answering Service"
     used_by_roles: ["ROLE-HotelInquiryHandler"]
     used_by_stakeholders: ["SH-Customer"]
+  - id: "BS-ServiceMonitoringAndAlertingService"
+    name: "Service Monitoring and Alerting Service"
+    used_by_roles: ["ROLE-HotelInquiryHandler"]
 business_interfaces:
   - id: "BI-HotelEmailRuleConfigurationInterface"
     name: "Hotel email rule configuration interface"
@@ -108,3 +133,16 @@ business_objects:
   - id: "BO-InquiryHandlingRecords"
     name: "Inquiry Handling Records"
     meaning: "Evidence of how each inquiry email was handled."
+  - id: "BO-MonitoringSettings"
+    name: "Monitoring Settings"
+    meaning: "The definition of the expected monitoring behaviour: intervals, time limit, test email and alert texts."
+  - id: "BO-PredefinedTestEmail"
+    name: "Predefined Test Email"
+    meaning: "The fixed monitoring test email."
+business_events: # added
+  - id: "BE-AvailabilityCheckDue"
+    name: "Availability Check Due"
+  - id: "BE-DailyFunctionalTestDue"
+    name: "Daily Functional Test Due"
+    note: "Every 60 seconds in the mock-up (team decision 2026-11-23)."
+

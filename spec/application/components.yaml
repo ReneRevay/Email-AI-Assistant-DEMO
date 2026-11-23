@@ -46,9 +46,9 @@ application_components:
   - id: "AC-InquiryProcessingApplication"
     name: "Inquiry Processing Application"
     responsibility: >
-      Handles each unread inquiry email from the configured sender: answers monitoring test emails with the fixed
-      reply, has a reply prepared from the rule set, has it checked, then sends it or escalates the email, and
-      records the handling.
+      Handles each unread inquiry email from the configured sender: answers monitoring test emails with the fixed reply, has
+      a reply prepared from the rule set, has it checked, then sends it or escalates the email, and records the handling.
+      Answers status checks with the time of its last successful mailbox check (ADR-007).
     provides_services: ["AS-InquiryProcessingService"]
     uses_services: []
     owns_data_objects: ["DO-EmailProcessingRecords"]
@@ -56,6 +56,7 @@ application_components:
     allowed_dependencies: ["AC-MailboxClient", "AC-SmallLanguageModel", "AC-ValidatorForGeneratedReply"]
     requirements: ["R-AnswerStandardInquiriesAutomatically", "R-UseVerifiedHotelInformation", "R-EscalateRequestsRequiringHumanReview",
       "R-AnswerMonitoringTestEmail"]
+    provides_interfaces: ["AI-InquiryProcessingStatus"]
   - id: "AC-MailboxClient"
     name: "Mailbox Client"
     responsibility: >
@@ -81,3 +82,36 @@ application_components:
   - id: "AC-HorecClient"
     name: "Horec Client"
     responsibility: "Not realized in the mock-up (ADR-006); availability and booking questions are escalated (BR-022)."
+  - id: "AC-InquiryServiceMonitoringApplication"
+    name: "Inquiry Service Monitoring Application"
+    responsibility: >
+      Runs the status checks and the test emails on schedule, decides whether a failure starts or ends, and has
+      failure alerts sent. Reads the monitoring configuration and the reply in the system section of the rule set.
+    provides_services: ["AS-CoreSystemMonitoringService"]
+    owns_data_objects: ["DO-MonitoringConfiguration"]
+    reads_data_objects: ["DO-InquiryResponseRules"] # system section only, read-only (ADR-003)
+    allowed_dependencies: ["AC-NetworkClient", "AC-MailBoxClientVersionForMonitoring"]
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability", "R-SendScheduledTestEmails",
+      "R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
+  - id: "AC-NetworkClient"
+    name: "Network Client"
+    note: "Same component as \"Network Watchdog\" in the Cooperation view (EA 33); confirmed by the team."
+    responsibility: "Sends the status check to the email assistant and returns the monitoring status (or that there was no
+      answer)."
+    allowed_dependencies: []
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability"]
+  - id: "AC-MailBoxClientVersionForMonitoring"
+    name: "MailBox Client (version for monitoring)"
+    responsibility: >
+      Sends monitoring test emails and failure alerts and reads test replies, using the monitoring sender's mailbox
+      (centrum.sk over SMTP and IMAP, ADR-004 amendment 1). Separate from the email assistant's Mailbox Client, so a
+      failure of the email assistant does not affect the monitoring.
+    allowed_dependencies: []
+    requirements: ["R-SendScheduledTestEmails", "R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
+application_interfaces: # added
+  - id: "AI-InquiryProcessingStatus"
+    in_model: false
+    name: "Inquiry processing status interface"
+    provided_by: "AC-InquiryProcessingApplication"
+    used_by: ["AC-NetworkClient"]
+    note: "Realizes the \"connectivity check request\" / \"monitoring status\" flows of the Cooperation view (ADR-007)."

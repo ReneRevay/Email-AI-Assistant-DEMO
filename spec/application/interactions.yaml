@@ -73,3 +73,44 @@ interactions:
     communication_style: "in-process call"
     requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
     decision: "ADR-002"
+  - id: "INT-009"
+    consumer: "AC-InquiryServiceMonitoringApplication"
+    provider: "AC-NetworkClient"
+    information: ["connectivity check request", "monitoring status"] # labels in the Cooperation view
+    communication_style: "in-process call"
+    requirements: ["R-CheckHostAvailabilityPeriodically"]
+    decision: "ADR-002"
+
+  - id: "INT-010"
+    consumer: "AC-NetworkClient"
+    provider: "AC-InquiryProcessingApplication"
+    via_interface: "AI-InquiryProcessingStatus"
+    information: ["status check", "time of the last successful mailbox check"]
+    communication_style: "synchronous HTTP request over the Docker network; not reachable from outside" # ADR-007
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability"]
+    decision: "ADR-007"
+
+  - id: "INT-011"
+    consumer: "AC-InquiryServiceMonitoringApplication"
+    provider: "AC-MailBoxClientVersionForMonitoring"
+    information: ["test email", "test reply", "failure alert"]
+    communication_style: "in-process call"
+    requirements: ["R-SendScheduledTestEmails", "R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
+    decision: "ADR-002"
+
+  - id: "INT-012"
+    consumer: "AC-MailBoxClientVersionForMonitoring"
+    provider: "AS-ExternalServiceTiliaEmailDomainService" # mock-up: centrum.sk mailbox of the monitoring sender
+    via_interface: "AI-TiliaMailInterface"
+    information: ["DO-Emails"]
+    communication_style: "SMTP and IMAP over TLS" # ADR-004 amendment 1
+    requirements: ["R-SendScheduledTestEmails", "R-VerifyTestResponsesWithinTheDefinedTimeLimit"]
+    decision: "ADR-004"
+
+  - id: "INT-013"
+    consumer: "AC-InquiryServiceMonitoringApplication"
+    provider: "AC-ConfigurationEditorAndReader" # owner of the rule set
+    information: ["DO-InquiryResponseRules (system section: reply to the monitoring test email)"]
+    communication_style: "shared file, read-only for the consumer"
+    requirements: ["R-VerifyTestResponsesWithinTheDefinedTimeLimit"]
+    decision: "ADR-003"

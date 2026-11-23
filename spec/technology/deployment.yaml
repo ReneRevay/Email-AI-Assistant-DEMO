@@ -32,3 +32,14 @@ artifacts:
     realizes: "DO-EmailProcessingRecords"
     stored_on: "own volume of NODE-InquiryProcessingContainer"
     accessed_by: ["NODE-InquiryProcessingContainer (read-write)"]
+  - id: "ART-MonitoringImage"
+    in_model: false
+    name: "Monitoring container image"
+    realizes: "AC-InquiryServiceMonitoringApplication"
+    deployed_on: "NODE-InquiryProcessingMonitoringContainer"
+    uses_technology_services: ["TS-InquiryProcessingMonitoringService"]
+  - id: "ART-MonitoringConfigurationFileJSON"
+    name: "Monitoring Configuration File (JSON)"
+    realizes: "DO-MonitoringConfiguration"
+    stored_on: "config/monitoring.json in the repository, mounted read-only into the monitoring container"
+    accessed_by: ["NODE-InquiryProcessingMonitoringContainer (read-only)"]

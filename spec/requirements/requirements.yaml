@@ -15,6 +15,12 @@ goals:
   - id: "G-ReduceManualEmailHandlingWorkload"
     name: "Reduce manual email handling workload"
     source_drivers: ["DRV-NeedToOptimizeStaffTime", "DRV-NeedForTimelyResponsesToCustomerInquiries"]
+  - id: "G-DetectHostAndEmailServiceAvailabilityFailures"
+    name: "Detect host and email-service availability failures"
+    source_drivers: ["DRV-NeedForEarlyDetectionOfEmailServiceFailures", "DRV-NeedForStaffVisibilityIntoServiceFailures"]
+  - id: "G-EnsureTimelyStaffNotificationOfDetectedFailures"
+    name: "Ensure timely staff notification of detected failures"
+    source_drivers: ["DRV-NeedForStaffVisibilityIntoServiceFailures", "DRV-NeedForReliableAutomatedGuestCommunication"]
 
 requirements:
   - id: "R-MaintainBasePricesAndPricingRules"
@@ -154,4 +160,59 @@ requirements:
     status: "approved"
     realized_by: ["AS-InquiryProcessingService"]
     acceptance_scenarios: ["SC-011-01", "SC-011-02"]
+  - id: "R-CheckHostAvailabilityPeriodically"
+    title: "Check host availability periodically"
+    statement: >
+      The monitoring must check every 30 seconds whether the email assistant answers a status check. No answer means
+      that the email assistant's container (its host in the mock-up) is not available.
+    source_goals: ["G-DetectHostAndEmailServiceAvailabilityFailures"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["BS-ServiceMonitoringAndAlertingService", "AS-CoreSystemMonitoringService"]
+    acceptance_scenarios: ["SC-012-01", "SC-012-02", "SC-012-04"]
+  - id: "R-CheckEmailServiceAvailability"
+    title: "Check email-service availability"
+    statement: >
+      The status check must also show whether the email assistant still checks the mailbox: if its last successful
+      mailbox check is too old, the email service counts as not available.
+    source_goals: ["G-DetectHostAndEmailServiceAvailabilityFailures"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-CoreSystemMonitoringService"]
+    acceptance_scenarios: ["SC-012-03"]
+  - id: "R-SendScheduledTestEmails"
+    title: "Send scheduled test emails"
+    statement: >
+      The monitoring must send a monitoring test email from the monitoring sender to the email assistant's mailbox
+      every 60 seconds.
+    source_goals: ["G-DetectHostAndEmailServiceAvailabilityFailures", "G-VerifyEmailResponseCapabilityWithinADefinedTimeLimit"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-CoreSystemMonitoringService"]
+    acceptance_scenarios: ["SC-013-01"]
+  - id: "R-VerifyTestResponsesWithinTheDefinedTimeLimit"
+    title: "Verify test responses within the defined time limit"
+    statement: >
+      For every monitoring test email, the test reply must arrive within 45 seconds, refer to that test email and
+      contain the reply from the system section of the rule set; otherwise the test has failed.
+    source_goals: ["G-VerifyEmailResponseCapabilityWithinADefinedTimeLimit"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-CoreSystemMonitoringService"]
+    acceptance_scenarios: ["SC-013-01", "SC-013-02", "SC-013-03"]
+  - id: "R-NotifyStaffOfDetectedFailures"
+    title: "Notify staff of detected failures"
+    statement: >
+      Hotel staff must receive a failure alert at the alert recipient address when a failure starts and a message
+      when it ends.
+    source_goals: ["G-EnsureTimelyStaffNotificationOfDetectedFailures"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["BS-ServiceMonitoringAndAlertingService", "AS-CoreSystemMonitoringService"]
+    acceptance_scenarios: ["SC-012-02", "SC-013-02", "SC-014-01", "SC-014-02", "SC-014-03"]
 constraints: [] # no approved constraint applies to this slice

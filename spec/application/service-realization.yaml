@@ -18,6 +18,13 @@ service_realization:
     provided_by_components: ["AC-InquiryProcessingApplication"]
     requirements: ["R-AnswerStandardInquiriesAutomatically", "R-UseVerifiedHotelInformation", "R-EscalateRequestsRequiringHumanReview",
       "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices", "R-AnswerMonitoringTestEmail"]
+  - business_service: "BS-ServiceMonitoringAndAlertingService"
+    used_by_roles: ["ROLE-HotelInquiryHandler"]
+    realized_by_business_processes: ["BP-MonitorEmailServiceAvaibilityAndResponseCapability"]
+    supported_by_application_services: ["AS-CoreSystemMonitoringService"]
+    provided_by_components: ["AC-InquiryServiceMonitoringApplication"]
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability", "R-SendScheduledTestEmails",
+      "R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
 
 application_usage:
   - application_service: "AS-InquiryProcessingRuleConfigurationService"
@@ -26,3 +33,6 @@ application_usage:
   - application_service: "AS-InquiryProcessingService"
     serves_business_process: "BP-ProcessCustomerHotelInquiries"
     accesses_business_objects: ["BO-AutomatedInquiryResponsePolicy", "BO-InquiryHandlingRecords"] # Application Usage view
+  - application_service: "AS-CoreSystemMonitoringService"
+    serves_business_process: "BP-MonitorEmailServiceAvaibilityAndResponseCapability"
+    accesses_business_objects: ["BO-MonitoringSettings"] # Application Usage view

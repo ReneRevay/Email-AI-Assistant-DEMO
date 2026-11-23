@@ -64,3 +64,58 @@ lifecycles:
         guard_rules: ["BR-026"]
         requirements: ["R-EscalateRequestsRequiringHumanReview"]
     final_states: ["answered", "escalated", "test-answered"] # never handled again (BR-017)
+  - data_object: "DO-MonitoringState"
+    element: "availability"
+    initial_state: "available"
+    transitions:
+      - from: "available"
+        to: "available"
+        trigger: "one failed status check"
+        effect: "failed-check count 1; no alert"
+        guard_rules: ["BR-029"]
+        requirements: ["R-CheckHostAvailabilityPeriodically"]
+      - from: "available"
+        to: "failure"
+        trigger: "second failed status check in a row"
+        effect: "failure alert sent (or logged if it cannot be sent)"
+        guard_rules: ["BR-029", "BR-033", "BR-034", "BR-035"]
+        requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability", "R-NotifyStaffOfDetectedFailures"]
+      - from: "failure"
+        to: "available"
+        trigger: "successful status check"
+        effect: "message that the email assistant is available again"
+        guard_rules: ["BR-033"]
+        requirements: ["R-NotifyStaffOfDetectedFailures"]
+
+  - data_object: "DO-MonitoringState"
+    element: "response"
+    initial_state: "answering"
+    transitions:
+      - from: "answering"
+        to: "failure"
+        trigger: "failed test (no, late or wrong test reply)"
+        effect: "failure alert sent (or logged)"
+        guard_rules: ["BR-031", "BR-032", "BR-033", "BR-034", "BR-035"]
+        requirements: ["R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
+      - from: "failure"
+        to: "answering"
+        trigger: "passed test"
+        effect: "message that test emails are answered again"
+        guard_rules: ["BR-031", "BR-033"]
+        requirements: ["R-NotifyStaffOfDetectedFailures"]
+
+  - data_object: "BO-PredefinedTestEmail"
+    element: "one monitoring test email"
+    initial_state: "sent"
+    transitions:
+      - from: "sent"
+        to: "passed"
+        trigger: "matching test reply within 45 seconds"
+        guard_rules: ["BR-031"]
+        requirements: ["R-VerifyTestResponsesWithinTheDefinedTimeLimit"]
+      - from: "sent"
+        to: "failed"
+        trigger: "45 seconds without a matching test reply, or a reply with the wrong text"
+        guard_rules: ["BR-031"]
+        requirements: ["R-VerifyTestResponsesWithinTheDefinedTimeLimit"]
+    final_states: ["passed", "failed"] # a later reply does not change the result
