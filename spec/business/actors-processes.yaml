@@ -57,7 +57,7 @@ processes:
     part_of: "BP-ManageHotelGuestEmailCommunication"
     owner: "ROLE-HotelInquiryHandler"
     trigger: "An unread inquiry email from the configured sender, or a monitoring test email from the monitoring sender, is
-      in the inbox (checked every 60 seconds, QR-004)."
+      in the inbox (checked every 15 seconds, QR-004)."
     preconditions:
       - "The rule set is available (slice 1)."
     main_flow:

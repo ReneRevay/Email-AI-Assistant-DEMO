@@ -46,7 +46,7 @@ hotel's real information – and with event pricing at 0 days / 0 % (BR-014).
 1. Copy `.env.example` to `.env` and fill in: Gmail address and app password of the assistant's mailbox, the
    configured sender (inquiry emails), the monitoring sender (test emails) and `CLAUDE_CODE_OAUTH_TOKEN`
    (from `claude setup-token`). `.env` is never committed.
-2. Run `docker compose up -d --build`. The email assistant checks the mailbox every 60 seconds.
+2. Run `docker compose up -d --build`. The email assistant checks the mailbox every 15 seconds.
 3. Send an email from the configured sender. Watch it work with `docker compose logs -f inquiry-processing`.
    Escalated emails stay unread with the Gmail label "Needs review".
 

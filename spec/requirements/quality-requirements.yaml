@@ -25,8 +25,8 @@ quality_requirements:
     status: "approved"
   - id: "QR-004"
     category: "timeliness"
-    statement: "The mailbox is checked for new inquiry emails every 60 seconds."
-    measure: "The time between two mailbox checks is 60 seconds while the email assistant runs."
+    statement: "The mailbox is checked for new inquiry emails every 15 seconds." # was 60 s; changed by Rene Revay, 2026-11-23, for the demonstration
+    measure: "The time between two mailbox checks is 15 seconds while the email assistant runs."
     owner: "ACT-Manager"
     status: "approved"
 

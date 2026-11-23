@@ -17,7 +17,7 @@ class Settings:
     records_file: Path  # ART-ProcessedEmailsSQLite
     contracts_dir: Path
     claude_model: str = "sonnet"
-    poll_seconds: int = 60  # QR-004
+    poll_seconds: int = 15  # QR-004
     timezone: str = "Europe/Bratislava"  # decides "today" for BR-020
 
     @classmethod
@@ -34,6 +34,6 @@ class Settings:
             records_file=Path(os.environ.get("TILIA_RECORDS_FILE", "data/processed-emails.sqlite")),
             contracts_dir=Path(os.environ.get("TILIA_CONTRACTS_DIR", "spec/contracts/approved")),
             claude_model=os.environ.get("TILIA_CLAUDE_MODEL", "sonnet"),
-            poll_seconds=int(os.environ.get("TILIA_POLL_SECONDS", "60")),
+            poll_seconds=int(os.environ.get("TILIA_POLL_SECONDS", "15")),
             timezone=os.environ.get("TILIA_TIMEZONE", "Europe/Bratislava"),
         )

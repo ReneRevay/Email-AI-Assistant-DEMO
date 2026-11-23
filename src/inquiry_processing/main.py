@@ -1,4 +1,4 @@
-"""Start the email assistant: check the mailbox every 60 seconds (QR-004).
+"""Start the email assistant: check the mailbox every 15 seconds (QR-004).
 
 Run with: python -m inquiry_processing.main
 """
