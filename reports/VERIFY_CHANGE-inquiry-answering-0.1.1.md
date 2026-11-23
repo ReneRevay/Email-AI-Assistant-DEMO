@@ -40,7 +40,7 @@ Test run: 114 passed (33 acceptance, 13 contract, 12 architecture, 56 unit); liv
 
 | ID | Finding | Status |
 |---|---|---|
-| F-5 | Crash window: a reply is sent before the email is marked as read and recorded. A crash exactly between sending and recording leaves the email unread without a record, so the guest would get a second reply (BR-017). Same kind as the accepted F-1 of rule management. | **Open – accept for the mock-up?** |
+| F-5 | Crash window: a reply is sent before the email is marked as read and recorded. A crash exactly between sending and recording leaves the email unread without a record, so the guest would get a second reply (BR-017). Same kind as the accepted F-1 of rule management. | **Accepted for the mock-up** by Rene Revay, 2026-11-23. |
 | F-6 | rule-config now creates the rule set at startup (found when a fresh volume left the email assistant without a rule set file). Slice 1 behaviour is otherwise unchanged; its 18 scenarios still pass. | Information |
 | F-7 | During setup the Gmail app password, the Claude token and a centrum.sk password appeared in the working session (not in git). | Recommendation: revoke and recreate them after the presentation |
 | F-8 | Records and logs contain guest email addresses and texts (DO-Emails and DO-EmailProcessingRecords are marked sensitive). | Information – mock-up only processes the team's own test accounts (ADR-004) |
@@ -54,7 +54,7 @@ change:
   specification_baseline: "0.2.0 + c8fc6f0"
   reason: "Verification of the inquiry answering slice before a new baseline"
 affected: {} # verification changes nothing
-open_questions: ["F-5"]
+open_questions: [] # F-5 accepted
 ```
 
 ## Traceability summary
@@ -64,5 +64,4 @@ acceptance, contract, unit and live tests is complete for the slice (`traceabili
 
 ## Decision required / ADR
 
-F-5: accept the crash window for the mock-up, or require recording before sending. Marking a new specification
-baseline after this verification is a human decision.
+None. F-5 was accepted for the mock-up; baseline 0.3.0 was marked by Rene Revay on 2026-11-23.
