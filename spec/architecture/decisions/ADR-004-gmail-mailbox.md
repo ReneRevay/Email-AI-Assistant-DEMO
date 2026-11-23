@@ -27,5 +27,12 @@ sender and the monitoring sender come from the `.env` file, which is not committ
   address; strangers using the test subject get no reply (BR-025).
 - The "Needs review" marking uses a Gmail label (IMAP extension); another mail server would need another marking.
 
+## Amendment 1 (Rene Revay, 2026-11-23)
+The configured sender and the monitoring sender are two separate accounts at another provider, centrum.sk
+(creating additional Gmail accounts requires stricter verification). The email assistant's mailbox stays Gmail; the
+centrum.sk accounts only send to it and receive its replies. centrum.sk offers no API, only standard SMTP and IMAP,
+so the monitoring (slice 3) sends its test email and reads the reply over SMTP/IMAP of centrum.sk with the monitoring
+account's password from `.env`. The decision itself is unchanged.
+
 ## Related elements
 AC-MailboxClient, AI-TiliaMailInterface, AS-ExternalServiceTiliaEmailDomainService, INT-006, BR-016, QR-005

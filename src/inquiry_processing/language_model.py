@@ -29,7 +29,7 @@ category) and pricingSettings. Follow these instructions exactly:
    eventPricingWindowDays. Otherwise the night costs the base price.
 5. List every price you write in replyBody in quotedPrices: roomType exactly as in its rule, firstNight and lastNight
    as the consecutive nights with that price (both null if the guest gave no dates), pricePerNightEur. Write prices
-   in replyBody like "106.80 EUR". Do not write any other money amount.
+   in replyBody like "106.80 EUR". Any other money amount may only be one written in a rule you cite, e.g. a fee.
 6. Reply in the language of the email; "language" is its IETF tag, e.g. "sk" or "en". replyBody is only the specific
    answer to the guest's question; it may start with a greeting but has no closing formula and no signature.
    automaticReplyNotice is one sentence in the same language saying that this reply was generated automatically.

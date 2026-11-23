@@ -56,6 +56,12 @@ def test_festival_price_passes_the_check():
     assert "106.80" in result["replyBody"] or "106,80" in result["replyBody"], result
 
 
+def test_breakfast_fee_from_the_rules_passes_the_check():  # contract 0.1.1
+    result = ask("How much does breakfast cost?")
+    assert result["decision"] == "answer" and "12" in result["replyBody"], result
+    assert check(result)["valid"], (result, check(result))
+
+
 @pytest.mark.skipif(not os.environ.get("TILIA_GMAIL_APP_PASSWORD"), reason="Gmail settings not in the environment")
 def test_gmail_login_and_search_without_changes():
     from inquiry_processing.mailbox import GmailMailbox

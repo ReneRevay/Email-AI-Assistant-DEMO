@@ -1,7 +1,7 @@
 [project]
 name = "tilia-email-assistant"
 version = "0.1.1"
-description = "Tilia email assistant mock-up: rule management (API-RuleManagement 0.1.1) and inquiry answering (IFC-InquiryProcessing 0.1.0)"
+description = "Tilia email assistant mock-up: rule management (API-RuleManagement 0.1.1) and inquiry answering (IFC-InquiryProcessing 0.1.1)"
 requires-python = ">=3.13"
 
 [tool.pytest.ini_options]

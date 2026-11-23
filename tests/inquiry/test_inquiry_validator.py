@@ -90,3 +90,25 @@ def test_cited_rule_must_exist():  # D-4, BR-018
 
 def test_blank_notice_is_found():  # BR-027
     assert checks(validate(request("Check-in is from 14:00.", [], notice="   "))) == ["noticePresent"]
+
+
+BREAKFAST = {"id": "s1", "category": "service", "name": "Breakfast", "available": True,
+             "description": "Buffet breakfast; 12 EUR per person if not included in the price."}
+
+
+def breakfast_request(body, used):
+    req = request(body, [], used=used)
+    req["ruleSet"]["rules"].append(BREAKFAST)
+    return req
+
+
+def test_amount_from_a_cited_rule_is_allowed():  # contract 0.1.1
+    assert validate(breakfast_request("Breakfast costs 12 EUR per person.", ["s1"]))["valid"]
+
+
+def test_amount_from_a_rule_that_is_not_cited_is_not_allowed():
+    assert checks(validate(breakfast_request("Breakfast costs 12 EUR per person.", ["r1"]))) == ["amountsQuoted"]
+
+
+def test_changed_amount_from_a_cited_rule_is_not_allowed():
+    assert checks(validate(breakfast_request("Breakfast costs 10 EUR per person.", ["s1"]))) == ["amountsQuoted"]

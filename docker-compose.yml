@@ -16,7 +16,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.inquiry
-    image: tilia/inquiry-processing:0.1.0
+    image: tilia/inquiry-processing:0.1.1
     env_file:  # Gmail, configured and monitoring sender, Claude token (QR-005); copy .env.example
       - path: .env
         required: false  # rule-config still starts without it

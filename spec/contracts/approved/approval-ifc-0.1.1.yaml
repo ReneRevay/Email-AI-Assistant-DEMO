@@ -1,0 +1,19 @@
+# Human approval record of a contract version (template chapter 16). Written on the approver's instruction.
+
+approval:
+  contract_id: "IFC-InquiryProcessing"
+  version: "0.1.1"
+  status: "approved"
+  file: "spec/contracts/approved/inquiry-processing-0.1.1.yaml"
+  mapping: "spec/contracts/approved/contract-mapping-ifc-0.1.1.yaml"
+  supersedes: "0.1.0"
+  approved_by: "Rene Revay (Solution Architect)"
+  approved_on: "2026-11-23"
+  approved_in_pull_request: null # no pull request workflow; recorded in the commit that adds this file
+  reason: >
+    Found during IMPLEMENT_CHANGE: the check amountsQuoted accepted only quoted room prices, so a correct reply
+    stating an amount from the rules (e.g. breakfast 12 EUR per person, pets 10 EUR per night) would always be
+    escalated.
+  change: "amountsQuoted also accepts an EUR amount written in the text of a rule listed in usedRuleIds."
+  compatibility: "non-breaking – no schema change; one validator check accepts more correct replies"
+  unresolved_decisions: []

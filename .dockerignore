@@ -1,6 +1,6 @@
 .git
 spec
-!spec/contracts/approved/inquiry-processing-0.1.0.yaml
+!spec/contracts/approved/inquiry-processing-0.1.1.yaml
 !spec/contracts/approved/rule-management-api-0.1.1.yaml
 reports
 tests

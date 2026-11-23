@@ -121,7 +121,7 @@ traces:
     to: "R-UseVerifiedHotelInformation"
     meaning: "The Work Package realizes the requirement (implementation-context.yaml)."
 
-  # --- Stage 7, inquiry answering: contract -> code -> tests (IMPLEMENT_CHANGE, IFC-InquiryProcessing 0.1.0) ---
+  # --- Stage 7, inquiry answering: contract -> code -> tests (IMPLEMENT_CHANGE, IFC-InquiryProcessing 0.1.1) ---
   - from: "AC-InquiryProcessingApplication"
     to: "src/inquiry_processing/application.py"
     meaning: "One mailbox check: test reply without AI, reply prepared and checked or escalated, one record per email, retries."
@@ -143,7 +143,7 @@ traces:
   - from: "SC-007-01 … SC-011-02"
     to: "tests/acceptance/test_inquiry_answering.py"
     meaning: "All 15 scenarios run from spec/stories/features/US-007..US-011.feature with an in-memory mailbox and a scripted model."
-  - from: "IFC-InquiryProcessing 0.1.0"
+  - from: "IFC-InquiryProcessing 0.1.1"
     to: "tests/inquiry/test_application.py, tests/inquiry/test_language_model.py"
     meaning: "Requests, results, replies, records and the real rule set file are checked against the approved schemas."
   - from: "R-UseVerifiedHotelInformation, R-EscalateRequestsRequiringHumanReview"

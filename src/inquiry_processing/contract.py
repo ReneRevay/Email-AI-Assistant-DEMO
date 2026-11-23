@@ -1,4 +1,4 @@
-"""Runtime checks against the approved contract IFC-InquiryProcessing 0.1.0 (JSON Schema 2020-12)."""
+"""Runtime checks against the approved contract IFC-InquiryProcessing 0.1.1 (JSON Schema 2020-12)."""
 
 import copy
 from pathlib import Path
@@ -8,7 +8,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 from referencing.jsonschema import DRAFT202012
 
-IFC_ID = "urn:tilia:contract:inquiry-processing:0.1.0"
+IFC_ID = "urn:tilia:contract:inquiry-processing:0.1.1"
 API_ID = "urn:tilia:contract:rule-management-api:0.1.1"
 
 
@@ -20,7 +20,7 @@ class ContractViolation(Exception):
 
 class Contract:
     def __init__(self, contracts_dir: Path):
-        self.ifc = yaml.safe_load((contracts_dir / "inquiry-processing-0.1.0.yaml").read_text(encoding="utf-8"))
+        self.ifc = yaml.safe_load((contracts_dir / "inquiry-processing-0.1.1.yaml").read_text(encoding="utf-8"))
         api = yaml.safe_load((contracts_dir / "rule-management-api-0.1.1.yaml").read_text(encoding="utf-8"))
         self._registry = Registry().with_resources([
             (IFC_ID, Resource.from_contents(self.ifc, default_specification=DRAFT202012)),

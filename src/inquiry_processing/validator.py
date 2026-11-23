@@ -41,6 +41,17 @@ def _nights(quoted: dict) -> list[date | None]:
     return [first + timedelta(days=offset) for offset in range((last - first).days + 1)]
 
 
+def _amounts_in_rules(rules: list[dict], cited_ids: list[str]) -> set[Decimal]:
+    """EUR amounts written in the text fields of the cited rules."""
+    amounts = set()
+    for rule in rules:
+        if rule["id"] in cited_ids:
+            for value in rule.values():
+                if isinstance(value, str):
+                    amounts |= {_money(m.group(1) or m.group(2)) for m in AMOUNT.finditer(value)}
+    return amounts
+
+
 def validate(request: dict) -> dict:
     """ValidationRequest -> ValidationResult."""
     result, rules = request["result"], request["ruleSet"]["rules"]
@@ -63,11 +74,13 @@ def validate(request: dict) -> dict:
                 violation("priceMatches", f"{quoted['roomType']} on {night or 'any night'}: quoted "
                           f"{_money(quoted['pricePerNightEur'])} EUR, expected {expected} EUR.", "BR-020")
 
-    quoted_amounts = {_money(quoted["pricePerNightEur"]) for quoted in result["quotedPrices"]}
+    allowed_amounts = {_money(quoted["pricePerNightEur"]) for quoted in result["quotedPrices"]}
+    allowed_amounts |= _amounts_in_rules(rules, result["usedRuleIds"])  # e.g. "12 EUR per person" (contract 0.1.1)
     for match in AMOUNT.finditer(result["replyBody"]):
         amount = _money(match.group(1) or match.group(2))
-        if amount not in quoted_amounts:
-            violation("amountsQuoted", f"The reply states {amount} EUR, which is not a quoted price.", "BR-021")
+        if amount not in allowed_amounts:
+            violation("amountsQuoted", f"The reply states {amount} EUR, which is neither a quoted price nor an "
+                                       f"amount from a cited rule.", "BR-021")
 
     rule_ids = {rule["id"] for rule in rules}
     for rule_id in result["usedRuleIds"]:

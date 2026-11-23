@@ -19,7 +19,7 @@ COPY requirements-inquiry.txt .
 RUN pip install --no-cache-dir --user -r requirements-inquiry.txt
 
 COPY src/inquiry_processing ./src/inquiry_processing
-COPY spec/contracts/approved/inquiry-processing-0.1.0.yaml spec/contracts/approved/rule-management-api-0.1.1.yaml ./contracts/
+COPY spec/contracts/approved/inquiry-processing-0.1.1.yaml spec/contracts/approved/rule-management-api-0.1.1.yaml ./contracts/
 
 ENV PYTHONPATH=/app/src \
     PYTHONUNBUFFERED=1 \
