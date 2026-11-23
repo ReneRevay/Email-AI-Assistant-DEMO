@@ -2,8 +2,8 @@
 # Paths are relative to the repository root. Being listed here does not make a file approved.
 
 specification:
-  version: "0.3.0"
-  status: "baseline" # rule management and inquiry answering complete; monitoring continues from here
+  version: "1.0.0"
+  status: "baseline" # all three slices complete (Gates 1-7 each)
   architecture_baseline: "B-01"
   ai_rules_version: "4.0"
   baselines:
@@ -19,7 +19,13 @@ specification:
       git_tag: "baseline-0.3.0"
       scope: "inquiry answering slice, Gates 1-7 passed; contract IFC-InquiryProcessing 0.1.1"
       verification: "reports/VERIFY_CHANGE-inquiry-answering-0.1.1.md"
-  slice: "monitoring" # current slice (EC-A11 -> EC-S08)
+    - version: "1.0.0"
+      date: "2026-11-23"
+      approved_by: "Rene Revay"
+      git_tag: "baseline-1.0.0"
+      scope: "monitoring slice, Gates 1-7 passed; contracts API-InquiryProcessingStatus 0.1.0 and IFC-Monitoring 0.1.0; all three slices complete"
+      verification: "reports/VERIFY_CHANGE-monitoring-0.1.0.md"
+  slice: null # all slices complete
   slice_order: # team decision: slices are done one after another
     - "rule-management"    # create and maintain the source of truth (rules, prices, hotel information)
     - "inquiry-answering"  # answer guest emails using the source of truth (EC-A09 -> EC-S07)

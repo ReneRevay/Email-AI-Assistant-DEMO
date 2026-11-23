@@ -14,6 +14,8 @@ mock-up that realizes it.
 
 Slices in order: rule management → inquiry answering → monitoring (`spec/manifest.yaml`).
 
+**Specification baseline 1.0.0** (git tag `baseline-1.0.0`): all three slices specified, contracted, implemented and verified.
+
 | Gate | Stage | Rule management | Inquiry answering | Monitoring |
 |---|---|---|---|---|
 | 1 | Problem, motivation, solution boundary | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
@@ -22,7 +24,7 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 | 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
 | 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
 | 6 | Contract approved | passed – API-RuleManagement 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on 2026-11-22) | passed – IFC-InquiryProcessing 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on the same day) | passed – API-InquiryProcessingStatus 0.1.0, IFC-Monitoring 0.1.0 (Rene Revay, 2026-11-23) |
-| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | passed – verified, baseline 0.3.0 (Rene Revay, 2026-11-23) | implemented and verified (`reports/VERIFY_CHANGE-monitoring-0.1.0.md`); baseline pending |
+| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | passed – verified, baseline 0.3.0 (Rene Revay, 2026-11-23) | passed – verified, baseline 1.0.0 (Rene Revay, 2026-11-23) |
 
 ## Run the rule management mock-up
 
