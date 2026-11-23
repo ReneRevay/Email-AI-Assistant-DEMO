@@ -1,0 +1,49 @@
+openapi: 3.1.0
+info:
+  title: Tilia email assistant – status interface
+  version: 0.1.0
+  description: |
+    APPROVED contract API-InquiryProcessingStatus 0.1.0 (approved by Rene Revay, 2026-11-23; record: approval-monitoring-0.1.0.yaml).
+    Interface AI-InquiryProcessingStatus of AC-InquiryProcessingApplication, used by AC-NetworkClient (INT-010, ADR-007).
+    Reachable only inside the Docker network (D-1). The answer states facts only; the monitoring decides whether the
+    email assistant counts as stuck (BR-028). No answer within the monitoring's timeout = failed status check.
+    Mapping: contract-mapping-monitoring-0.1.0.yaml.
+servers:
+  - url: http://inquiry-processing:8080 # Docker service name, internal port only
+paths:
+  /status:
+    get:
+      operationId: getStatus
+      summary: Status check ("ping") of the email assistant
+      security: [] # internal network only, no credentials (D-1)
+      responses:
+        '200':
+          description: The email assistant is running.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Status' }
+components:
+  schemas:
+    Status:
+      type: object
+      required: [startedAt, lastCheckAt, lastCheckOk, lastSuccessfulCheckAt, lastError]
+      additionalProperties: false
+      properties:
+        startedAt:
+          type: string
+          format: date-time
+          description: When the email assistant started (RFC 3339 UTC).
+        lastCheckAt:
+          type: [string, 'null']
+          format: date-time
+          description: When the last mailbox check ended; null before the first check.
+        lastCheckOk:
+          type: [boolean, 'null']
+          description: Whether the last mailbox check succeeded; null before the first check.
+        lastSuccessfulCheckAt:
+          type: [string, 'null']
+          format: date-time
+          description: When the last successful mailbox check ended; null if none yet (D-2).
+        lastError:
+          type: [string, 'null']
+          description: Short error of the last failed mailbox check, without credentials; null if the last check succeeded.

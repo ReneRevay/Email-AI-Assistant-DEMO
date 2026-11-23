@@ -1,0 +1,23 @@
+# Human approval record of contract versions (template chapter 16). Written on the approver's instruction.
+
+approval:
+  contracts:
+    - { id: "API-InquiryProcessingStatus", version: "0.1.0", file: "spec/contracts/approved/inquiry-processing-status-api-0.1.0.yaml", format: "OpenAPI 3.1" }
+    - { id: "IFC-Monitoring", version: "0.1.0", file: "spec/contracts/approved/monitoring-0.1.0.yaml", format: "JSON Schema 2020-12" }
+  mapping: "spec/contracts/approved/contract-mapping-monitoring-0.1.0.yaml"
+  status: "approved"
+  specification_version: "0.3.0 + monitoring (commit e323557)"
+  architecture_baseline: "B-01"
+  approved_by: "Rene Revay (Solution Architect)"
+  approved_on: "2026-11-23"
+  approved_in_pull_request: null # no pull request workflow; recorded in the commit that adds this file
+  design_report: "reports/DESIGN_CONTRACT-monitoring-0.1.0.md"
+  resolved_decisions:
+    - { id: "D-1", decision: "GET /status on port 8080, reachable only inside the Docker network, no credentials." }
+    - { id: "D-2", decision: "Without a successful mailbox check yet, the 60 s are measured from startedAt." }
+    - { id: "D-3", decision: "Status timeout 10 seconds (changed from the proposed 5 s), configurable." }
+    - { id: "D-4", decision: "The monitoring creates and remembers the test email's Message-ID and send time." }
+    - { id: "D-5", decision: "Reply matched by In-Reply-To; passed within 45 s if the body contains the expected reply (whitespace collapsed)." }
+    - { id: "D-6", decision: "Four Slovak alert texts with {since}, {until}, {lastError}; times in Europe/Bratislava." }
+    - { id: "D-7", decision: "Monitoring container gets only its own secrets; new .env values TILIA_MONITORING_PASSWORD, TILIA_ALERT_RECIPIENT." }
+  unresolved_decisions: []

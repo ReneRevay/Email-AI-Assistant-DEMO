@@ -1,0 +1,118 @@
+# IFC-Monitoring 0.1.0 – interface contract of the monitoring (APPROVED by Rene Revay, 2026-11-23;
+# record: approval-monitoring-0.1.0.yaml).
+# Specification baseline 0.3.0 + approved monitoring spec (commit e323557); architecture B-01.
+# JSON Schema 2020-12 (contract design profile, non_http). Mapping: contract-mapping-monitoring-0.1.0.yaml.
+#
+# Interfaces:
+#   1. MonitoringConfiguration  DO-MonitoringConfiguration as ART-MonitoringConfigurationFileJSON (config/monitoring.json)
+#   2. TestEmail                INT-011/012  monitoring sender -> email assistant's mailbox
+#   3. TestReplyCheck           how a test reply is judged (BR-031)
+#   4. AlertEmail               INT-011/012  monitoring sender -> alert recipient
+# The status interface is HTTP and therefore an OpenAPI contract: inquiry-processing-status-api-0.1.0.yaml.
+
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:tilia:contract:monitoring:0.1.0"
+title: "IFC-Monitoring"
+description: "Interface contract of the monitoring, version 0.1.0 (approved)."
+
+$defs:
+
+  # ------------------------------------------------------------------ 1. monitoring configuration
+  MonitoringConfiguration:
+    description: >
+      The non-secret settings of the monitoring (QR-007). Addresses and passwords are not here: monitoring sender,
+      its password, the email assistant's address and the alert recipient come from .env (QR-008).
+    type: object
+    required: [parameters, testEmail, alerts]
+    additionalProperties: false
+    properties:
+      parameters: { $ref: "#/$defs/MonitoringParameters" }
+      testEmail:
+        description: DO-TestEmailTemplate. The subject is fixed by BR-025 and not configurable.
+        type: object
+        required: [body]
+        additionalProperties: false
+        properties:
+          body: { type: string, minLength: 1 }
+      alerts:
+        description: DO-AlertEmailTemplate – one subject and body per situation, in Slovak (D-6).
+        type: object
+        required: [availabilityFailure, availabilityRecovered, responseFailure, responseRecovered]
+        additionalProperties: false
+        properties:
+          availabilityFailure: { $ref: "#/$defs/AlertText" }
+          availabilityRecovered: { $ref: "#/$defs/AlertText" }
+          responseFailure: { $ref: "#/$defs/AlertText" }
+          responseRecovered: { $ref: "#/$defs/AlertText" }
+
+  MonitoringParameters:
+    description: DO-MonitoringParameters; the values of the demonstration are the defaults.
+    type: object
+    required: [statusCheckIntervalSeconds, statusTimeoutSeconds, staleAfterSeconds, failedChecksBeforeFailure,
+               testIntervalSeconds, replyTimeLimitSeconds]
+    additionalProperties: false
+    properties:
+      statusCheckIntervalSeconds: { type: integer, minimum: 5, default: 30 }   # BR-028
+      statusTimeoutSeconds: { type: integer, minimum: 1, default: 10 }         # D-3
+      staleAfterSeconds: { type: integer, minimum: 15, default: 60 }           # BR-028
+      failedChecksBeforeFailure: { type: integer, minimum: 1, default: 2 }     # BR-029
+      testIntervalSeconds: { type: integer, minimum: 10, default: 60 }         # BR-030
+      replyTimeLimitSeconds: { type: integer, minimum: 5, default: 45 }        # BR-031
+
+  AlertText:
+    description: >
+      Subject and body of one alert situation. Placeholders that the monitoring fills in: {since} (start of the
+      failure, local hotel time), {until} (end, only for the *Recovered texts), {lastError} (last error, short).
+    type: object
+    required: [subject, body]
+    additionalProperties: false
+    properties:
+      subject: { type: string, minLength: 1 }
+      body: { type: string, minLength: 1 }
+
+  # ------------------------------------------------------------------ 2. test email
+  TestEmail:
+    description: >
+      One monitoring test email (BO-PredefinedTestEmail, BR-030). Plain text UTF-8. The monitoring creates the
+      Message-ID itself and remembers it with sentAt.
+    type: object
+    required: [from, to, subject, messageId, body, sentAt]
+    additionalProperties: false
+    properties:
+      from: { type: string, format: email, description: "The monitoring sender (.env)." }
+      to: { type: string, format: email, description: "The email assistant's mailbox (.env)." }
+      subject: { const: "Email Assistant Monitoring Test Email" }
+      messageId: { type: string, pattern: "^<[^<>@\\s]+@[^<>@\\s]+>$" }
+      body: { type: string, minLength: 1 }
+      sentAt: { type: string, format: date-time }
+
+  # ------------------------------------------------------------------ 3. judging a test reply
+  TestReplyCheck:
+    description: >
+      BR-031 made exact (D-5). A test reply matches when its In-Reply-To header equals the test email's Message-ID.
+      The test has passed when a matching reply arrives no later than replyTimeLimitSeconds after sentAt and its
+      plain-text body, with whitespace collapsed, contains the reply from the system section of the rule set (also
+      whitespace-collapsed). Otherwise the test has failed with one of the reasons below; a later reply is ignored.
+    type: object
+    required: [messageId, result]
+    additionalProperties: false
+    properties:
+      messageId: { type: string }
+      result: { enum: [passed, noReply, wrongText] }
+      repliedAfterSeconds: { type: [number, "null"], minimum: 0 }
+
+  # ------------------------------------------------------------------ 4. alert email
+  AlertEmail:
+    description: >
+      A failure alert or recovery message (BR-033, BR-034). Plain text UTF-8 from the monitoring sender to the alert
+      recipient; subject and body from the configured AlertText with the placeholders filled in. The email assistant
+      ignores it, because it is not a monitoring test email (BR-016).
+    type: object
+    required: [kind, from, to, subject, body]
+    additionalProperties: false
+    properties:
+      kind: { enum: [availabilityFailure, availabilityRecovered, responseFailure, responseRecovered] }
+      from: { type: string, format: email }
+      to: { type: string, format: email }
+      subject: { type: string, minLength: 1 }
+      body: { type: string, minLength: 1 }

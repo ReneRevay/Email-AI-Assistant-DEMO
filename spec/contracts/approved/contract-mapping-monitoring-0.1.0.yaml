@@ -1,0 +1,61 @@
+# Mapping of the monitoring contracts to specification IDs (approved by Rene Revay, 2026-11-23).
+
+contracts:
+  - id: "API-InquiryProcessingStatus"
+    version: "0.1.0"
+    status: "approved"
+    file: "spec/contracts/approved/inquiry-processing-status-api-0.1.0.yaml"
+    specification: "OpenAPI 3.1"
+  - id: "IFC-Monitoring"
+    version: "0.1.0"
+    status: "approved"
+    file: "spec/contracts/approved/monitoring-0.1.0.yaml"
+    specification: "JSON Schema 2020-12"
+specification_version: "0.3.0 + monitoring (e323557)"
+architecture_baseline: "B-01"
+
+common:
+  application_service: "AS-CoreSystemMonitoringService"
+  business_service: "BS-ServiceMonitoringAndAlertingService"
+  business_process: "BP-MonitorEmailServiceAvaibilityAndResponseCapability"
+
+interfaces:
+  - name: "getStatus (API-InquiryProcessingStatus)"
+    interaction: "INT-010"
+    provided_by_component: "AC-InquiryProcessingApplication"
+    used_by_component: "AC-NetworkClient"
+    requirements: ["R-CheckHostAvailabilityPeriodically", "R-CheckEmailServiceAvailability"]
+    rules: ["BR-028", "BR-029"]
+    data_objects: []
+    scenarios: ["SC-012-01", "SC-012-02", "SC-012-03", "SC-012-04"]
+    decisions: ["ADR-007"]
+
+  - name: "MonitoringConfiguration"
+    interaction: null # data object owned by the component
+    provided_by_component: "AC-InquiryServiceMonitoringApplication"
+    used_by_component: "AC-InquiryServiceMonitoringApplication"
+    requirements: ["R-SendScheduledTestEmails", "R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
+    rules: ["BR-028", "BR-029", "BR-030", "BR-031", "BR-034"]
+    data_objects: ["DO-MonitoringConfiguration", "DO-TestEmailTemplate", "DO-AlertEmailTemplate", "DO-MonitoringParameters"]
+    scenarios: ["SC-012-03", "SC-013-02"]
+    decisions: []
+
+  - name: "TestEmail / TestReplyCheck"
+    interaction: "INT-011, INT-012, INT-013"
+    provided_by_component: "AC-MailBoxClientVersionForMonitoring"
+    used_by_component: "AC-InquiryServiceMonitoringApplication"
+    requirements: ["R-SendScheduledTestEmails", "R-VerifyTestResponsesWithinTheDefinedTimeLimit"]
+    rules: ["BR-025", "BR-030", "BR-031", "BR-032"]
+    data_objects: ["DO-Emails", "DO-InquiryResponseRules"]
+    scenarios: ["SC-013-01", "SC-013-02", "SC-013-03"]
+    decisions: ["ADR-003", "ADR-004"]
+
+  - name: "AlertEmail"
+    interaction: "INT-011, INT-012"
+    provided_by_component: "AC-MailBoxClientVersionForMonitoring"
+    used_by_component: "AC-InquiryServiceMonitoringApplication"
+    requirements: ["R-NotifyStaffOfDetectedFailures"]
+    rules: ["BR-033", "BR-034", "BR-035"]
+    data_objects: ["DO-AlertEmailTemplate", "DO-MonitoringState"]
+    scenarios: ["SC-012-02", "SC-012-03", "SC-013-02", "SC-014-01", "SC-014-02", "SC-014-03"]
+    decisions: ["ADR-004"]
