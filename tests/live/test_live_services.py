@@ -68,3 +68,22 @@ def test_gmail_login_and_search_without_changes():
     senders = [os.environ["TILIA_CONFIGURED_SENDER"].lower(), os.environ["TILIA_MONITORING_SENDER"].lower()]
     emails = GmailMailbox(os.environ["TILIA_GMAIL_ADDRESS"], os.environ["TILIA_GMAIL_APP_PASSWORD"], senders).unread()
     assert all(email.sender in senders for email in emails)
+
+
+@pytest.mark.skipif(not os.environ.get("TILIA_MONITORING_PASSWORD"), reason="monitoring settings not in the environment")
+def test_monitoring_mailbox_login_without_changes():  # centrum.sk SMTP and IMAP (ADR-004 amendment 1)
+    import imaplib
+    import smtplib
+    import ssl
+    sender, password = os.environ["TILIA_MONITORING_SENDER"], os.environ["TILIA_MONITORING_PASSWORD"]
+    tls = ssl.create_default_context()
+    with smtplib.SMTP_SSL(os.environ.get("TILIA_MONITORING_SMTP_HOST", "smtp.centrum.sk"), 465, context=tls, timeout=30) as smtp:
+        smtp.login(sender, password)
+    imap = imaplib.IMAP4_SSL(os.environ.get("TILIA_MONITORING_IMAP_HOST", "imap.centrum.sk"), 993, ssl_context=tls, timeout=30)
+    try:
+        imap.login(sender, password)
+        assert imap.select("INBOX", readonly=True)[0] == "OK"
+        status, _ = imap.uid("search", None, "UNSEEN", "SINCE", "01-Jan-2026")
+        assert status == "OK"  # the search used to find test replies (centrum.sk has no HEADER search)
+    finally:
+        imap.logout()

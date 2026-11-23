@@ -1,0 +1,22 @@
+# ART-MonitoringImage – realizes AC-InquiryServiceMonitoringApplication on NODE-InquiryProcessingMonitoringContainer
+FROM python:3.13-slim
+
+# Same user as the other containers, so the shared rule set file is readable (system section, ADR-003)
+RUN useradd --create-home --uid 1000 tilia
+USER tilia
+
+WORKDIR /app
+COPY requirements-monitoring.txt .
+RUN pip install --no-cache-dir --user -r requirements-monitoring.txt
+
+COPY src/monitoring ./src/monitoring
+COPY spec/contracts/approved/monitoring-0.1.0.yaml spec/contracts/approved/inquiry-processing-status-api-0.1.0.yaml ./contracts/
+
+ENV PYTHONPATH=/app/src \
+    PYTHONUNBUFFERED=1 \
+    TILIA_RULES_FILE=/rules/rules.json \
+    TILIA_MONITORING_CONFIG=/config/monitoring.json \
+    TILIA_CONTRACTS_DIR=/app/contracts \
+    TILIA_STATUS_URL=http://inquiry-processing:8080/status
+
+CMD ["python", "-m", "monitoring.main"]

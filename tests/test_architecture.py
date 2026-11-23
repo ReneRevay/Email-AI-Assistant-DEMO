@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 SRC = Path(__file__).resolve().parents[1] / "src"
-PACKAGES = ("rule_config", "inquiry_processing")
+PACKAGES = ("rule_config", "inquiry_processing", "monitoring")
 
 # Component -> modules of this repository it may import.
 ALLOWED = {
@@ -25,6 +25,12 @@ ALLOWED = {
     "inquiry_processing/validator.py": set(),
     "inquiry_processing/records.py": set(),
     "inquiry_processing/contract.py": set(),
+    "inquiry_processing/status.py": set(),  # AI-InquiryProcessingStatus
+    # monitoring application (slice 3); talks to the email assistant only through the status interface (INT-010)
+    "monitoring/application.py": {"monitoring.contract", "monitoring.mailbox", "monitoring.network_client"},
+    "monitoring/network_client.py": {"monitoring.contract"},
+    "monitoring/mailbox.py": set(),
+    "monitoring/contract.py": set(),
 }
 
 
@@ -47,6 +53,13 @@ def test_component_imports_only_allowed_components(component):
         forbidden = {module for module in imported_modules(path)
                      if not any(module == allowed or module.startswith(allowed + ".") for allowed in ALLOWED[component])}
         assert not forbidden, f"{path.relative_to(SRC)} imports {forbidden}"
+
+
+@pytest.mark.parametrize("package, foreign", [("monitoring", ("rule_config", "inquiry_processing")),
+                                              ("inquiry_processing", ("monitoring",))])
+def test_applications_do_not_import_each_other(package, foreign):
+    for path in sorted((SRC / package).rglob("*.py")):
+        assert not any(module.startswith(foreign) for module in imported_modules(path)), path.name
 
 
 def test_inquiry_processing_does_not_import_the_rule_configuration_application():

@@ -19,6 +19,7 @@ class Settings:
     claude_model: str = "sonnet"
     poll_seconds: int = 15  # QR-004
     timezone: str = "Europe/Bratislava"  # decides "today" for BR-020
+    status_port: int = 8080  # AI-InquiryProcessingStatus, Docker network only (ADR-007)
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -36,4 +37,5 @@ class Settings:
             claude_model=os.environ.get("TILIA_CLAUDE_MODEL", "sonnet"),
             poll_seconds=int(os.environ.get("TILIA_POLL_SECONDS", "15")),
             timezone=os.environ.get("TILIA_TIMEZONE", "Europe/Bratislava"),
+            status_port=int(os.environ.get("TILIA_STATUS_PORT", "8080")),
         )

@@ -22,7 +22,7 @@ Slices in order: rule management → inquiry answering → monitoring (`spec/man
 | 4 | Behaviour, rules, scenarios | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
 | 5 | Technology and deployment context | passed (Rene Revay, 2026-11-22) | passed (Rene Revay, 2026-11-23) | passed (Rene Revay, 2026-11-23) |
 | 6 | Contract approved | passed – API-RuleManagement 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on 2026-11-22) | passed – IFC-InquiryProcessing 0.1.1 (Rene Revay, 2026-11-23; 0.1.0 on the same day) | passed – API-InquiryProcessingStatus 0.1.0, IFC-Monitoring 0.1.0 (Rene Revay, 2026-11-23) |
-| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | passed – verified, baseline 0.3.0 (Rene Revay, 2026-11-23) | open |
+| 7 | Implementation, verification, baseline | passed – verified, baseline 0.2.0 (Rene Revay, 2026-11-23) | passed – verified, baseline 0.3.0 (Rene Revay, 2026-11-23) | implemented, 141 tests pass, real failure/recovery run passed; VERIFY_CHANGE pending |
 
 ## Run the rule management mock-up
 
@@ -49,6 +49,14 @@ hotel's real information – and with event pricing at 0 days / 0 % (BR-014).
 2. Run `docker compose up -d --build`. The email assistant checks the mailbox every 15 seconds.
 3. Send an email from the configured sender. Watch it work with `docker compose logs -f inquiry-processing`.
    Escalated emails stay unread with the Gmail label "Needs review".
+
+## Run the monitoring
+
+1. Add `TILIA_MONITORING_PASSWORD` (centrum.sk password of the monitoring sender) and `TILIA_ALERT_RECIPIENT` to `.env`.
+2. `docker compose up -d --build` starts all three containers. The monitoring checks the email assistant every 30 s,
+   sends a test email every 60 s (reply expected within 45 s) and emails failure alerts and recovery messages in Slovak.
+3. Demo: `docker compose stop inquiry-processing` – an alert arrives after about a minute; `docker compose start
+   inquiry-processing` – recovery messages follow. Settings: `config/monitoring.json`. Log: `docker compose logs -f monitoring`.
 
 ## Run the tests
 

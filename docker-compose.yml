@@ -23,8 +23,28 @@ services:
     volumes:
       - rules-data:/rules:ro  # the rule set, read-only (INT-004)
       - inquiry-data:/data  # ART-ProcessedEmailsSQLite
+    expose:
+      - "8080"  # status interface, Docker network only – not published to the host (ADR-007)
     depends_on:
       - rule-config
+    restart: unless-stopped
+
+  monitoring:  # NODE-InquiryProcessingMonitoringContainer
+    build:
+      context: .
+      dockerfile: Dockerfile.monitoring
+    image: tilia/monitoring:0.1.0
+    environment:  # only the monitoring's own values from .env – no Gmail password, no Claude token (D-7)
+      TILIA_MONITORING_SENDER: ${TILIA_MONITORING_SENDER:-}
+      TILIA_MONITORING_PASSWORD: ${TILIA_MONITORING_PASSWORD:-}
+      TILIA_ASSISTANT_ADDRESS: ${TILIA_GMAIL_ADDRESS:-}
+      TILIA_ALERT_RECIPIENT: ${TILIA_ALERT_RECIPIENT:-}
+      TILIA_TIMEZONE: ${TILIA_TIMEZONE:-Europe/Bratislava}
+    volumes:
+      - rules-data:/rules:ro  # system section with the expected test reply (INT-013, ADR-003)
+      - ./config/monitoring.json:/config/monitoring.json:ro  # ART-MonitoringConfigurationFileJSON
+    depends_on:
+      - inquiry-processing
     restart: unless-stopped
 
 volumes:

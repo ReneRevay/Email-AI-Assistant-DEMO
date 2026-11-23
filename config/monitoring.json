@@ -1,0 +1,31 @@
+{
+  "parameters": {
+    "statusCheckIntervalSeconds": 30,
+    "statusTimeoutSeconds": 10,
+    "staleAfterSeconds": 60,
+    "failedChecksBeforeFailure": 2,
+    "testIntervalSeconds": 60,
+    "replyTimeLimitSeconds": 45
+  },
+  "testEmail": {
+    "body": "Toto je automatický testovací e-mail monitorovania e-mailového asistenta hotela Tilia. Neodpovedajte naň, prosím, ručne."
+  },
+  "alerts": {
+    "availabilityFailure": {
+      "subject": "[Tilia] Porucha: e-mailový asistent nie je dostupný",
+      "body": "Dobrý deň,\n\ne-mailový asistent hotela Tilia nie je dostupný od {since}.\nPosledná chyba: {lastError}\n\nKým porucha trvá, odpovedajte prosím na e-maily hostí ručne.\n\nMonitorovanie hotela Tilia"
+    },
+    "availabilityRecovered": {
+      "subject": "[Tilia] Obnovené: e-mailový asistent je opäť dostupný",
+      "body": "Dobrý deň,\n\ne-mailový asistent hotela Tilia je opäť dostupný. Porucha trvala od {since} do {until}.\n\nMonitorovanie hotela Tilia"
+    },
+    "responseFailure": {
+      "subject": "[Tilia] Porucha: e-mailový asistent neodpovedá na testovacie e-maily",
+      "body": "Dobrý deň,\n\ne-mailový asistent hotela Tilia od {since} neodpovedá správne na testovacie e-maily.\nPosledná chyba: {lastError}\n\nKým porucha trvá, odpovedajte prosím na e-maily hostí ručne.\n\nMonitorovanie hotela Tilia"
+    },
+    "responseRecovered": {
+      "subject": "[Tilia] Obnovené: e-mailový asistent opäť odpovedá",
+      "body": "Dobrý deň,\n\ne-mailový asistent hotela Tilia opäť správne odpovedá na testovacie e-maily. Porucha trvala od {since} do {until}.\n\nMonitorovanie hotela Tilia"
+    }
+  }
+}

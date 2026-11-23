@@ -28,4 +28,5 @@ ENV PYTHONPATH=/app/src \
     TILIA_CONTRACTS_DIR=/app/contracts
 
 VOLUME /data
+EXPOSE 8080
 CMD ["python", "-m", "inquiry_processing.main"]

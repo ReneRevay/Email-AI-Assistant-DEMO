@@ -12,6 +12,7 @@ from inquiry_processing.language_model import ClaudeLanguageModel
 from inquiry_processing.mailbox import GmailMailbox, MailboxUnavailable
 from inquiry_processing.records import Records
 from inquiry_processing.settings import Settings
+from inquiry_processing.status import StatusBoard, serve
 
 
 def build(settings: Settings) -> InquiryProcessing:
@@ -32,16 +33,21 @@ def build(settings: Settings) -> InquiryProcessing:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     settings = Settings.from_env()
+    board = StatusBoard()
+    serve(board, settings.status_port)  # status interface for the monitoring (ADR-007)
     processing = build(settings)
     log = logging.getLogger("inquiry_processing")
     log.info("Email assistant started; checking every %d seconds.", settings.poll_seconds)
     while True:
         try:
             processing.check_mailbox()
+            board.record(ok=True)
         except MailboxUnavailable as error:
             log.warning("Mailbox unavailable, trying again at the next check: %s", error)
-        except Exception:  # keep running; the next check starts fresh
+            board.record(ok=False, error=str(error))
+        except Exception as error:  # keep running; the next check starts fresh
             log.exception("Mailbox check failed")
+            board.record(ok=False, error=type(error).__name__)
         time.sleep(settings.poll_seconds)
 
 
