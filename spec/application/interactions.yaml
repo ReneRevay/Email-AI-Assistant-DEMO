@@ -15,7 +15,7 @@ interactions:
   - id: "INT-002"
     consumer: "AC-WebApplicationBackend"
     provider: "AC-UpdatedRulesValidator"
-    uses_application_service: null # internal; no application service modelled
+    uses_application_service:      # internal; no application service modelled
     information: ["updates in rules", "results of validation"]
     communication_style: "in-process call" # same deployable app, ADR-002
     requirements: ["R-MaintainBasePricesAndPricingRules"]
@@ -24,7 +24,7 @@ interactions:
   - id: "INT-003"
     consumer: "AC-WebApplicationBackend"
     provider: "AC-ConfigurationEditorAndReader"
-    uses_application_service: null # internal
+    uses_application_service:      # internal
     information: ["command", "data from configuration file"]
     communication_style: "in-process call"
     requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
@@ -33,8 +33,43 @@ interactions:
   - id: "INT-004"
     consumer: "AC-InquiryProcessingApplication"
     provider: "AC-ConfigurationEditorAndReader" # owner of the rule set
-    uses_application_service: null
+    uses_application_service:
     information: ["DO-InquiryResponseRules"]
     communication_style: "shared file, read-only for the consumer" # ADR-002; used in slice 2
     requirements: ["R-UseVerifiedHotelInformation"]
+    decision: "ADR-002"
+  - id: "INT-005"
+    consumer: "AC-InquiryProcessingApplication"
+    provider: "AC-MailboxClient"
+    uses_application_service:      # internal
+    information: ["DO-Emails", "reply", "mark as read", "label Needs review"]
+    communication_style: "in-process call" # same container
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-EscalateRequestsRequiringHumanReview"]
+    decision: "ADR-002"
+
+  - id: "INT-006"
+    consumer: "AC-MailboxClient"
+    provider: "AS-ExternalServiceTiliaEmailDomainService" # mock-up: Gmail
+    via_interface: "AI-TiliaMailInterface"
+    information: ["DO-Emails"]
+    communication_style: "IMAP and SMTP over TLS" # ADR-004
+    requirements: ["R-AnswerStandardInquiriesAutomatically"]
+    decision: "ADR-004"
+
+  - id: "INT-007"
+    consumer: "AC-InquiryProcessingApplication"
+    provider: "AC-SmallLanguageModel"
+    uses_application_service:
+    information: ["emails body for response generation", "rule set", "generated response"] # labels in the Cooperation view
+    communication_style: "synchronous call of the Claude Code CLI (external AI service)" # ADR-005
+    requirements: ["R-UseVerifiedHotelInformation"]
+    decision: "ADR-005"
+
+  - id: "INT-008"
+    consumer: "AC-InquiryProcessingApplication"
+    provider: "AC-ValidatorForGeneratedReply"
+    uses_application_service:
+    information: ["generated replies to validate", "validation result"] # labels in the Cooperation view
+    communication_style: "in-process call"
+    requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
     decision: "ADR-002"

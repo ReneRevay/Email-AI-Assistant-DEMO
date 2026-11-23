@@ -136,3 +136,108 @@ business_rules:
     owner: "ACT-Manager"
     requirements: ["R-MaintainBasePricesAndPricingRules"]
     scenarios: ["SC-003-05"]
+  - id: "BR-016"
+    title: "Which emails are processed"
+    type: "rule"
+    statement: >
+      Only unread emails in the inbox are processed, and only these: emails from the configured sender (inquiry
+      emails) and emails from the monitoring sender with the subject "Email Assistant Monitoring Test Email"
+      (monitoring test emails). All other emails are neither read, answered, marked nor labelled.
+    owner: "ACT-Manager"
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-AnswerMonitoringTestEmail"]
+    scenarios: ["SC-010-02", "SC-011-02"]
+  - id: "BR-017"
+    title: "Each email is handled once"
+    type: "invariant"
+    statement: >
+      Each inquiry email is answered automatically or escalated at most once, and every handled email has exactly
+      one email processing record.
+    owner: "ACT-Manager"
+    requirements: ["R-AnswerStandardInquiriesAutomatically"]
+    scenarios: ["SC-010-01"]
+  - id: "BR-018"
+    title: "Answer only from the rule set"
+    type: "invariant"
+    statement: "An automatic reply contains no information that is not in the rule set."
+    owner: "ACT-Manager"
+    requirements: ["R-UseVerifiedHotelInformation"]
+    scenarios: ["SC-007-01", "SC-007-03"]
+  - id: "BR-019"
+    title: "Escalation"
+    type: "rule"
+    statement: >
+      An escalated inquiry email gets no reply, stays unread and gets the label "Needs review"; its email
+      processing record states the reason.
+    owner: "ACT-Manager"
+    requirements: ["R-EscalateRequestsRequiringHumanReview"]
+    scenarios: ["SC-007-03", "SC-009-01"]
+  - id: "BR-020"
+    title: "Price during events"
+    type: "rule"
+    statement: >
+      A quoted price for a night is the base price of the room type. It is the base price increased by the maximum
+      event price increase (full increase) when both hold: the night lies within the dates of an event, and the
+      inquiry email is answered no earlier than the event's start date minus the event pricing window. The increased
+      price is rounded to whole cents (half up), e.g. 89 EUR + 20 % = 106.80 EUR. Refines BR-012.
+    owner: "ACT-Manager"
+    requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
+    scenarios: ["SC-008-01", "SC-008-02", "SC-008-04", "SC-008-05"]
+  - id: "BR-021"
+    title: "Quoted prices are checked"
+    type: "invariant"
+    statement: >
+      An automatic reply is sent only if every quoted price names a room type of the rule set and equals the price
+      given by BR-020; otherwise the inquiry email is escalated.
+    owner: "ACT-Manager"
+    requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices", "R-EscalateRequestsRequiringHumanReview"]
+    scenarios: ["SC-008-03"]
+  - id: "BR-022"
+    title: "Availability and bookings go to staff"
+    type: "rule"
+    statement: "Every inquiry email that asks about availability of rooms or wants to make or change a booking is escalated."
+    owner: "ACT-Manager"
+    requirements: ["R-EscalateRequestsRequiringHumanReview"]
+    scenarios: ["SC-009-01"]
+  - id: "BR-023"
+    title: "Reply in the guest's language"
+    type: "rule"
+    statement: "An automatic reply is written in the language of the inquiry email."
+    owner: "ACT-Manager"
+    requirements: ["R-AnswerStandardInquiriesAutomatically"]
+    scenarios: ["SC-007-02"]
+  - id: "BR-024"
+    title: "Answered emails are marked as read"
+    type: "rule"
+    statement: "After an automatic reply or a test reply is sent, the inquiry email is marked as read."
+    owner: "ACT-Manager"
+    requirements: ["R-AnswerStandardInquiriesAutomatically"]
+    scenarios: ["SC-007-01", "SC-011-01"]
+  - id: "BR-025"
+    title: "Monitoring test email"
+    type: "rule"
+    statement: >
+      An email from the monitoring sender with the subject "Email Assistant Monitoring Test Email" is answered with
+      the reply from the system section, without AI. The reply goes back to the monitoring sender. An email with this
+      subject from any other sender is not a monitoring test email (BR-016).
+    owner: "ACT-Manager"
+    requirements: ["R-AnswerMonitoringTestEmail"]
+    scenarios: ["SC-011-01", "SC-011-02"]
+  - id: "BR-026"
+    title: "Behaviour when AI or mailbox is unavailable"
+    type: "rule"
+    statement: >
+      If the AI service or the mailbox is unavailable, or the AI result cannot be read, the inquiry email stays unread
+      without a reply and is handled again at the next mailbox check. After 3 failed attempts it is escalated with
+      the reason.
+    owner: "ACT-Manager"
+    requirements: ["R-EscalateRequestsRequiringHumanReview"]
+    scenarios: ["SC-010-03", "SC-010-04"]
+  - id: "BR-027"
+    title: "Automatic replies are marked as automatic"
+    type: "rule"
+    statement: >
+      Every automatic reply says, in the guest's language, that it was generated automatically, and is signed
+      "Hotel Tilia". The reply to the monitoring test email is sent unchanged.
+    owner: "ACT-Manager"
+    requirements: ["R-AnswerStandardInquiriesAutomatically"]
+    scenarios: ["SC-007-01"]

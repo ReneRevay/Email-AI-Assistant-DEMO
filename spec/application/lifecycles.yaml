@@ -6,7 +6,7 @@ lifecycles:
     element: "rule"
     initial_state: "active"
     transitions:
-      - from: null
+      - from:
         to: "active"
         trigger: "the manager creates a valid rule"
         effect: "version 1; last modified by/at set; change history entry"
@@ -35,3 +35,32 @@ lifecycles:
         trigger: "the manager saves valid pricing settings"
         guard_rules: ["BR-003", "BR-008", "BR-009", "BR-013"]
         requirements: ["R-MaintainBasePricesAndPricingRules"]
+  - data_object: "DO-EmailProcessingRecords"
+    element: "inquiry email"
+    initial_state: "unread"
+    transitions:
+      - from: "unread"
+        to: "answered"
+        trigger: "the reply was prepared from the rule set, passed the checks and was sent"
+        effect: "email marked as read; record with decision 'automatic reply'"
+        guard_rules: ["BR-016", "BR-018", "BR-021", "BR-023"]
+        requirements: ["R-AnswerStandardInquiriesAutomatically"]
+      - from: "unread"
+        to: "escalated"
+        trigger: "not answerable from the rule set, availability or booking question, or failed check"
+        effect: "no reply; stays unread; label 'Needs review'; record with decision 'escalation' and reason"
+        guard_rules: ["BR-019", "BR-021", "BR-022"]
+        requirements: ["R-EscalateRequestsRequiringHumanReview"]
+      - from: "unread"
+        to: "test-answered"
+        trigger: "monitoring test email"
+        effect: "fixed reply sent without AI; marked as read; record with decision 'test reply'"
+        guard_rules: ["BR-025"]
+        requirements: ["R-AnswerMonitoringTestEmail"]
+      - from: "unread"
+        to: "unread"
+        trigger: "AI service or mailbox unavailable"
+        effect: "no reply, stays unread; after 3 failed attempts escalated (BR-026)"
+        guard_rules: ["BR-026"]
+        requirements: ["R-EscalateRequestsRequiringHumanReview"]
+    final_states: ["answered", "escalated", "test-answered"] # never handled again (BR-017)

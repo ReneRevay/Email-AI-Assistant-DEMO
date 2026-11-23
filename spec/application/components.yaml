@@ -13,15 +13,15 @@ application_components:
     uses_services: []
     owns_data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
     allowed_dependencies: []
-    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProvideAStaffMaintenanceInterface", "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
-
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProvideAStaffMaintenanceInterface",
+      "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
   - id: "AC-WebApplicationFrontend"
     name: "WebApplication Frontend"
-    responsibility: "Presents rules, pricing settings and the change history to staff through the Web GUI and passes their requests to the backend."
+    responsibility: "Presents rules, pricing settings and the change history to staff through the Web GUI and passes their
+      requests to the backend."
     interfaces: ["AI-WebGUI"]
     allowed_dependencies: ["AC-WebApplicationBackend"] # only through AI-BackendAPI
     requirements: ["R-ProvideAStaffMaintenanceInterface"]
-
   - id: "AC-WebApplicationBackend"
     name: "WebApplication Backend"
     responsibility: >
@@ -30,13 +30,11 @@ application_components:
     interfaces: ["AI-BackendAPI"]
     allowed_dependencies: ["AC-UpdatedRulesValidator", "AC-ConfigurationEditorAndReader"]
     requirements: ["R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProtectSystemSection"]
-
   - id: "AC-UpdatedRulesValidator"
     name: "Updated Rules Validator"
     responsibility: "Checks a changed rule or pricing setting against BR-001..BR-006 and returns the validation result."
     allowed_dependencies: []
     requirements: ["R-MaintainBasePricesAndPricingRules"]
-
   - id: "AC-ConfigurationEditorAndReader"
     name: "Configuration Editor and Reader"
     responsibility: >
@@ -45,8 +43,41 @@ application_components:
     owns_data_objects: ["DO-InquiryResponseRules", "DO-RuleChangeHistory"]
     allowed_dependencies: []
     requirements: ["R-MaintainBasePricesAndPricingRules", "R-RecordInformationChangeHistory"]
-
-  # Consumer outside this slice: reads the rule set (Cooperation view: Access to Inquiry Response Rules).
   - id: "AC-InquiryProcessingApplication"
     name: "Inquiry Processing Application"
-    responsibility: "Out of this slice; reads the rule set incl. the system section when answering emails (slice 2)."
+    responsibility: >
+      Handles each unread inquiry email from the configured sender: answers monitoring test emails with the fixed
+      reply, has a reply prepared from the rule set, has it checked, then sends it or escalates the email, and
+      records the handling.
+    provides_services: ["AS-InquiryProcessingService"]
+    uses_services: []
+    owns_data_objects: ["DO-EmailProcessingRecords"]
+    reads_data_objects: ["DO-InquiryResponseRules"] # read-only, shared file (INT-004)
+    allowed_dependencies: ["AC-MailboxClient", "AC-SmallLanguageModel", "AC-ValidatorForGeneratedReply"]
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-UseVerifiedHotelInformation", "R-EscalateRequestsRequiringHumanReview",
+      "R-AnswerMonitoringTestEmail"]
+  - id: "AC-MailboxClient"
+    name: "Mailbox Client"
+    responsibility: >
+      Reads unread inquiry emails of the configured sender from the mailbox, sends replies, marks emails as read and
+      labels escalated emails. Mock-up: Gmail over IMAP/SMTP (ADR-004).
+    interfaces_used: ["AI-TiliaMailInterface"] # realized by Gmail IMAP/SMTP
+    allowed_dependencies: []
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-EscalateRequestsRequiringHumanReview"]
+  - id: "AC-SmallLanguageModel"
+    name: "Small Language Model"
+    responsibility: >
+      Prepares a reply to an inquiry email from the rule set only, in the guest's language, and states whether the
+      email can be answered and which prices the reply quotes. Mock-up: Claude through the Claude Code CLI (ADR-005).
+    allowed_dependencies: []
+    requirements: ["R-UseVerifiedHotelInformation"]
+  - id: "AC-ValidatorForGeneratedReply"
+    name: "Validator for Generated reply"
+    responsibility: >
+      Checks a prepared reply without AI: every quoted price names a room type of the rule set and equals the price
+      given by BR-020 (BR-021); returns the validation result.
+    allowed_dependencies: []
+    requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices", "R-EscalateRequestsRequiringHumanReview"]
+  - id: "AC-HorecClient"
+    name: "Horec Client"
+    responsibility: "Not realized in the mock-up (ADR-006); availability and booking questions are escalated (BR-022)."

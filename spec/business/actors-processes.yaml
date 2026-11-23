@@ -19,6 +19,16 @@ actors_roles:
     responsibility: "Reads rules and the change history to answer guests consistently; cannot change rules."
     note: "Uses the rule configuration interface read-only (Product view); no role for this in the model."
 
+  - id: "SH-Customer"
+    name: "Customer"
+    type: "Stakeholder"
+    responsibility: "Sends inquiry emails and receives replies."
+  - id: "ROLE-HotelInquiryHandler"
+    name: "Hotel Inquiry Handler"
+    type: "Business Role"
+    responsibility: "Handles escalated inquiry emails and answers them manually."
+    assigned_to: ["ACT-Manager", "ACT-Receptionist"] # Service Realization view
+
 processes:
   - id: "BP-MaintainHotelReferenceInformation"
     name: "Maintain Hotel Reference Information"
@@ -32,7 +42,8 @@ processes:
       - "The manager opens the current rules."
       - "The manager creates, edits or deletes a rule, or changes the pricing settings (Edit Response Rules)."
       - "The system validates the change (Validate Rule Changes)."
-      - "The system saves the valid change, sets the last modifier and time and records a change history entry (Save Validated Rules)."
+      - "The system saves the valid change, sets the last modifier and time and records a change history entry (Save Validated
+        Rules)."
       - "The changed rule set is available to the email assistant."
     exceptions:
       - "The change is invalid: nothing is saved and the manager sees what is wrong (BR-001..BR-006)."
@@ -41,6 +52,30 @@ processes:
       - "The user is not logged in: no rule is shown (BR-008)."
     outcome: "The rule set reflects the hotel's current information and prices, and every change is traceable."
     provides_business_services: ["BS-RuleManagementService"]
+  - id: "BP-ProcessCustomerHotelInquiries"
+    name: "Process Customer Hotel Inquiries"
+    part_of: "BP-ManageHotelGuestEmailCommunication"
+    owner: "ROLE-HotelInquiryHandler"
+    trigger: "An unread inquiry email from the configured sender, or a monitoring test email from the monitoring sender, is
+      in the inbox (checked every 60 seconds, QR-004)."
+    preconditions:
+      - "The rule set is available (slice 1)."
+    main_flow:
+      - "The email assistant fetches the unread inquiry email (Fetch unread emails)."
+      - "A monitoring test email is answered with the fixed reply and marked as read (BR-025)."
+      - "The email assistant prepares a reply from the rule set only, in the guest's language (BR-018, BR-023)."
+      - "The reply and its quoted prices are checked (BR-020, BR-021)."
+      - "The reply is sent and the email is marked as read (Generate and Send Automated Response, BR-024)."
+      - "The handling is recorded (BR-017)."
+    exceptions:
+      - "The rule set does not cover the question: the email is escalated (BR-019)."
+      - "The email asks about availability or a booking: it is escalated (BR-022)."
+      - "A quoted price is wrong: the reply is not sent and the email is escalated (BR-021)."
+      - "The email was already handled: it is not handled again (BR-017)."
+      - "The AI service or the mailbox is unavailable: tried again at the next check; escalated after 3 failed attempts (BR-026)."
+    escalation_path: "BP-HandleInquiryAndSendResponseManually – staff answer the email manually (outside the system)."
+    outcome: "Standard inquiries are answered within minutes; all others wait for staff, marked \"Needs review\"."
+    provides_business_services: ["BS-HotelInquiryAnsweringService"]
 
 business_services:
   - id: "BS-RuleManagementService"
@@ -48,12 +83,28 @@ business_services:
     used_by_roles: ["ROLE-ResponseRuleAdministrator"]
     also_used_by_actors: ["ACT-Receptionist"] # read-only
 
+  - id: "BS-HotelInquiryAnsweringService"
+    name: "Hotel Inquiry Answering Service"
+    used_by_roles: ["ROLE-HotelInquiryHandler"]
+    used_by_stakeholders: ["SH-Customer"]
 business_interfaces:
   - id: "BI-HotelEmailRuleConfigurationInterface"
     name: "Hotel email rule configuration interface"
     serves: ["ACT-Manager", "ACT-Receptionist", "BS-RuleManagementService"]
+  - id: "BI-EmailInterface"
+    name: "Email interface"
+    serves: ["ACT-Manager", "ACT-Receptionist", "BS-HotelInquiryAnsweringService"]
 
 business_objects:
   - id: "BO-AutomatedInquiryResponsePolicy"
     name: "Automated Inquiry Response Policy"
     meaning: "The hotel's rules that the email assistant must follow when answering guests."
+  - id: "BO-InquiryEmail"
+    name: "Inquiry email"
+    meaning: "An email with a question from a guest."
+  - id: "BO-GeneratedAnswer"
+    name: "Generated answer"
+    meaning: "The automatic reply to an inquiry email."
+  - id: "BO-InquiryHandlingRecords"
+    name: "Inquiry Handling Records"
+    meaning: "Evidence of how each inquiry email was handled."

@@ -8,9 +8,21 @@ service_realization:
     realized_by_business_processes: ["BP-MaintainHotelReferenceInformation"]
     supported_by_application_services: ["AS-InquiryProcessingRuleConfigurationService"]
     provided_by_components: ["AC-InquiryHandlingRulesConfigurationApplication"]
-    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProvideAStaffMaintenanceInterface", "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
+    requirements: ["R-MaintainBasePricesAndPricingRules", "R-OnlyAuthorizedStaffMayModifyHotelReferenceData", "R-ProvideAStaffMaintenanceInterface",
+      "R-RecordInformationChangeHistory", "R-ProtectSystemSection"]
+  - business_service: "BS-HotelInquiryAnsweringService"
+    used_by_roles: ["ROLE-HotelInquiryHandler"]
+    used_by_stakeholders: ["SH-Customer"]
+    realized_by_business_processes: ["BP-ProcessCustomerHotelInquiries"]
+    supported_by_application_services: ["AS-InquiryProcessingService"]
+    provided_by_components: ["AC-InquiryProcessingApplication"]
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-UseVerifiedHotelInformation", "R-EscalateRequestsRequiringHumanReview",
+      "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices", "R-AnswerMonitoringTestEmail"]
 
 application_usage:
   - application_service: "AS-InquiryProcessingRuleConfigurationService"
     serves_business_process: "BP-MaintainHotelReferenceInformation"
     accesses_business_object: "BO-AutomatedInquiryResponsePolicy" # process writes the policy (Application Usage view)
+  - application_service: "AS-InquiryProcessingService"
+    serves_business_process: "BP-ProcessCustomerHotelInquiries"
+    accesses_business_objects: ["BO-AutomatedInquiryResponsePolicy", "BO-InquiryHandlingRecords"] # Application Usage view

@@ -17,6 +17,8 @@ The kind of a rule: hotel information, opening hours, room price, event, service
 
 All rules together; the hotel's single source of truth for automated answers.
 
+The rule set never contains the current availability or booking status of rooms.
+
 - IDs: DO-InquiryResponseRules (data), ART-InquiryResponseRulesFileJSON (stored file)
 - Do not use as a synonym: database, configuration
 
@@ -58,3 +60,58 @@ A record of one change of a rule: who changed it, when, which rule, the old valu
 never changed or removed.
 
 - IDs: DO-RuleChangeHistory (new, not yet in the model)
+
+## Inquiry email
+
+An email from a guest or prospective guest asking the hotel something.
+
+- IDs: BO-InquiryEmail, DO-Emails
+- Do not use as a synonym: message, ticket
+
+## Configured sender
+
+The one email address whose unread emails the mock-up processes (set in the configuration, ADR-004). Emails from
+other senders are not read by the email assistant.
+
+## Monitoring sender
+
+The separate email address from which the monitoring sends its test emails and to which the test reply goes back
+(set in the configuration, ADR-004). It is used for nothing else.
+
+## Automatic reply
+
+A reply the email assistant sends without a person, using only the rule set.
+
+- IDs: BO-GeneratedAnswer
+- Do not use as a synonym: AI answer, bot message
+
+## Escalation
+
+Leaving an inquiry email for hotel staff: no reply is sent, the email stays unread and gets the label
+"Needs review".
+
+- Do not use as a synonym: forwarding, rejection
+
+## Needs review
+
+The Gmail label that marks an escalated inquiry email for hotel staff.
+
+## Quoted price
+
+A room price per night that an automatic reply states. It must match the base price, or the base price increased by
+the maximum event price increase during the event pricing period.
+
+## Event pricing period
+
+The days on which the event price increase applies (BR-012, refined by BR-020).
+
+## Monitoring test email
+
+An email from the monitoring sender with the subject "Email Assistant Monitoring Test Email" that tests whether
+the email assistant answers. It is answered with the fixed reply from the system section, without AI.
+
+## Email processing record
+
+The record that an inquiry email was handled: when, how (automatic reply, escalation, test reply) and why.
+
+- IDs: DO-EmailProcessingRecords, ART-ProcessedEmailsSQLite, BO-InquiryHandlingRecords

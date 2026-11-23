@@ -55,12 +55,14 @@ implementation:
         - "R-UseVerifiedHotelInformation"
         - "R-EscalateRequestsRequiringHumanReview"
         - "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"
+        - R-AnswerStandardInquiriesAutomatically
+        - R-AnswerMonitoringTestEmail
     - id: "WP-DeployInquiryMonitoringAndAlerting"
       name: "Deploy Inquiry Monitoring and Alerting"
       slice: "monitoring"
       delivers: ["D-EmailServiceWatchdog", "D-FailureNotificationSetup"]
       reaches_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
-      triggers: null
+      triggers:
       realizes_requirements:
         - "R-CheckHostAvailabilityPeriodically"
         - "R-CheckEmailServiceAvailability"
@@ -74,26 +76,26 @@ implementation:
     - id: "D-CentralizedHotelReferenceData"
       name: "Centralized Hotel Reference Data"
       realizes_plateau: "PL-CentralizedHotelRuleManagement"
-      type: null
+      type:
     - id: "D-HotelRuleManagementApplication"
       name: "Hotel Rule Management Application"
       realizes_plateau: "PL-CentralizedHotelRuleManagement"
-      type: null
+      type:
     - id: "D-IntegratedAIEmailResponseSystem"
       name: "Integrated AI Email Response System"
       realizes_plateau: "PL-AutomatedHotelInquiryHandling"
-      type: null
+      type:
     - id: "D-HumanReviewAndHandoverWorkflow"
       name: "Human Review and Handover Workflow"
       realizes_plateau: "PL-AutomatedHotelInquiryHandling"
-      type: null
+      type:
     - id: "D-EmailServiceWatchdog"
       name: "Email Service Watchdog"
       realizes_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
-      type: null
+      type:
     - id: "D-FailureNotificationSetup"
       name: "Failure Notification Setup"
       realizes_plateau: "PL-MonitoredAutomatedInquiryHandlingTarget"
-      type: null
+      type:
 
 open_questions: []

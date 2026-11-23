@@ -12,6 +12,9 @@ goals:
   - id: "G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"
     name: "Improve accuracy and consistency of AI-generated responses and offers"
     source_drivers: ["DRV-NeedForReliableAIGeneratedResponsesAndPricingOffers"]
+  - id: "G-ReduceManualEmailHandlingWorkload"
+    name: "Reduce manual email handling workload"
+    source_drivers: ["DRV-NeedToOptimizeStaffTime", "DRV-NeedForTimelyResponsesToCustomerInquiries"]
 
 requirements:
   - id: "R-MaintainBasePricesAndPricingRules"
@@ -26,7 +29,8 @@ requirements:
     priority: "must"
     status: "approved"
     realized_by: ["BS-RuleManagementService", "AS-InquiryProcessingRuleConfigurationService"]
-    acceptance_scenarios: ["SC-002-01", "SC-002-02", "SC-003-01", "SC-003-03", "SC-003-05", "SC-004-01", "SC-006-01", "SC-006-02", "SC-006-03", "SC-006-04"]
+    acceptance_scenarios: ["SC-002-01", "SC-002-02", "SC-003-01", "SC-003-03", "SC-003-05", "SC-004-01", "SC-006-01", "SC-006-02",
+      "SC-006-03", "SC-006-04"]
 
   - id: "R-OnlyAuthorizedStaffMayModifyHotelReferenceData"
     title: "Only authorized staff may modify hotel reference data"
@@ -94,6 +98,60 @@ requirements:
     priority: "must"
     status: "approved"
     realized_by: ["AS-InquiryProcessingService"]
-    acceptance_scenarios: [] # defined in slice 2
+    acceptance_scenarios: ["SC-008-01", "SC-008-02", "SC-008-03", "SC-008-04", "SC-008-05"] # defined in slice 2
 
+  - id: "R-AnswerStandardInquiriesAutomatically"
+    in_model: false
+    derived_from_outcome: OUT-StandardCustomerInquiriesReceiveAIGeneratedResponses
+    title: "Answer standard inquiries automatically"
+    statement: >
+      Every unread inquiry email from the configured sender that can be answered completely from the rule set must
+      receive an automatic reply in the language of the email, after which the email is marked as read.
+    rationale: "Staff should only handle inquiries that need a person (outcome: standard customer inquiries receive AI-generated
+      responses)."
+    source_goals: ["G-ReduceManualEmailHandlingWorkload"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["BS-HotelInquiryAnsweringService", "AS-InquiryProcessingService"]
+    acceptance_scenarios: ["SC-007-01", "SC-007-02", "SC-010-01", "SC-010-02"]
+  - id: "R-UseVerifiedHotelInformation"
+    title: "Use verified hotel information"
+    statement: >
+      An automatic reply may contain only information from the rule set. No other source (e.g. the internet or the
+      general knowledge of the AI) may be used; if the rule set does not cover the question, the email is escalated.
+    rationale: "Guests must only be told what the hotel has confirmed."
+    source_goals: ["G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-InquiryProcessingService"]
+    acceptance_scenarios: ["SC-007-01", "SC-007-03"]
+  - id: "R-EscalateRequestsRequiringHumanReview"
+    title: "Escalate requests requiring human review"
+    statement: >
+      An inquiry email that cannot be answered reliably from the rule set, that asks about availability or a
+      booking, or whose generated reply fails the checks must not be answered automatically; it is escalated to
+      hotel staff (no reply, stays unread, label "Needs review").
+    rationale: "Non-standard, sensitive or uncertain inquiries are handled by hotel staff."
+    source_goals: ["G-ImproveAccuracyAndConsistencyOfAIGeneratedResponsesAndOffers"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-InquiryProcessingService"]
+    acceptance_scenarios: ["SC-007-03", "SC-008-03", "SC-009-01", "SC-010-03", "SC-010-04"]
+  - id: "R-AnswerMonitoringTestEmail"
+    in_model: false
+    derived_from_outcome: OUT-FailedOrExcessivelyDelayedTestResponsesAreDetected
+    title: "Answer the monitoring test email"
+    statement: >
+      A monitoring test email from the monitoring sender must receive the fixed reply from the system section of
+      the rule set, without AI, so that monitoring can check that the email assistant answers.
+    rationale: "Prerequisite of the monitoring slice (R-VerifyTestResponsesWithinTheDefinedTimeLimit); see ADR-003."
+    source_goals: ["G-VerifyEmailResponseCapabilityWithinADefinedTimeLimit"]
+    owner: "ACT-Manager"
+    priority: "must"
+    status: "approved"
+    realized_by: ["AS-InquiryProcessingService"]
+    acceptance_scenarios: ["SC-011-01", "SC-011-02"]
 constraints: [] # no approved constraint applies to this slice

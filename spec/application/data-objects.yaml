@@ -5,8 +5,9 @@ data_objects:
   - id: "DO-InquiryResponseRules"
     name: "Inquiry Response Rules"
     meaning: >
-      The rule set: all rules the email assistant must follow, grouped by rule category, plus the pricing
-      settings and the system section.
+      The rule set: all rules the email assistant must follow, grouped by rule category, plus the pricing settings and the
+      system section. The rule set never contains the current availability or booking status of rooms; that information belongs
+      to the hotel's PMS (ADR-006).
     owner_component: "AC-ConfigurationEditorAndReader"
     related_business_object: "BO-AutomatedInquiryResponsePolicy"
     realized_by_artifact: "ART-InquiryResponseRulesFileJSON"
@@ -30,3 +31,19 @@ data_objects:
     related_business_object: "BO-AutomatedInquiryResponsePolicy"
     realized_by_artifact: "ART-RuleChangeHistoryFile" # in_model: false
     sensitive_data: false
+  - id: "DO-Emails"
+    name: "Emails"
+    meaning: "Inquiry emails and replies in the hotel mailbox (mock-up: Gmail)."
+    owner_component:      # owned by the external mail service; read and changed only through AC-MailboxClient
+    related_business_object: "BO-InquiryEmail"
+    sensitive_data: true # personal data of guests
+
+  - id: "DO-EmailProcessingRecords"
+    name: "Email Processing Records"
+    meaning: "One record per handled inquiry email: when, decision (automatic reply, escalation, test reply), reason, sent
+      reply."
+    owner_component: "AC-InquiryProcessingApplication"
+    related_business_object: "BO-InquiryHandlingRecords"
+    realized_by_artifact: "ART-ProcessedEmailsSQLite"
+    sensitive_data: true
+    content: ["email identifier", "sender", "subject", "received at", "handled at", "decision", "reason", "reply text"]

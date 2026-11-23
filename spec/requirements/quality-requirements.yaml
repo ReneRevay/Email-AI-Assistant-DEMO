@@ -23,3 +23,25 @@ quality_requirements:
     measure: "The repository contains no password of a mock-up user."
     owner: "ACT-Manager"
     status: "approved"
+  - id: "QR-004"
+    category: "timeliness"
+    statement: "The mailbox is checked for new inquiry emails every 60 seconds."
+    measure: "The time between two mailbox checks is 60 seconds while the email assistant runs."
+    owner: "ACT-Manager"
+    status: "approved"
+
+  - id: "QR-005"
+    category: "privacy"
+    statement: >
+      Only emails from the configured sender are sent to the AI service; the mailbox credentials, the configured
+      sender, the monitoring sender and the AI token are not stored in the source code repository.
+    measure: "No other sender's email reaches the AI service; the repository contains none of these values."
+    owner: "ACT-Manager"
+    status: "approved"
+
+  - id: "QR-006"
+    category: "auditability"
+    statement: "Every handled inquiry email can be traced to its decision (automatic reply, escalation, test reply) and reason."
+    measure: "An email processing record exists for every handled email (BR-017)."
+    owner: "ACT-Manager"
+    status: "approved"

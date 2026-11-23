@@ -20,3 +20,15 @@ artifacts:
     realizes: "DO-RuleChangeHistory"
     stored_on: "shared volume on NODE-MainServicesServer"
     accessed_by: ["NODE-RuleConfigurationContainer (read-write)"]
+  - id: "ART-InquiryProcessingImage"
+    in_model: false
+    name: "Inquiry processing container image"
+    realizes: "AC-InquiryProcessingApplication"
+    deployed_on: "NODE-InquiryProcessingContainer"
+    uses_technology_services: ["TS-InquiryProcessingRuntimeService"]
+    contains: ["Claude Code CLI (ADR-005)"]
+  - id: "ART-ProcessedEmailsSQLite"
+    name: "Processed Emails (SQLite)"
+    realizes: "DO-EmailProcessingRecords"
+    stored_on: "own volume of NODE-InquiryProcessingContainer"
+    accessed_by: ["NODE-InquiryProcessingContainer (read-write)"]

@@ -4,12 +4,15 @@
 technology_context:
   status: "applicable"
   reason: >
-    The rule configuration application runs in its own container on Docker Engine, and the rule set file is
-    shared with the inquiry processing container (slice 2).
+    The rule configuration application runs in its own container on Docker Engine, and the rule set file is shared with the
+    inquiry processing container (slice 2). The inquiry processing application runs in its own container on Docker Engine,
+    reads the rule set from the shared volume and uses two external services: the mailbox (Gmail) and the AI service (Claude).
   confirmed_by_role: "Solution Architect (Rene Revay, 2026-11-22)"
   mockup_deviation: >
-    The model places monitoring on a separate Monitoring Node. The mock-up runs all containers on one Docker host
-    (the developer's machine); containers stay separated as in the model.
+    The model places monitoring on a separate Monitoring Node. The mock-up runs all containers on one Docker host (the developer's
+    machine); containers stay separated as in the model. The SLM Container and SLM Service are not used: the Small Language
+    Model is realized by Claude, an external service called through the Claude Code CLI inside the inquiry processing container
+    (ADR-005).
 
 nodes:
   - id: "NODE-MainServicesServer"
@@ -18,6 +21,13 @@ nodes:
   - id: "NODE-RuleConfigurationContainer"
     name: "Rule Configuration Container"
     host_node: "NODE-MainServicesServer"
+
+  - id: "NODE-InquiryProcessingContainer"
+    name: "Inquiry Processing Container"
+    host_node: "NODE-MainServicesServer"
+  - id: "NODE-SLMContainer"
+    name: "SLM Container"
+    mockup_realization: "not used (ADR-005)"
 
 system_software:
   - id: "SSW-DockerEngine"
@@ -28,15 +38,34 @@ system_software:
   - id: "SSW-OperatingSystem"
     name: "Operating system"
     host_node: "NODE-MainServicesServer"
-    product: null # developer's OS for the mock-up; not a project decision
+    product:      # developer's OS for the mock-up; not a project decision
 
 technology_services:
   - id: "TS-RuleConfigurationHostingService"
     name: "Rule Configuration Hosting Service"
     realized_by: "NODE-RuleConfigurationContainer"
     used_by: ["AC-InquiryHandlingRulesConfigurationApplication"]
+  - id: "TS-InquiryProcessingRuntimeService"
+    name: "Inquiry Processing Runtime Service"
+    realized_by: "NODE-InquiryProcessingContainer"
+    used_by: ["AC-InquiryProcessingApplication"]
 
 runtime_constraints:
   - "Python with FastAPI and Jinja2 (ADR-002)."
-  - "The rule set file lives in a shared volume: read-write for the rule configuration container, read-only for consumers (ADR-002)."
+  - "The rule set file lives in a shared volume: read-write for the rule configuration container, read-only for consumers
+    (ADR-002)."
   - "The rule set is written as a whole new file and then swapped in, so readers never see a partial file (QR-002)."
+  - "Python, like the rule configuration application (ADR-002)."
+  - "The container runs with the same user as the rule configuration container so it can read the rule set file (finding F-2,
+    VERIFY_CHANGE 0.1.1)."
+  - "The rule set volume is mounted read-only (INT-004)."
+  - "Gmail address, app password, configured sender, monitoring sender and Claude token come from the .env file, never from
+    the repository (QR-005)."
+external_services:
+  - name: "Gmail (IMAP/SMTP)"
+    replaces: "AS-ExternalServiceTiliaEmailDomainService"
+    decision: "ADR-004"
+  - name: "Claude through the Claude Code CLI"
+    replaces: "AC-SmallLanguageModel on NODE-SLMContainer"
+    decision: "ADR-005"
+
