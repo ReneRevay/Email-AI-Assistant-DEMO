@@ -1,0 +1,25 @@
+# Human approval record of a contract version (template chapter 16). Written on the approver's instruction.
+
+approval:
+  contract_id: "IFC-InquiryProcessing"
+  version: "0.1.0"
+  status: "approved"
+  file: "spec/contracts/approved/inquiry-processing-0.1.0.yaml"
+  mapping: "spec/contracts/approved/contract-mapping-ifc-0.1.0.yaml"
+  format: "JSON Schema 2020-12 (contract design profile, non_http)"
+  depends_on: "API-RuleManagement 0.1.1"
+  specification_version: "0.2.0 + inquiry answering (commit c8fc6f0)"
+  architecture_baseline: "B-01"
+  approved_by: "Rene Revay (Solution Architect)"
+  approved_on: "2026-11-23"
+  approved_in_pull_request: null # no pull request workflow; recorded in the commit that adds this file
+  design_report: "reports/DESIGN_CONTRACT-inquiry-processing-0.1.0.md"
+  resolved_decisions:
+    - { id: "D-1", decision: "Six escalation reasons (notCoveredByRules, availabilityOrBooking, uncertain, wrongPrice, invalidReply, serviceUnavailable)." }
+    - { id: "D-2", decision: "The language model writes the reply and a one-sentence automatic-reply notice in the guest's language; the email assistant appends notice and signature." }
+    - { id: "D-3", decision: "Validator checks without AI: roomTypeExists, priceMatches, amountsQuoted, rulesCited, noticePresent." }
+    - { id: "D-4", decision: "Model receives subject, body, date, rules with ids and pricing settings; fixed instructions; no tools; must cite used rule ids." }
+    - { id: "D-5", decision: "JSON Schema 2020-12 for non-HTTP interfaces; added to the contract design profile." }
+    - { id: "D-6", decision: "Plain-text reply in the guest's thread (Re:, In-Reply-To, References); test reply unchanged." }
+    - { id: "D-7", decision: "Failed attempts counted in the email processing record (status pending, attempts 0-3)." }
+  unresolved_decisions: []

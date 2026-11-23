@@ -1,0 +1,254 @@
+# IFC-InquiryProcessing 0.1.0 – interface contract of the inquiry processing (APPROVED by Rene Revay, 2026-11-23;
+# record: approval-ifc-0.1.0.yaml). Specification baseline 0.2.0 + approved inquiry answering spec (commit c8fc6f0); architecture B-01.
+# Non-HTTP interfaces, so the contract uses JSON Schema 2020-12 (see D-5). Mapping: contract-mapping-ifc-0.1.0.yaml.
+# References to API-RuleManagement 0.1.1 use the identifier urn:tilia:contract:rule-management-api:0.1.1
+# (spec/contracts/approved/rule-management-api-0.1.1.yaml).
+#
+# Interfaces:
+#   1. RuleSetFile           INT-004  AC-ConfigurationEditorAndReader writes, AC-InquiryProcessingApplication reads
+#   2. LanguageModelRequest  INT-007  AC-InquiryProcessingApplication -> AC-SmallLanguageModel (Claude, ADR-005)
+#      LanguageModelResult   INT-007  AC-SmallLanguageModel -> AC-InquiryProcessingApplication
+#   3. ValidationRequest     INT-008  AC-InquiryProcessingApplication -> AC-ValidatorForGeneratedReply
+#      ValidationResult      INT-008  AC-ValidatorForGeneratedReply -> AC-InquiryProcessingApplication
+#   4. ReplyEmail            INT-005/006  sent to the guest or the monitoring sender through AC-MailboxClient (Gmail)
+#   5. EmailProcessingRecord DO-EmailProcessingRecords, owned by AC-InquiryProcessingApplication
+
+# Decisions (Rene Revay, 2026-11-23): D-1, D-3, D-5, D-6, D-7 as proposed; D-2 the language model writes the
+# notice in the guest's language, the email assistant appends it and the signature; D-4 fixed instructions, no tools,
+# cited rule ids.
+
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "urn:tilia:contract:inquiry-processing:0.1.0"
+title: "IFC-InquiryProcessing"
+description: "Interface contract of the inquiry processing, version 0.1.0 (approved)."
+
+$defs:
+
+  # ---------------------------------------------------------------- 1. rule set file (INT-004)
+  RuleSetFile:
+    description: >
+      The rule set as stored in ART-InquiryResponseRulesFileJSON. Written only by AC-ConfigurationEditorAndReader
+      (slice 1, already implemented this way); read-only for the inquiry processing. Rules and pricing settings have
+      the shapes of the approved API contract API-RuleManagement 0.1.1.
+    type: object
+    required: [rules, pricingSettings, system]
+    properties:
+      rules:
+        type: array
+        items: { $ref: "urn:tilia:contract:rule-management-api:0.1.1#/components/schemas/Rule" }
+      pricingSettings: { $ref: "urn:tilia:contract:rule-management-api:0.1.1#/components/schemas/PricingSettings" }
+      system:
+        description: System section (BR-007); never shown to users and never given to the language model (D-4).
+        type: object
+        required: [monitoringTestReply]
+        properties:
+          monitoringTestReply: { type: string, minLength: 1 }
+
+  # ---------------------------------------------------------------- 2. language model (INT-007)
+  LanguageModelRequest:
+    description: >
+      What the inquiry processing gives the language model for one inquiry email, together with fixed instructions
+      (D-4): use only the rules and pricing settings given here – no other knowledge, no internet; never state
+      availability or accept bookings (BR-022); if the email cannot be answered completely from the rules, return an
+      EscalationResult; list every price and every rule used; answer in the language of the email (BR-023) and write
+      one sentence in that language saying that the reply was generated automatically (BR-027); return
+      only JSON valid against LanguageModelResult. The call runs without any tools (no web search, no file access).
+      The system section is never included.
+    type: object
+    required: [answeredOn, email, rules, pricingSettings]
+    additionalProperties: false
+    properties:
+      answeredOn:
+        description: The date the email is answered (decides the event pricing period together with the night, BR-020).
+        type: string
+        format: date
+      email:
+        type: object
+        required: [subject, body]
+        additionalProperties: false
+        properties:
+          subject: { type: string }
+          body: { type: string, description: "Plain-text body of the inquiry email; sender address is not passed." }
+      rules:
+        type: array
+        items: { $ref: "#/$defs/IdentifiedRule" }
+      pricingSettings:
+        type: object
+        required: [eventPricingWindowDays, maximumEventPriceIncreasePercent]
+        properties:
+          eventPricingWindowDays: { type: integer, minimum: 0, maximum: 365 }
+          maximumEventPriceIncreasePercent: { type: number, minimum: 0, maximum: 100 }
+
+  IdentifiedRule:
+    description: A rule's content with its id, so that the language model can cite the rules it used.
+    allOf:
+      - $ref: "urn:tilia:contract:rule-management-api:0.1.1#/components/schemas/RuleContent"
+      - type: object
+        required: [id]
+        properties:
+          id: { type: string, minLength: 1 }
+
+  LanguageModelResult:
+    description: >
+      The structured result of the language model. A result that is not valid against this schema counts as
+      "the AI result cannot be read" (BR-026).
+    oneOf:
+      - $ref: "#/$defs/AnswerResult"
+      - $ref: "#/$defs/EscalationResult"
+
+  AnswerResult:
+    type: object
+    required: [decision, language, replyBody, automaticReplyNotice, usedRuleIds, quotedPrices]
+    additionalProperties: false
+    properties:
+      decision: { const: answer }
+      language:
+        description: Language of the inquiry email and of the reply (BR-023), as an IETF language tag, e.g. "sk", "en".
+        type: string
+        pattern: "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+      replyBody:
+        description: >
+          Only the specific reply to the guest's question: no note about automatic generation and no signature – the
+          email assistant appends them (BR-027, D-2). Only information from the request (BR-018).
+        type: string
+        minLength: 1
+      automaticReplyNotice:
+        description: >
+          One sentence in the reply language saying that the reply was generated automatically (BR-027, D-2). The
+          email assistant places it below replyBody, followed by the signature.
+        type: string
+        minLength: 1
+      usedRuleIds:
+        description: Ids of the rules the reply is based on (D-4); at least one, each from the request.
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: { type: string, minLength: 1 }
+      quotedPrices:
+        description: Every room price per night stated in replyBody (BR-021); empty if no price is stated.
+        type: array
+        items: { $ref: "#/$defs/QuotedPrice" }
+
+  EscalationResult:
+    type: object
+    required: [decision, reason, explanation]
+    additionalProperties: false
+    properties:
+      decision: { const: escalate }
+      reason: { $ref: "#/$defs/EscalationReason" }
+      explanation: { type: string, minLength: 1, description: "Short reason for staff, in English." }
+
+  QuotedPrice:
+    description: >
+      A price per night for a room type over consecutive nights with the same price. Nights are null when the guest
+      asked without dates; then the base price applies (BR-020). A stay crossing the event pricing period is split
+      into several quoted prices.
+    type: object
+    required: [roomType, firstNight, lastNight, pricePerNightEur]
+    additionalProperties: false
+    properties:
+      roomType: { type: string, minLength: 1 }
+      firstNight: { type: [string, "null"], format: date }
+      lastNight: { type: [string, "null"], format: date }
+      pricePerNightEur: { type: number, exclusiveMinimum: 0, multipleOf: 0.01 }
+
+  EscalationReason:
+    description: Why an inquiry email is left for staff (D-1).
+    type: string
+    enum:
+      - notCoveredByRules     # BR-018, BR-019
+      - availabilityOrBooking # BR-022
+      - uncertain             # the model is not sure it understood the inquiry (R-EscalateRequestsRequiringHumanReview)
+      - wrongPrice            # set by the inquiry processing after a failed validation (BR-021)
+      - invalidReply          # set by the inquiry processing after another failed validation check
+      - serviceUnavailable    # set by the inquiry processing after 3 failed attempts (BR-026)
+
+  # ---------------------------------------------------------------- 3. validator (INT-008)
+  ValidationRequest:
+    type: object
+    required: [answeredOn, result, ruleSet]
+    additionalProperties: false
+    properties:
+      answeredOn: { type: string, format: date }
+      result: { $ref: "#/$defs/AnswerResult" }
+      ruleSet:
+        description: Rules and pricing settings the reply was prepared from.
+        type: object
+        required: [rules, pricingSettings]
+        properties:
+          rules:
+            type: array
+            items: { $ref: "#/$defs/IdentifiedRule" }
+          pricingSettings: { $ref: "#/$defs/LanguageModelRequest/properties/pricingSettings" }
+
+  ValidationResult:
+    description: >
+      Checks without AI (D-3):
+      roomTypeExists – every quoted room type is a room type of the rule set (case and outer spaces ignored, as BR-006);
+      priceMatches – every quoted price equals the price given by BR-020 for every night it covers;
+      amountsQuoted – every EUR amount written in replyBody (e.g. "106.80 EUR", "€89") is a quoted price (D-3);
+      rulesCited – every id in usedRuleIds is a rule of the rule set (D-4, BR-018);
+      noticePresent – automaticReplyNotice is not blank (BR-027).
+      The reply may be sent only if valid is true.
+    type: object
+    required: [valid, violations]
+    additionalProperties: false
+    properties:
+      valid: { type: boolean }
+      violations:
+        type: array
+        items:
+          type: object
+          required: [check, message, businessRule]
+          additionalProperties: false
+          properties:
+            check: { enum: [roomTypeExists, priceMatches, amountsQuoted, rulesCited, noticePresent] }
+            message: { type: string }
+            businessRule: { enum: [BR-018, BR-020, BR-021, BR-027] }
+
+  # ---------------------------------------------------------------- 4. reply email (INT-005/006)
+  ReplyEmail:
+    description: >
+      The email sent through AC-MailboxClient (D-6). Automatic reply: to the configured sender, body = replyBody,
+      a blank line, automaticReplyNotice (written by the language model in the guest's language), a blank line,
+      "Hotel Tilia" – the email assistant always appends notice and signature (BR-027, D-2). Test reply: to the monitoring
+      sender, body = system.monitoringTestReply unchanged (BR-025). Subject = "Re: " + original subject, unless it
+      already starts with "Re:" (any case). In-Reply-To and References = Message-ID of the original email.
+      Plain text, UTF-8.
+    type: object
+    required: [kind, to, subject, inReplyTo, references, body]
+    additionalProperties: false
+    properties:
+      kind: { enum: [automaticReply, testReply] }
+      to: { type: string, format: email }
+      subject: { type: string, pattern: "^[Rr][Ee]:" }
+      inReplyTo: { type: string, minLength: 1 }
+      references: { type: string, minLength: 1 }
+      body: { type: string, minLength: 1 }
+
+  # ---------------------------------------------------------------- 5. email processing record (DO-EmailProcessingRecords)
+  EmailProcessingRecord:
+    description: >
+      One record per handled email (BR-017), stored in ART-ProcessedEmailsSQLite. "pending" counts failed attempts
+      (BR-026, D-7); the other states are final and the email is never handled again.
+    type: object
+    required: [messageId, sender, subject, receivedAt, status, attempts, updatedAt]
+    additionalProperties: false
+    properties:
+      messageId: { type: string, minLength: 1, description: "Message-ID header of the email." }
+      sender: { type: string, format: email }
+      subject: { type: string }
+      receivedAt: { type: string, format: date-time }
+      status: { enum: [pending, answered, escalated, testAnswered] }
+      attempts: { type: integer, minimum: 0, maximum: 3 }
+      reason:
+        description: Set for status escalated (and for pending, the last error).
+        type: [string, "null"]
+      escalationReason:
+        oneOf:
+          - $ref: "#/$defs/EscalationReason"
+          - type: "null"
+      replySent:
+        description: The body that was sent; null unless answered or testAnswered.
+        type: [string, "null"]
+      updatedAt: { type: string, format: date-time }

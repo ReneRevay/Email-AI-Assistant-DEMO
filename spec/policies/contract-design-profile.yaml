@@ -13,6 +13,12 @@ contract_design_profile:
     errors: "problem-details (RFC 9457)"
     correlation_id_header: null # not used in the mock-up
   events: null # no event-driven interface in this slice
+  non_http: # added 2026-11-23 (Rene Revay, decision D-5 of IFC-InquiryProcessing)
+    specification: "JSON Schema 2020-12" # files, in-process interfaces, AI results, email formats, records
+    naming:
+      fields: "lowerCamelCase"
+      identifiers: "urn:tilia:contract:<name>:<version>"
+    date_time: "RFC 3339 UTC; dates as ISO 8601 (YYYY-MM-DD)"
   security:
     authentication: "session cookie after login" # ADR-001
     authorization: "explicit per operation" # roles per BR-008

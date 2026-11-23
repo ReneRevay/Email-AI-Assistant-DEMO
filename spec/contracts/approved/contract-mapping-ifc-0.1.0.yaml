@@ -1,0 +1,67 @@
+# Mapping of contract IFC-InquiryProcessing 0.1.0 to specification IDs (approved by Rene Revay, 2026-11-23).
+
+contract:
+  id: "IFC-InquiryProcessing"
+  version: "0.1.0"
+  status: "approved"
+  file: "spec/contracts/approved/inquiry-processing-0.1.0.yaml"
+  specification: "JSON Schema 2020-12" # D-5
+  specification_version: "0.2.0 + inquiry answering (c8fc6f0)"
+  architecture_baseline: "B-01"
+  depends_on: "API-RuleManagement 0.1.1 (schemas Rule, RuleContent, PricingSettings)"
+
+common:
+  application_service: "AS-InquiryProcessingService"
+  business_service: "BS-HotelInquiryAnsweringService"
+  business_process: "BP-ProcessCustomerHotelInquiries"
+
+interfaces:
+  - name: "RuleSetFile"
+    interaction: "INT-004"
+    provided_by_component: "AC-ConfigurationEditorAndReader"
+    used_by_component: "AC-InquiryProcessingApplication"
+    requirements: ["R-UseVerifiedHotelInformation", "R-AnswerMonitoringTestEmail"]
+    rules: ["BR-007", "BR-014"]
+    data_objects: ["DO-InquiryResponseRules"]
+    scenarios: ["SC-007-01", "SC-011-01"]
+    decisions: ["ADR-002", "ADR-003"]
+
+  - name: "LanguageModelRequest / LanguageModelResult"
+    interaction: "INT-007"
+    provided_by_component: "AC-SmallLanguageModel"
+    used_by_component: "AC-InquiryProcessingApplication"
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-UseVerifiedHotelInformation", "R-EscalateRequestsRequiringHumanReview", "R-AIAdjustedPricesMustNeverSupersetStaffBasePrices"]
+    rules: ["BR-018", "BR-019", "BR-020", "BR-022", "BR-023", "BR-026", "BR-027"]
+    data_objects: ["DO-InquiryResponseRules", "DO-Emails"]
+    scenarios: ["SC-007-01", "SC-007-02", "SC-007-03", "SC-008-01", "SC-008-02", "SC-008-04", "SC-008-05", "SC-009-01", "SC-010-03", "SC-010-04"]
+    decisions: ["ADR-005"]
+
+  - name: "ValidationRequest / ValidationResult"
+    interaction: "INT-008"
+    provided_by_component: "AC-ValidatorForGeneratedReply"
+    used_by_component: "AC-InquiryProcessingApplication"
+    requirements: ["R-AIAdjustedPricesMustNeverSupersetStaffBasePrices", "R-EscalateRequestsRequiringHumanReview"]
+    rules: ["BR-012", "BR-018", "BR-020", "BR-021", "BR-027"]
+    data_objects: ["DO-InquiryResponseRules"]
+    scenarios: ["SC-008-01", "SC-008-02", "SC-008-03", "SC-008-04", "SC-008-05"]
+    decisions: []
+
+  - name: "ReplyEmail"
+    interaction: "INT-005, INT-006"
+    provided_by_component: "AC-MailboxClient"
+    used_by_component: "AC-InquiryProcessingApplication"
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-AnswerMonitoringTestEmail"]
+    rules: ["BR-016", "BR-023", "BR-024", "BR-025", "BR-027"]
+    data_objects: ["DO-Emails"]
+    scenarios: ["SC-007-01", "SC-007-02", "SC-011-01", "SC-011-02", "SC-010-02"]
+    decisions: ["ADR-004"]
+
+  - name: "EmailProcessingRecord"
+    interaction: null # data object owned by the component
+    provided_by_component: "AC-InquiryProcessingApplication"
+    used_by_component: "AC-InquiryProcessingApplication"
+    requirements: ["R-AnswerStandardInquiriesAutomatically", "R-EscalateRequestsRequiringHumanReview"]
+    rules: ["BR-017", "BR-019", "BR-026"]
+    data_objects: ["DO-EmailProcessingRecords"]
+    scenarios: ["SC-007-01", "SC-007-03", "SC-010-01", "SC-010-03", "SC-010-04"]
+    decisions: []
