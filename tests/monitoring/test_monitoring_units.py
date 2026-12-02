@@ -74,8 +74,8 @@ def test_shipped_configuration_matches_the_contract_and_the_demo_values():
 
 
 def test_message_id_and_messages_are_plain_utf8():
-    message_id = new_message_id("monitoring@centrum.sk")
-    test = {"from": "monitoring@centrum.sk", "to": "a@gmail.com", "subject": "Email Assistant Monitoring Test Email",
+    message_id = new_message_id("monitoring@example.com")
+    test = {"from": "monitoring@example.com", "to": "assistant@example.com", "subject": "Email Assistant Monitoring Test Email",
             "messageId": message_id, "body": CONFIG["testEmail"]["body"], "sentAt": "2027-04-20T08:00:00Z"}
     assert CONTRACT.errors("TestEmail", test) == []
     parsed = BytesParser(policy=policy.default).parsebytes(build_message(test).as_bytes())
@@ -109,8 +109,8 @@ def monitoring(tmp_path, status, clock):
     rules.write_text(json.dumps({"system": {"monitoringTestReply": "Email Assistant\n Monitoring Test Email – OK"}}),
                      encoding="utf-8")
     mailbox = Mailbox()
-    return Monitoring(CONFIG, Network(status), mailbox, CONTRACT, rules, "m@centrum.sk", "a@gmail.com",
-                      "staff@gmail.com", clock=clock), mailbox
+    return Monitoring(CONFIG, Network(status), mailbox, CONTRACT, rules, "monitoring@example.com", "assistant@example.com",
+                      "staff@example.com", clock=clock), mailbox
 
 
 def test_freshly_started_assistant_is_measured_from_its_start(tmp_path):  # D-2
