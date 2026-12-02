@@ -1,5 +1,6 @@
 # Rule management – Data Objects (approved by Rene Revay, 2026-11-22). Meaning and ownership only, no storage design.
 # Source: B-01-information-structure.png (EA 34).
+# mockup_deviation = exists only in the mock-up and is deliberately not in the EA model.
 
 data_objects:
   - id: "DO-InquiryResponseRules"
@@ -67,6 +68,8 @@ data_objects:
 
   - id: "DO-MonitoringState"
     in_model: false
+    mockup_deviation: "Internal runtime state of the mock-up monitoring, kept in memory; deliberately not modelled in EA
+      (team decision 2026-12-02)."
     name: "Monitoring state"
     meaning: "Whether an availability or response failure is going on, since when, the count of failed status checks and the
       open test email."

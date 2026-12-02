@@ -1,8 +1,10 @@
 # Rule management – deployment (approved by Rene Revay, 2026-11-22). in_model: false = proposed new element.
+# mockup_deviation = exists only in the mock-up and is deliberately not in the EA model.
 
 artifacts:
   - id: "ART-RuleConfigurationImage"
     in_model: false
+    mockup_deviation: "Docker image of the mock-up (ADR-002); the EA model shows the container, not its build image."
     name: "Rule configuration container image"
     realizes: "AC-InquiryHandlingRulesConfigurationApplication"
     deployed_on: "NODE-RuleConfigurationContainer"
@@ -22,6 +24,7 @@ artifacts:
     accessed_by: ["NODE-RuleConfigurationContainer (read-write)"]
   - id: "ART-InquiryProcessingImage"
     in_model: false
+    mockup_deviation: "Docker image of the mock-up (ADR-002); the EA model shows the container, not its build image."
     name: "Inquiry processing container image"
     realizes: "AC-InquiryProcessingApplication"
     deployed_on: "NODE-InquiryProcessingContainer"
@@ -34,6 +37,7 @@ artifacts:
     accessed_by: ["NODE-InquiryProcessingContainer (read-write)"]
   - id: "ART-MonitoringImage"
     in_model: false
+    mockup_deviation: "Docker image of the mock-up (ADR-002); the EA model shows the container, not its build image."
     name: "Monitoring container image"
     realizes: "AC-InquiryServiceMonitoringApplication"
     deployed_on: "NODE-InquiryProcessingMonitoringContainer"

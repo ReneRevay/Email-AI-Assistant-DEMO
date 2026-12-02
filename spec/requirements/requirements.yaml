@@ -1,6 +1,7 @@
 # Rule management – Goals, Requirements and Constraints (approved by Rene Revay, 2026-11-22).
 # Sources: B-01-motivation-hotel-information-source-of-truth.png (EA 22), B-01-requirements-realization.png (EA 37),
 # implementation-context.yaml (WP-EstablishHotelRuleManagement). in_model: false = proposed new element.
+# mockup_deviation = exists only in the mock-up and is deliberately not in the EA model.
 
 goals:
   - id: "G-EstablishACentralizedAndMaintainedSourceOfHotelInformation"
@@ -79,6 +80,8 @@ requirements:
 
   - id: "R-ProtectSystemSection"
     in_model: false
+    mockup_deviation: "The system section exists only because the mock-up keeps the expected test reply in the rule set
+      (ADR-003); the EA model keeps it in Monitoring Configuration and a copy in the rules file."
     title: "Protect the system section of the rule set"
     statement: >
       The system section of the rule set (e.g. the reply to the monitoring test email) must never be shown to or
