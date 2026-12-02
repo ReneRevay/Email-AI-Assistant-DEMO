@@ -15,7 +15,7 @@ artifacts:
     accessed_by: ["NODE-RuleConfigurationContainer (read-write)", "NODE-InquiryProcessingContainer (read-only, slice 2)"]
 
   - id: "ART-RuleChangeHistoryFile"
-    in_model: false # specified in text only; not added to the EA model
+    in_model: true # added to the EA model 2026-12-02
     name: "Rule change history file"
     realizes: "DO-RuleChangeHistory"
     stored_on: "shared volume on NODE-MainServicesServer"

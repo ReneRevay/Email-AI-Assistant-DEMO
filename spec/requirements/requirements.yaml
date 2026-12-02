@@ -107,7 +107,7 @@ requirements:
     acceptance_scenarios: ["SC-008-01", "SC-008-02", "SC-008-03", "SC-008-04", "SC-008-05"] # defined in slice 2
 
   - id: "R-AnswerStandardInquiriesAutomatically"
-    in_model: false
+    in_model: true # added to the EA model 2026-12-02
     derived_from_outcome: OUT-StandardCustomerInquiriesReceiveAIGeneratedResponses
     title: "Answer standard inquiries automatically"
     statement: >
@@ -147,7 +147,7 @@ requirements:
     realized_by: ["AS-InquiryProcessingService"]
     acceptance_scenarios: ["SC-007-03", "SC-008-03", "SC-009-01", "SC-010-03", "SC-010-04"]
   - id: "R-AnswerMonitoringTestEmail"
-    in_model: false
+    in_model: true # added to the EA model 2026-12-02
     derived_from_outcome: OUT-FailedOrExcessivelyDelayedTestResponsesAreDetected
     title: "Answer the monitoring test email"
     statement: >

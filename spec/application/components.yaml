@@ -110,7 +110,7 @@ application_components:
     requirements: ["R-SendScheduledTestEmails", "R-VerifyTestResponsesWithinTheDefinedTimeLimit", "R-NotifyStaffOfDetectedFailures"]
 application_interfaces: # added
   - id: "AI-InquiryProcessingStatus"
-    in_model: false
+    in_model: true # added to the EA model 2026-12-02
     name: "Inquiry processing status interface"
     provided_by: "AC-InquiryProcessingApplication"
     used_by: ["AC-NetworkClient"]

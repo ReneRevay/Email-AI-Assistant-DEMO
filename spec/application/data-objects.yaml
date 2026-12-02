@@ -24,12 +24,12 @@ data_objects:
       system_section: ["reply to the monitoring test email"] # never shown or changeable by users (BR-007)
 
   - id: "DO-RuleChangeHistory"
-    in_model: false # specified in text only; not added to the EA model
+    in_model: true # added to the EA model 2026-12-02
     name: "Rule Change History"
     meaning: "All change history entries: who changed which rule when, with the old and the new value."
     owner_component: "AC-ConfigurationEditorAndReader"
     related_business_object: "BO-AutomatedInquiryResponsePolicy"
-    realized_by_artifact: "ART-RuleChangeHistoryFile" # in_model: false
+    realized_by_artifact: "ART-RuleChangeHistoryFile"
     sensitive_data: false
   - id: "DO-Emails"
     name: "Emails"
